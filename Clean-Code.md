@@ -1,7 +1,7 @@
 CLEAN CODE
 “We are Authors”
 
-#0.0	Principles – Global Collection
+# 0.0	Principles – Global Collection
  
 DRY	:	Don't Repeat Yourself
 YAGNI	: 	You Ain't Gonna Need It
