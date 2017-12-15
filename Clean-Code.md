@@ -49,7 +49,7 @@ DRY : Don't repeat yourself
 		- Maintenance problem
 		- Many of same principles as relational DB normalization
 
-#2.0	Naming
+# 2.0	Naming
 
 - Naming matters
 - Readability : understanding the intent of the code
@@ -125,7 +125,7 @@ fast/slow
 lock/unlock
 min/max
 
-#3.0	Conditionals
+# 3.0	Conditionals
 
 1. Clear Intent
 2. Use the right tool
@@ -270,7 +270,7 @@ Return users
 	.Where(u =>  u.Status == Status.Active );
 
 
-#4.0	Functions
+# 4.0	Functions
 
 Function v/s Method: 
 Method – Methods are associated with an Object
@@ -398,5 +398,5 @@ Private void SaveThePlanet()
 }
 
 
-#5.0	Classes
+# 5.0	Classes
 
