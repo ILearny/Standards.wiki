@@ -400,3 +400,63 @@ Private void SaveThePlanet()
 
 # 5.0	Classes
 
+
+When to Create a Class?
+-	New Cocept: Model an object, Abstract or real-world
+-	Low Cohesion: Methods in a class are less linked to each other
+-	Promote Reuse: Small, targeted
+-	Reduce Complexity: Solve once, hide away
+-	Clarify parameters: Complex datastructure
+
+Cohesion: High – Class responsibilities should be strongly-related
+-	Enhances readability
+-	Increase likelihood of reuse
+-	Avoids attracting the lazy: generic names to a class will make you to write every logic about it in that class
+-	Watch for methods that don’t interact with the rest of the class
+-	Watch for fields that are used only by One method
+-	Watch for Classes that change Often
+
+Dirty: Low Cohesion
+Vehicle class
+-	Edit vehicle options
+-	Update pricing
+-	Schedule mainetenance
+-	Send maintenance reminder
+-	Select financing
+-	Calculate monthly payment
+
+Clean: High Cohesion
+Vehicle class
+-	Edit vehicle options
+-	Update pricing
+VehicleMaintenance class
+-	Schedule maintenance
+-	Send maintenance reminder
+VehicleFinance class
+-	Select financing
+-	Calculate monthly payment
+
+
+When is a Class to Small?
+-	Two classes have High Cohesion
+-	Too many pieces – Too many classes will create difficulty for maintainance
+
+Primitive Obsession:
+Dirty:
+private void Saveuser(string firstName, string lastName, string state, string zip, string eyeColor, string phone, string fax, string maidenName)
+
+Clean:
+private void SaveUser(User user)
+
+-	Helps reader conceptualize
+-	Implicit -> Explicit
+-	Encapsulation: new property added, will not affect the method signature
+-	Aids maintenance
+-	If a method uses only two properties of User class, pass it explicitly so that the intention of the method is clear
+
+Principle of Proximity: Low priority – Only when possible
+-	Strive to make code read top to bottom when possible
+-	Keep related actions together
+
+Outline Rule:
+-	Collapsed code should read like an outline
