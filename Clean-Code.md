@@ -6,6 +6,7 @@ CLEAN CODE
 DRY	:	Don't Repeat Yourself
 YAGNI	: 	You Ain't Gonna Need It
 7 rule	: 	Remembering more than 7 items is difficult. So ensure that we limit the variables/params to a function to less than 7
+Boy Scout Rule	:  Always leave the code you’re editing a little better than you found it
 
 1.0	Principles 
 
