@@ -460,3 +460,83 @@ Principle of Proximity: Low priority – Only when possible
 
 Outline Rule:
 -	Collapsed code should read like an outline
+
+# 6.0	Comments
+
+-	A Necessity and a Crutch
+
+General Rules:
+-	Prefer expressive code over comments
+-	Use comments ONLY when code alone can’t be sufficient
+
+Comments to Avoid:
+
+1.	Redundant
+Dirty:
+Int i =1; // Set i = 1
+
+2.	Intent
+Dirty:
+// Assure user’s account is deactivated
+If (user.Status == Status.Inactive)
+Clean:
+o	Improved function naming
+o	Intermediate variable
+o	Constant or enum
+o	Extract conditional to function
+
+3.	Apologies and Warnings
+Dirty:
+// sorry, this crashes a lot so I’m just swallowing the exception
+// To be refactored
+
+// Great sins against code
+// begin here…
+
+Clean:
+o	Fix it before commit / merge
+o	Add a TODO marker comment if you must
+
+4.	Zombie Code – Commented Code
+a.	Risk Aversion – comment to solve
+b.	Hoarding mentality – may be useful
+
+5.	Divider Comments
+a.	Used to divide a method to sections
+
+6.	Brace Tracker Comments
+a.	For Conditions, explaining the braces
+i.	 // end user login
+ii.	// end user for loop
+7.	Bloated Header
+a.	Explaining the class responsibility at the header
+b.	With Author, CreatedDate etc.. – Can be accessed via Source Control
+
+8.	Defect Log
+a.	Do not log defect fix IDs
+i.	// DEFECT #PRJ-5233 for null check
+
+9.	Clean Comments
+a.	TODO Refactor out duplication – Can be seen in “Task List” windows of Visual Studio
+b.	Summary Comments - Only when the class itself cannot explain the intent
+i.	Describes intent at general level higher than the code
+ii.	Often useful to provide high level overview of classes
+c.	Documentation
+i.	// see www.facebook.com/api for documentation
+
+10.	Ask yourself before writing a Comment
+a.	Could I express what I’m about to type in “code”?
+b.	Am I explaining bad code I’ve just written instead of refactoring?
+c.	Should this simply be a message in a source control commit?
+
+# 7.0	Refactoring Demo
+-  No short names for variables
+-  No good, bad, ok variables (mostly for bool)
+-  Reduce Indentations (levels, cyclomatic complexity)
+-  Comments: remove zombie code, defect numbers, explaing same
+-  Mayfly variables: move variables as down as possible
+-  Guard Clasue: clauses in a different method (basically if condition which stops the method execution)
+-  Return Early: Exit from a method as soon as possible. 
+-  Table driven method: No hard coding of values – put it into a table | Enum | Const
+-  No catching exceptions: Unless needed
+-  Run Tests after refactoring
