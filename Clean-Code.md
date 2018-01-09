@@ -540,3 +540,23 @@ c.	Should this simply be a message in a source control commit?
 -  Table driven method: No hard coding of values – put it into a table | Enum | Const
 -  No catching exceptions: Unless needed
 -  Run Tests after refactoring
+
+# 8.0	Stay Clean
+
+When to Refactor
+-	You need to work with the code
+-	Difficult to comprehend or change
+-	Test coverage to protect from regression: See if the code to be refactored is covered through tests
+
+Broken Windows
+-	Accept No Broken Windows: Once disrespected, will always be disrespected
+
+Code Reviews
+-	Promote proactive cleanliness
+-	Set guidelines
+-	Assures readability: As the reviewer has to read the code to review it
+
+Pair Programming
+-	Code review in real time
+-	Increases quality
+-	Naming and refactoring easier
