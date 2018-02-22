@@ -3,6 +3,7 @@
 
 # SQL Server Transaction Log:
 Purpose:
+  - Critical to the integrity of DB
   - Critical for the mission of HA/DR
   - Critical for the operation of HA/DR
 
