@@ -10,7 +10,7 @@ Purpose:
 Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Durable)
 
 # DB Recovery:
-- Recovery is a process by which SQL Server ensures a DB is brought online in a consistent state after:
+ - Recovery is a process by which SQL Server ensures a DB is brought online in a consistent state after:
    - Crash Recovery
    - Restore from Backup
 
