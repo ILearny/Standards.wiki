@@ -34,7 +34,12 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
       - BACKUP LOG [db] TO DISK = ['log backup path']; GO
       - RESTORE DATABASE [db] FROM DISK = ['full recovery path'] WITH NORECOVERY; GO 
       - RESTORE LOG [db] FROM DISK = ['full recovery path'] WITH NORECOVERY [, STOPAT='08/02/2017 23:25:01']; GO 
-- Bulk Logged Recovery
-
-
-
+- Bulk-Logged Recovery
+   - Offers better performance and a smaller log footprint during bulk load processes
+   - Recovery to the point of each log backup  is supported offering small recovery windows
+   - Point in time recovery is not supported
+   - Can be switched between Full & Bulk Recovery model
+- File Based Backups
+   - Supports partial database restores
+   - Helpful in scenarios where only a single file or filegroup was damaged or lost as it avoids the time to do a complete db restore
+   - Managing file based backups and restore is a complex topic
