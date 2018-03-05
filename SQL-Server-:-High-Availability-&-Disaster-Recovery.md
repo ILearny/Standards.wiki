@@ -43,3 +43,7 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - Supports partial database restores
    - Helpful in scenarios where only a single file or filegroup was damaged or lost as it avoids the time to do a complete db restore
    - Managing file based backups and restore is a complex topic
+
+# Maintenance Plans
+   - Helps to configure the Backups (scheduling)
+   - DB Server > Management > Maintenance Plans
