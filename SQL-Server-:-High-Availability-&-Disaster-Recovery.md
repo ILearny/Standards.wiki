@@ -52,3 +52,7 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - SQL Agent / Custom TSQL Scripts
    - Ola [Hallengren](http://ola.hallengren.com)'s Scripts 
    - 3rd Party Management Tools Ex: RedGate, Idera, Dell and others
+   - Store backups off site
+   - Test your backups regularly. Assume that any backup that hasn't been tested is faulty
+      - Option :: Backup with Checksum > restore to DB > And run CheckDB?
+
