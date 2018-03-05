@@ -8,3 +8,8 @@ Purpose:
   - Critical for the operation of HA/DR
 
 Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Durable)
+
+# Recovery Types:
+Simple Recovery
+Full Recovery
+Bulk Logged Recovery
