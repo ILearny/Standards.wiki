@@ -32,6 +32,8 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - Point in Time Restores
       - BACKUP DATABASE [db] TO DISK = ['full recovery path']; GO
       - BACKUP LOG [db] TO DISK = ['log backup path']; GO
+      - RESTORE DATABASE [db] FROM DISK = ['full recovery path'] WITH NORECOVERY; GO 
+      - RESTORE LOG [db] FROM DISK = ['full recovery path'] WITH NORECOVERY [, STOPAT='08/02/2017 23:25:01']; GO 
 - Bulk Logged Recovery
 
 
