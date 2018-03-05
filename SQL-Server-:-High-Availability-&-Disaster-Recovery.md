@@ -63,7 +63,7 @@ Disaster Recovery from Backups:
         - Log backup > Apply to DR Server
         - Log backup > Apply to DR Server...
         - In case of Disaster, let the DR Server serve the application
-        - Can be automated easily: Log Shipping
+        - Can be automated easily: ****Log Shipping
 
 
 
