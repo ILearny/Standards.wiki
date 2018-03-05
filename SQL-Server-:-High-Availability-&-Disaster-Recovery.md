@@ -14,7 +14,7 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - Crash Recovery
    - Restore from Backup
 
-# Recovery Types: [Recovery Model]  in SQL Server
+## Recovery Types: [Recovery Model]  in SQL Server
 - Simple Recovery
    - Log is mainly used for crash recovery
    - Transaction logs are marked inactive after checkpoint
@@ -44,6 +44,10 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - Helpful in scenarios where only a single file or filegroup was damaged or lost as it avoids the time to do a complete db restore
    - Managing file based backups and restore is a complex topic
 
-# Maintenance Plans
+## Maintenance Plans
    - Helps to configure the Backups (scheduling)
    - DB Server > Management > Maintenance Plans
+
+## Managing Backups
+   - SQL Agent / Custom TSQL Scripts
+   - Ola Hallengren's Scripts [http://ola.hallengren.com]
