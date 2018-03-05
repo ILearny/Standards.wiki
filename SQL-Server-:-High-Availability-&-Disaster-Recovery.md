@@ -50,9 +50,21 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
 
 ## Managing Backups
    - SQL Agent / Custom TSQL Scripts
-   - Ola [Hallengren](http://ola.hallengren.com)'s Scripts 
+   - Ola [Hallengren](http://ola.hallengren.com)'s Scripts *
    - 3rd Party Management Tools Ex: RedGate, Idera, Dell and others
    - Store backups off site
    - Test your backups regularly. Assume that any backup that hasn't been tested is faulty
       - Option :: Backup with Checksum > restore to DB > And run CheckDB?
 
+Disaster Recovery from Backups:
+   - Simple Recovery : can take a very long time to restore large databases
+   - Full Recovery : can take even longer..unless you have a DR Server
+        - Full Backup > Apply to DR Server
+        - Log backup > Apply to DR Server
+        - Log backup > Apply to DR Server...
+        - In case of Disaster, let the DR Server serve the application
+        - Can be automated easily: Log Shipping
+
+
+
+*suggested
