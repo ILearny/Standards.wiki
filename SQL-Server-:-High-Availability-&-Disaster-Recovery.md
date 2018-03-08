@@ -56,15 +56,23 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
    - Test your backups regularly. Assume that any backup that hasn't been tested is faulty
       - Option :: Backup with Checksum > restore to DB > And run CheckDB?
 
-Disaster Recovery from Backups:
+## Disaster Recovery from Backups:
    - Simple Recovery : can take a very long time to restore large databases
    - Full Recovery : can take even longer..unless you have a DR Server
         - Full Backup > Apply to DR Server
         - Log backup > Apply to DR Server
-        - Log backup > Apply to DR Server...
+        - Log backup > Apply to DR Server... (goes on at regular intervals)
         - In case of Disaster, let the DR Server serve the application
         - Can be automated easily: **Log Shipping**
 
+
+# Failover Clustering
+   - Windows Failover Clustering
+
+
+
+Database Log shipping - Database level - DB corrupt
+Failover Clustering - Server Level - Server failure
 
 
 *suggested
