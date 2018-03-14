@@ -78,22 +78,23 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
          - Blue Screens
          - Outages due to : Server Maintenance, Service Packs, Patching, Server Reboots
    - Failover will handle only the Server switch, Data storage should be handled by other means
-   - Pre-Requisites
-      - Same Architecture (32bit / 64bit)
-      - Same OS Version
-      - Same configuration, patch level, etc (RAM, Storage, etc..) (close to same . But Same is preferred)
-      - 2+ Servers
-      - SQL Server
-         - 2 nodes / shared network (standard)
-         - 2+ nodes / multi-subnet (enterprise)
-      - Storage - both nodes can talk to
-         - iSCSI SAN, Fiber SAN, Serial Attached SCSI 
-         - Redundant protection - No single drive failure should bring down DB instance
-      - Redundant Network - no single netcard / switch failure should bring down SQL Server Instance
-         - 2 NICs per node on separate networks (separate switches)
-         - 2 NICs on logical network w/ NIC teaming
-      - Virtual vs Physical
-         - Virtual is supported but requires additional expertise : So far -> SysAdmin, ServerAdmin, SQLServerDBA
+
+## Pre-Requisites
+   - Same Architecture (32bit / 64bit)
+   - Same OS Version
+   - Same configuration, patch level, etc (RAM, Storage, etc..) (close to same . But Same is preferred)
+   - 2+ Servers
+   - SQL Server
+      - 2 nodes / shared network (standard)
+      - 2+ nodes / multi-subnet (enterprise)
+   - Storage - both nodes can talk to
+      - iSCSI SAN, Fiber SAN, Serial Attached SCSI 
+      - Redundant protection - No single drive failure should bring down DB instance
+   - Redundant Network - no single netcard / switch failure should bring down SQL Server Instance
+      - 2 NICs per node on separate networks (separate switches)
+      - 2 NICs on logical network w/ NIC teaming
+   - Virtual vs Physical
+      - Virtual is supported but requires additional expertise : So far -> SysAdmin, ServerAdmin, SQLServerDBA
 
 
 Database Log shipping - Database level - DB corrupt - Disaster Recovery
