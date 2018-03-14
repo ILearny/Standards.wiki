@@ -88,7 +88,12 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
          - 2+ nodes / multi-subnet (enterprise)
       - Storage - both nodes can talk to
          - iSCSI SAN, Fiber SAN, Serial Attached SCSI 
-         - Redundant protection
+         - Redundant protection - No single drive failure should bring down DB instance
+      - Redundant Network - no single netcard / switch failure should bring down SQL Server Instance
+         - 2 NICs per node on separate networks (separate switches)
+         - 2 NICs on logical network w/ NIC teaming
+      - Virtual vs Physical
+         - Virtual is supported but requires additional expertise : So far -> SysAdmin, ServerAdmin, SQLServerDBA
 
 
 Database Log shipping - Database level - DB corrupt - Disaster Recovery
