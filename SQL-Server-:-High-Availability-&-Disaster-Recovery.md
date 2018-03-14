@@ -97,6 +97,7 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
       - Virtual is supported but requires additional expertise : So far -> SysAdmin, ServerAdmin, SQLServerDBA
 
 
+# Other Points
 - Database Log shipping - Database level - DB corrupt - Disaster Recovery
 - Failover Clustering - Server Level - Server failure - High Availability
 
