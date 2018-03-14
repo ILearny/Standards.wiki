@@ -66,13 +66,32 @@ Transaction: An individual unit of work (ACID - Atomic, Consistent, Isolated, Du
         - Can be automated easily: **Log Shipping**
 
 
-# Failover Clustering
+# Failover Clustering - High Availability
    - Windows Failover Clustering
+   - SQL Server Always ON = SQL Server on Windows Fail Over Clustering
+   - Failover Clustering = OS Redundancy
+      - Protection against: 
+         - OS System Crashes
+         - Motherboard failures
+         - Single Server Power Failure
+         - Memory Errors
+         - Blue Screens
+         - Outages due to : Server Maintenance, Service Packs, Patching, Server Reboots
+   - Failover will handle only the Server switch, Data storage should be handled by other means
+   - Pre-Requisites
+      - Same Architecture (32bit / 64bit)
+      - Same OS Version
+      - Same configuration, patch level, etc (RAM, Storage, etc..) (close to same . But Same is preferred)
+      - 2+ Servers
+      - SQL Server
+         - 2 nodes / shared network (standard)
+         - 2+ nodes / multi-subnet (enterprise)
+      - Storage - both nodes can talk to
+         - iSCSI SAN, Fiber SAN, Serial Attached SCSI 
+         - Redundant protection
 
 
-
-Database Log shipping - Database level - DB corrupt
-Failover Clustering - Server Level - Server failure
-
+Database Log shipping - Database level - DB corrupt - Disaster Recovery
+Failover Clustering - Server Level - Server failure - High Availability
 
 *suggested
