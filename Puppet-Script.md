@@ -12,6 +12,19 @@ Why not Scripts:
  - Multiple ways of doing same thing (based on individual)
  - Must be written for each Operating System
 
-Puppet programs are Declarative vs. Procedural (scripts) - Focuses on "What" instead of "How"
+Puppet programs are Declarative vs. Procedural (scripts) - Focuses on "What" instead of "How".
 Puppet abstracts Resources
  - Services, Packages, Files and Directories, Users
+ - Puppet works on different Operating Systems: Linux, Windows, MacOS, Oracle Solaris, HP UX, FreeBSD
+ - Alternatives: [Puppet], SaltStack Enterprise, Enterprise Chef, AnsibleWorks Ansible, CFEngine, Chef
+
+Install Puppet master, Install & Configure puppet Agent, Puppet programs - manifests, Building & using Modules, Windows Configure Management
+
+Puppet doesn't run in Top-Down order. It runs in its own order.
+
+Resource Types:
+ - Package Resource Type
+ - File Resource Type
+ - Service Resource Type
+
+
