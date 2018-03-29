@@ -53,3 +53,10 @@ file { '/info.txt':
   content => inline_template("Created by Puppet at <%= Time.now %>\n"),
 }
 ```
+- Change Restoration
+```
+tail /var/log/messages
+Output: content changed '{md5}c63164616sda846f164f96d4896' to '{md5}c541f6s564654f6464ds6f'
+View: puppet filebucket -l --bucket /var/lib/puppet/clientbucket get /info.txt <c63164616sda846f164f96d4896>
+Change: puppet filebucket -l --bucket /var/lib/puppet/clientbucket restore /info.txt <c63164616sda846f164f96d4896>
+```
