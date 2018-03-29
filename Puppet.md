@@ -40,4 +40,12 @@ Puppet Manifest contains
  - Variables
  - Classes
 
-
+## Code
+- Creating Nodes:
+ node 'name' {
+ }
+- Managing Files
+file { 'info.txt':
+  ensure => '',
+  template =< ''
+}
