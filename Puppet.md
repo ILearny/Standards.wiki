@@ -42,10 +42,14 @@ Puppet Manifest contains
 
 ## Code
 - Creating Nodes:
+```
  node 'name' {
  }
+```
 - Managing Files
-file { 'info.txt':
-  ensure => '',
-  template =< ''
+```
+file { '/info.txt':
+  ensure => 'present',
+  content => inline_template("Created by Puppet at <%= Time.now %>\n"),
 }
+```
