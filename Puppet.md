@@ -27,4 +27,17 @@ Resource Types:
  - File Resource Type
  - Service Resource Type
 
+Configuration
+ - Add Puppet-master IP-Address (172.31.0.201 | 172.31.0.203?) to "c:\windows\system32\drivers\etc\hosts" file
+ - Agent
+   - Modify puppet.conf [agent] server = puppetmsater
+   - puppet agent --verbose --no-daemonize --onetime
+ - Signing Agent Certificates
+
+Puppet Manifest contains
+ - Node definitions
+ - Resource declarations
+ - Variables
+ - Classes
+
 
