@@ -91,4 +91,24 @@ service { $ntpservice:
 }
 ```
 
-Class - A named collection of resource declarations, variables, selectors, or any other puppet code. (not same as OOP class)
+- Class - A named collection of resource declarations, variables, selectors, or any other puppet code. (not same as OOP class)
+```
+class temp {
+  package { 'ntp':
+    ensure => 'installed',
+  }
+}
+node 'wiki' {
+  class { 'temp': }
+}
+```
+- Variables
+```
+class temp {
+  $admintools = ['git', 'nano', 'screen']
+
+  package { $admintools:
+    ensure => 'installed',
+  }
+}
+```
