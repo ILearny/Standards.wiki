@@ -72,9 +72,23 @@ service { 'ntpd':
   ensure => 'running',
   enable => true,
 }
-For ubuntu- It is ntp
+
+-- For ubuntu- It is ntp
 service { 'ntp':
   ensure => 'running',
   enable => true,
 }
+
+-- Selectors
+$ntpservice = $osfamily ? {
+  'redhat' => 'ntpd',
+  'debian' => 'ntp',
+  default => 'ntp',
+}
+service { $ntpservice:
+  ensure => 'running',
+  enable => true,
+}
 ```
+
+Class - A named collection of resource declarations, variables, selectors, or any other puppet code. (not same as OOP class)
