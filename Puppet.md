@@ -60,3 +60,21 @@ Output: content changed '{md5}c63164616sda846f164f96d4896' to '{md5}c541f6s56465
 View: puppet filebucket -l --bucket /var/lib/puppet/clientbucket get /info.txt <c63164616sda846f164f96d4896>
 Change: puppet filebucket -l --bucket /var/lib/puppet/clientbucket restore /info.txt <c63164616sda846f164f96d4896>
 ```
+- Installing a package
+```
+package { 'ntp':
+  ensure => 'installed',
+}
+```
+- Constructing Service Resource Declarations
+```
+service { 'ntpd':
+  ensure => 'running',
+  enable => true,
+}
+For ubuntu- It is ntp
+service { 'ntp':
+  ensure => 'running',
+  enable => true,
+}
+```
