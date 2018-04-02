@@ -112,3 +112,7 @@ class temp {
   }
 }
 ```
+-- Uninstall - to uninstall a package
+```
+  ensure => 'absent'
+```
