@@ -1,4 +1,5 @@
 - Basically for System Administrators
+- Do it manually and then automate it
 
 Challenges of System Admins:
  - Deploying Servers with consistent base configurations
@@ -119,7 +120,7 @@ class temp {
 ```
 
 ## Puppet Modules
-- Creating a module
+- Creating a module : re-usable | clean | readable | maintable
 ```
 puppet module generate yourname-temp --environment production
 ```
@@ -200,7 +201,11 @@ firewall { '000 allow http access'
   action => 'accept',
 }
 ```
+## File Templates
 
+
+
+## Hiera
 
 
 
