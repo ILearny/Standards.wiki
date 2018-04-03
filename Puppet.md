@@ -162,9 +162,44 @@ class { '::apache':
 class { '::apache::mod::php':} 
 -- '::' ensures that "apache" class is installed, puppet looks for the definition on the top in the manifest file
 ```
+- VCS Repo
+```
+vcsrepo { '/var/www/html':
+  ensure: 'present',
+  provider => 'git',
+  source => "https://github.com/sample.git",
+  revision => 'BRANCH_NAME',  
+}
+file { '/var/www/html/index.html':
+  ensure => 'absent',
+}
+-- ensure that this "idnex.html" is deleted so that the git repo can be downloaded
+-- still this may not work. As puppet may run the "vcsrepo" first and then delete the "index.html"
+```
+- Resource Ordering : ordering Arrow
+```
+File['/var/www/html/index.html'] -> Vcsrepo['/var/www/html']
+-- ensures that the File config (mentioned above) is ran before the VcsRepo config (mentioned above)
+```
+- MySQL Module
+```
+puppet module install puppetlabs-mysql --modulepath /etc
 
+class { '::mysql::server':
+  root_password => 'secretpassword', 
+}
+```
+- Firewall Module : To open up firewall for TCP/80 - editing IP tables
+```
+puppet module install puppetlabs-firewall --modulepath /etc
 
-
+class { '::firewall': }
+firewall { '000 allow http access'
+  port => '80',
+  proto => 'tcp',
+  action => 'accept',
+}
+```
 
 
 
