@@ -40,7 +40,8 @@ Puppet Manifest contains
  - Variables
  - Classes
 
-## Code
+# Code
+## Basic 
 - Creating Nodes:
 ```
  node 'name' {
@@ -116,3 +117,75 @@ class temp {
 ```
   ensure => 'absent'
 ```
+
+## Puppet Modules
+- Creating a module
+```
+puppet module generate yourname-temp --environment production
+```
+- Module Structure
+  - manifests: puppet code unique to the module (init.pp starting point - automatically loaded)
+  - files: contains static files
+  - templates: contains files with mixed static and dynamic content, which can use custom variables and facts
+  - lib: custom facts - Ex: puppet automatically sets $osfamily variable. Require Ruby coding
+  - facts.d: conatin external facts. Can use any script or executable to generate facts
+  - tests: for unit testing. Require Ruby coding
+  - spec: for unit testing. Require Ruby coding
+- Loading class inside node.pp / init.pp / site.pp
+```
+include temp
+class { 'temp': }
+```
+- Conditions
+```
+if $osfamily == 'redhat' {
+  package { 'php-xml':
+    ensure => 'present',
+  }
+}
+```
+- Install & Start (use ::)
+```
+class { '::apache': 
+  subscribe => Package[$phpmysql],
+  -- If this "$phmysql" ever changes (Ex: Install/Uninstall)  "apache" service should be restarted 
+  -- Ensures mysql gets installed before apache is installed/started
+}
+```
+- Install Apache Mod PHP - which is a module of Apache and not Puppet
+```
+class { '::apache':
+  path => '/var/www/html',
+  mpm_module => 'prefork',
+  subscribe => package[$phpmysql],
+}
+class { '::apache::mod::php':} 
+-- '::' ensures that "apache" class is installed, puppet looks for the definition on the top in the manifest file
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Links:
+https://forge.puppet.com/
