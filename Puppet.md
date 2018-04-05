@@ -229,21 +229,32 @@ file { 'LocalSettings.php'
   content => template('LocalSettings.erb'),
 }
 ```
+- Drawback is to have all the variables in the .pp file
+
 ## Hiera
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Provides a separate place to store node-sepecific data
+- Not tied to any manifest or module
+- Text file with YAML extension
+```
+class mysite {
+  $metanamespace = hiera('mysite::metanamespace')
+  $server = hiera('mysite::server')
+  $dbserver = hiera('mysite::dbserver')
+}
+```
+- Can have multiple files - But can be overriden with a specific Order
+- Normal Path /etc/puppet/hiera.yaml
+```
+-- heira.yaml
+:backends:
+  - yaml
+:yaml:
+  :datadir: -- points to default dir mentioned above
+:hierarchy:
+  - "%{clientcert}" -- looks in default directru /var/lib/hiera/%{clientcert}.yaml file
+  - common          -- looks in default directru /var/lib/hiera/common.yaml file
+```
+- Creating YAML data, which is defined above
 
 
 
