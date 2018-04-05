@@ -217,7 +217,18 @@ $server   = <%= myserver %>;
 $DBserver = <%= mydbserver %>;
 $DBname   = <%= mydbname %>;
 ```
-
+- Invoking a Template
+```
+$mysitename = "mysite"
+$myserver   = "http://172.1.1.1"
+$mydbserver = "localhost"
+$mydbname   = "temp"
+file { 'LocalSettings.php'
+  path => '/var/www/html/LocalSettings.php'
+  ensure => 'file',
+  content => template('LocalSettings.erb'),
+}
+```
 ## Hiera
 
 
