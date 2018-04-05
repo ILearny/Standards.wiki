@@ -202,8 +202,21 @@ firewall { '000 allow http access'
 }
 ```
 ## File Templates
+- Allows puppet to take a static file (like config file) and insert dynamic content
+- Regular textfile with a .erb extension (erb = Embedded Ruby Block)
+```
+-- LocalSettings.php
+$siteName = "mysite";
+$server   = "http://172.1.1.1";
+$DBserver = "localhost";
+$DBname   = "temp";
 
-
+-- after changes: LocalSettings.erb
+$siteName = <%= mysitename %>;
+$server   = <%= myserver %>;
+$DBserver = <%= mydbserver %>;
+$DBname   = <%= mydbname %>;
+```
 
 ## Hiera
 
