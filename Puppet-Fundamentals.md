@@ -183,24 +183,22 @@ file { '/var/www/html/index.html':
 -- ensure that this "idnex.html" is deleted so that the git repo can be downloaded
 -- still this may not work. As puppet may run the "vcsrepo" first and then delete the "index.html"
 ```
-- Resource Ordering : ordering Arrow
+- Resource Ordering : The examples below create the same ordering relationship:
 ```
-File['/var/www/html/index.html'] -> Vcsrepo['/var/www/html']
--- ensures that the File config (mentioned above) is ran before the VcsRepo config (mentioned above)
-
--- The two examples below create the same ordering relationship:
--- First
+-- First: before
 package { 'openssh-server':
   ensure => present,
   before => File['/etc/ssh/sshd_config'],
 }
--- second
+-- second: require
 file { '/etc/ssh/sshd_config':
   ensure  => file,
   mode    => '0600',
   source  => 'puppet:///modules/sshd/sshd_config',
   require => Package['openssh-server'],
 }
+-- third: ordering arrow
+Package['openssh-server'] -> File['/etc/ssh/sshd_config']
 ```
 
 - MySQL Module
