@@ -317,9 +317,48 @@ class roles::windows-admin {
   - Windows doesn't have a native way to search for and download software packages from Internet
   - Instead we need to download msi or installer package or executable package
   - When we use Puppet to install a software from msi/exe, the source of the file should be specified (File path/ UNC Path - shared path). Windows maintains databse of all installed softwares and a reference of all installed packages with a display name so the package title should match the Windows display name (to know first install the package manually and run 'puppet resource package' to know the windows display name). if display name doesn't match it will try to install the package agian.
-
-
-
+  - Dependency
+    - Linux package manager automatically handles dependency (searches and installs)
+    - Windows: manually dependency should be handled
+```
+### MySQL Workbench installation
+-- Install opentable-download_file module: puppet module install opentable-download_file --modulepath /etc/puppet/environments/production/modules/
+class profiles::windows::mysql-workbench {
+  -- ensure folder exists
+  file { 'c:/temp':
+    ensure => 'directory',
+  }
+  -- download file from internet
+  download_file { "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.30501":
+    url => 'http://download.microsoft.com/download/2/E/6/safg98afg9as8gfas0/vcredist_x64.exe',
+    destination_directory => 'c:\temp',
+  }
+  -- install software
+  package { "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.30501":
+    ensure => 'installed',
+    source => 'c:\temp\/vcredist_x64.exe',
+    install_options => ['/quiet'], -- To stop the "Prompt which asks the user to continue install"  
+  }
+  -- Similarly Need to download and install "Microsoft .NET Framework 4 Client Profile". This executable accepts ['/q'] as install_options
+  -- Similarly Need to download and install "MySQL Workbench 6.2 CE". This executable doesn't needs install_options
+}
+```
+```
+### PuTTy and PuTTYgen
+class profiles::windows::putty {
+  file { 'c:/admin tools/':
+    ensure => 'directory',
+  }
+  download_file { "Download putty":
+    url => 'http://........../putty.exe',
+    destination_path => 'c:\admin tools',
+  }
+  download_file { "Download puttygen":
+    url => 'http://........../puttygen.exe',
+    destination_path => 'c:\admin tools',
+  }
+}
+```
 
 Links:
 https://forge.puppet.com/
