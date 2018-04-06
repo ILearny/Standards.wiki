@@ -1,3 +1,5 @@
+## Intro
+- Puppet master runs only on LINUX. Puppet Agent runs on many platforms
 - Basically for System Administrators
 - Do it manually and then automate it
 
