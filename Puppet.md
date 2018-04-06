@@ -237,7 +237,7 @@ file { 'LocalSettings.php'
 - Text file with YAML extension
 ```
 class mysite {
-  $metanamespace = hiera('mysite::metanamespace')
+  $metanamespace = hiera('mysite::metanamespace')     -- hiera() is deprecated, use 'lookup()' instead
   $server = hiera('mysite::server')
   $dbserver = hiera('mysite::dbserver')
 }
@@ -255,9 +255,32 @@ class mysite {
   - common          -- looks in default directru /var/lib/hiera/common.yaml file
 ```
 - Creating YAML data, which is defined above
+```
+-- wiki.yaml
+---
+mysite::metanamespace: mynamespace
+mysite::server: myserver
 
+-- wikidefault.yaml
+---
+mysite::metanamespace: myoldnamespace
+mysite::server: myoldserver
+mysite::dbserver: myolddbserver
+```
+- Assigning Classes with Hiera
+```
+node 'mysite' {
+  hiera_include('classes')
+}
+node 'mysitetest' {
+  hiera_include('classes')
+}
 
-
+-- mysite.yaml
+classes:
+  - mysite
+  - linux
+```
 
 
 
