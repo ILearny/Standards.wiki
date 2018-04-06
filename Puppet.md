@@ -282,6 +282,42 @@ classes:
   - linux
 ```
 
+# Windows Configuration Management
+- puppet Agent
+  - Download & Install Puppet Agent
+  - Settings are stored in C:\ProgramData (can be accessed only by Admins)
+
+- Generating Agent Certificates
+  - Contact puppet master and generate the certificate signing request
+  - Store the certificate in C:\ProgramData\PuppetLabs\puppet\etc\ssl
+```
+cmd: puppet_interactive
+
+```
+
+- Roles and Profiles
+  - Broken down into sub-classes
+  - Create two modules: roles & profiles
+```
+class profiles{
+}
+class profiles::windows::mysql-workbench {
+}
+class profiles::windows::putty {
+}
+
+class roles {
+}
+class roles::windows-admin {
+  class {'profiles::windows::mysql-workbench':}
+  class {'profiles::windows::putty':}
+}
+```
+- Windows Package Management
+  - Windows doesn't have a native way to search for and download software packages from Internet
+  - Instead we need to download msi or installer package or executable package
+  - When we use Puppet to install a software from msi/exe, the source of the file should be specified (File path/ UNC Path - shared path). Windows maintains databse of all installed softwares and a reference of all installed packages with a display name so the package title should match the Windows display name (to know first install the package manually and run 'puppet resource package' to know the windows display name). if display name doesn't match it will try to install the package agian.
+
 
 
 
