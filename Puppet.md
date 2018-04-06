@@ -152,6 +152,12 @@ class { '::apache':
   -- If this "$phmysql" ever changes (Ex: Install/Uninstall)  "apache" service should be restarted 
   -- Ensures mysql gets installed before apache is installed/started
 }
+-- This can also be done from the other end using
+package { 'php-xml':
+  ensure => 'present',
+  notify => service['sshd'],
+  -- this will notify the service defined with 'sshd' to run
+}
 ```
 - Install Apache Mod PHP - which is a module of Apache and not Puppet
 ```
