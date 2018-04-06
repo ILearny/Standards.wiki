@@ -181,15 +181,13 @@ file { '/var/www/html/index.html':
 ```
 File['/var/www/html/index.html'] -> Vcsrepo['/var/www/html']
 -- ensures that the File config (mentioned above) is ran before the VcsRepo config (mentioned above)
-```
-  - The two examples below create the same ordering relationship:
-```
+
+-- The two examples below create the same ordering relationship:
 -- First
 package { 'openssh-server':
   ensure => present,
   before => File['/etc/ssh/sshd_config'],
 }
-
 -- second
 file { '/etc/ssh/sshd_config':
   ensure  => file,
