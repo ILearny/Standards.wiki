@@ -9,3 +9,10 @@ Display Data:
  - puppet config print confdir
  - puppet config print certname
  - puppet config print { confdir rundir ssldir runinterval }
+
+Puppet script Validation
+ - puppet parser validate hello.pp
+
+
+
+
