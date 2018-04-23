@@ -13,6 +13,16 @@ Display Data:
 Puppet script Validation
  - puppet parser validate hello.pp
 
+Puppet Agent - Runs on Clients and send facts (about the machine) to the server  
+Puppet Server - Collects facts from agents and compiles a catalog for the agents to apply  
+Puppet Apply - A combination of puppet agent and puppet server allowing client to run in a standalone mode  
 
+Controlling the Agent - We currently do want to use the Puppet Agent. This can run as a daemon service so we should check that it us both stopped and disabled  
+```
+service { 'puppet':
+  ensure => 'stopped',
+  enable => false,
+}
+```
 
 
