@@ -2,6 +2,7 @@ Intro:
   - Puppet script should be Idempotent : Same result every time the script is ran
   - Ex: Create User 'kota' with id 101
     - No matter how many times the above script is ran it should result in User 'kota' with Id '101' existence. not necessarily create it.
+  - [Puppet Docs](https://puppet.com/docs)
 
 Display Data:
  - puppet agent --version
@@ -24,5 +25,14 @@ service { 'puppet':
   enable => false,
 }
 ```
+To show all puppet modules that are installed  
+``` puppet module list ```  
+To Install a module  
+``` puppet module install <module_name> ```  
+To install from a manifest  
+``` puppet apply -e "include <module_name>" ```  
+``` include <module_name> ```  
+
+
 
 
