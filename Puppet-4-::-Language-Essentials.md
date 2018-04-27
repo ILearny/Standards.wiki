@@ -33,6 +33,24 @@ To install from a manifest
 ``` puppet apply -e "include <module_name>" ```  
 ``` include <module_name> ```  
 
+Puppet Resources
+  - Package
+  - File
+  - Service
+```
+type { 'title':
+  attribute => value,
+}
+```
 
+Puppet Standard Library
+
+Users and Groups
+
+Hosts
+
+SSH_Authorized_Keys
+
+Resource Defaults
 
 
