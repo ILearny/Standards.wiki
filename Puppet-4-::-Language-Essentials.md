@@ -33,14 +33,26 @@ To install from a manifest
 ``` puppet apply -e "include <module_name>" ```  
 ``` include <module_name> ```  
 
-Puppet Resources
+Puppet Resources - The Big Three
   - Package
+    - ensure => 'installed', 'absent', 'purged', 'latest', '4.1'
   - File
+    - ensure =>
+    - content =>
   - Service
+    - ensure => 'running', 'stopped'
+    - enable => true, false
 ```
 type { 'title':
   attribute => value,
 }
+-- list of all resources
+puppet describe --list
+-- Attributes of a particular resource
+puppet describe <resource_name>
+puppet describe notify
+puppet describe user
+puppet describe user --short
 ```
 
 Puppet Standard Library
