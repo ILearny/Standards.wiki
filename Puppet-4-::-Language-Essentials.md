@@ -54,6 +54,27 @@ puppet describe notify
 puppet describe user
 puppet describe user --short
 ```
+```
+user { 'name':
+  ensure => 'present', 'absent'
+  managehome => true,
+  groups => [ 'sudo', 'users' ],
+  password => pw_hash('Password1', 'SHA-512', 'salt'),
+}
+group { 'admins':
+  ensure => 'present', 'absent'
+}
+host { 'timeserver':
+  ip => '192.168.0.3',
+  host_aliases => 'tock',
+}
+# SSH Authorized Keys
+ssh_authorized_key { 'tux@cenos7':
+  user => 'bob',
+  type => 'ssh-rsa',
+  key => 'sdsa lknsa fe fdsamsamf salmalsdma',
+}
+```
 
 Puppet Standard Library
 
