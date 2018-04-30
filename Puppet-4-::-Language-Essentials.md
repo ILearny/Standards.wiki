@@ -46,9 +46,9 @@ Puppet Resources - The Big Three
 type { 'title':
   attribute => value,
 }
--- list of all resources
+#List of all resources
 puppet describe --list
--- Attributes of a particular resource
+#Attributes of a particular resource
 puppet describe <resource_name>
 puppet describe notify
 puppet describe user
