@@ -54,7 +54,21 @@ puppet describe notify
 puppet describe user
 puppet describe user --short
 ```
+
+NameVar
 ```
+file { '/var/puppet':      #namvar - Path variable is set as namevar. So this is used as path if not explicitly specified
+  ensure => 'present',
+}
+service { 'ntpd':   #namvar - name variable is set as namevar. So this is used as Service Name if not explicitly specified
+  ensure => 'running',
+}
+```
+  
+Puppet Standard Library  & Users and Groups & Hosts & SSH_Authorized_Keys
+```
+puppet module install puppetlabs/stdlib
+
 user { 'name':
   ensure => 'present', 'absent'
   managehome => true,
@@ -75,15 +89,22 @@ ssh_authorized_key { 'tux@cenos7':
   key => 'sdsa lknsa fe fdsamsamf salmalsdma',
 }
 ```
-
-Puppet Standard Library
-
-Users and Groups
-
-Hosts
-
-SSH_Authorized_Keys
-
-Resource Defaults
-
+  
+Resource Defaults  - Defaults is set by Capital letter at the start. **file **defaults at **File** section
+```
+File {
+  owner => 'root',
+  group => 'users'
+  mode => '0664',
+  ensure => 'file',
+}
+file { '/tmp/puppet':
+  ensure => 'directory'
+}
+file { '/tmp/puppet/file1': }
+file { '/tmp/puppet/file2': }
+file { '/tmp/puppet/file3': 
+  mode => '0648',
+}
+```
 
