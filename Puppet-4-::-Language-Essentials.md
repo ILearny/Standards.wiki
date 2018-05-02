@@ -107,4 +107,17 @@ file { '/tmp/puppet/file3':
   mode => '0648',
 }
 ```
+  
+Variables - Are denoted with the $. Puppet4 variable name must start with a lower-case letter or underscore (local scope)  
+Arrays - denoted using [] brackets  
+Hashes - Hashed array contain key pairs. Key also should be quoted.  
+Interpolate - notify { "The ${user_service} is up and running": }  
+Heredoc - To create long multi-line string. The tag END can be anything but must be consistent at the start and the end
+```
+$user_conf = @(END)
+driftfile /var/lib/ntp/drift
+server tock prefer iburst
+server uk.pool.ntp.org
+END
+```
 
