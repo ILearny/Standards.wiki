@@ -209,9 +209,16 @@ service {
   - Step 1: Creating a user and assigning to group "SecretAdmins"
   - Step 2: Creating group "SecretAdmins"
   - Puppet will automatically create Group first and later creates the User
-- Meta-parameter = Notify or Subscribe
+- Meta-parameter = Notify (as before, but also refreshes) or Subscribe (as require, but also refreshes)
 ```
 file { 'file1': notify => service['service1'],}
 service {'service1'}
 # This will ensure that the Service is run after the File task is run. Also ensures that whenever there is a change is File, the service is restarted.
+```
+- Defining Relationships with Arrows : Style Guide advise against it from readability standpoint
+```
+Package[''] -> File[''] ~> Service['']
+# -> = Before
+# ~> = Notify
+# <- = Require
 ```
