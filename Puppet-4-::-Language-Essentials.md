@@ -108,7 +108,7 @@ file { '/tmp/puppet/file3':
 }
 ```
   
-Variables - Are denoted with the $. Puppet4 variable name must start with a lower-case letter or underscore (local scope)  
+Variables - Are denoted with the $. In Puppet 4 variable name must start with a lower-case letter or underscore (local scope). Variables cannot be re assigned. Once the variable is declared and value is assigned, the value cannot be modified (run-time error)   
 Arrays - denoted using [] brackets  
 Hashes - Hashed array contain key pairs. Key also should be quoted.  
 Interpolate - notify { "The ${user_service} is up and running": }  
@@ -120,4 +120,62 @@ server tock prefer iburst
 server uk.pool.ntp.org
 END
 ```
+  
+Facts::  
+Access the Facts using ```facter```  
+Access individual facts:   
+```
+facter kernel  
+facter os.family  
+```
+In Code
+```
+$facts['os']['family']
+
+$osfamily or $::osfamily => Deprecated - Cannot differentiate between normal variables. The values can be overwritten.
+```
+
+Conditional Expressions::  
+- string comparisons are case-insensitive unless we use regular expression matches. Some nested facts are still available as legacy facts at the top level.  
+- if/else 
+```
+if $facts['os']['family'] == 'RedHat' {
+  notify { 'Red Hat': }
+}
+elsif $facts['os']['family'] == 'Debian' {
+  notify { 'Debian': }
+}
+else {
+  fail("Your OS, ${$facts['os']['family']}, is untested )
+}
+```
+- unless
+```
+if $facts['os']['family'] != 'RedHat' {
+  notify { 'Debian': }
+}
+same as
+unless $facts['os']['family'] == 'RedHat' {
+  notify { 'Debian': }
+}
+```
+- Case
+```
+case $facts['os']['family']  {
+  'RedHat': { notify {'This is Red Hat based'} }
+  'Debian': { notify {'This is debian based'} }
+  default: { notify {'Your OS is untested'} }
+}
+```
+- Selector
+```
+$ntp_service = $facts['os']['family'] ? {
+  'Red Hat' => 'ntpd',
+  'Debian' => 'ntp',
+}
+```
+
+
+
+
 
