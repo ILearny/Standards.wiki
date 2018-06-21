@@ -186,4 +186,11 @@ $facts['networking']['fqdn'] =~ /\.example\.com$/   -- escape . with \
 each ($facts['partitions']) | $devname, $devprops | { }
 ```
 
-
+## Resources
+- Ordering
+  - Manifest: default in Puppet 4
+  - Title-hash: default in all previous versions to Puppet 4. Randomized on the resource title but consistent between runs
+  - Random: default in all previous versions to Puppet 4
+```
+puppet apply --ordering=random init.pp
+```
