@@ -132,7 +132,7 @@ In Code
 ```
 $facts['os']['family']
 
-$osfamily or $::osfamily => Deprecated - Cannot differentiate between normal variables. The values can be overwritten.
+$osfamily or $::osfamily  # Deprecated - Cannot differentiate between normal variables. The values can be overwritten.
 ```
 
 ## Conditional Expressions
@@ -177,9 +177,9 @@ $ntp_service = $facts['os']['family'] ? {
 - Regular Expression Matching (case sensitive)
 ```
 $facts['os']['family'] =~ /RedHat/
-$facts['os']['family'] =~ /^RedHat$/   -- Exact matching
-$facts['networking']['fqdn'] =~ /^www\d/   -- www.__ any digits
-$facts['networking']['fqdn'] =~ /\.example\.com$/   -- escape . with \
+$facts['os']['family'] =~ /^RedHat$/   # Exact matching
+$facts['networking']['fqdn'] =~ /^www\d/   # www. followed by digits
+$facts['networking']['fqdn'] =~ /\.example\.com$/   # escape . with \
 ```
 - Iteration
 ```
@@ -193,4 +193,25 @@ each ($facts['partitions']) | $devname, $devprops | { }
   - Random: default in all previous versions to Puppet 4
 ```
 puppet apply --ordering=random init.pp
+```
+-  Use Before, Require for handling dependencies
+-  Proper case references
+  - Use lower case when defining
+  - Use Upper case followed by lower case when referencing
+```
+file {}  # Define a file
+service {
+  require => File[],  # Reference the file
+}
+```
+- AutoRequire
+  - Puppet automatically sets the ordering if it can find the dependency. Ex:-
+  - Step 1: Creating a user and assigning to group "SecretAdmins"
+  - Step 2: Creating group "SecretAdmins"
+  - Puppet will automatically create Group first and later creates the User
+- Meta-parameter = Notify or Subscribe
+```
+file { 'file1': notify => service['service1'],}
+service {'service1'}
+# This will ensure that the Service is run after the File task is run. Also ensures that whenever there is a change is File, the service is restarted.
 ```
