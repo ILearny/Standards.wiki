@@ -135,7 +135,7 @@ $facts['os']['family']
 $osfamily or $::osfamily => Deprecated - Cannot differentiate between normal variables. The values can be overwritten.
 ```
 
-Conditional Expressions::  
+## Conditional Expressions::  
 - string comparisons are case-insensitive unless we use regular expression matches. Some nested facts are still available as legacy facts at the top level.  
 - if/else 
 ```
