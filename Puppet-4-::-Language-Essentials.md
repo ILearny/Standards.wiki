@@ -174,8 +174,16 @@ $ntp_service = $facts['os']['family'] ? {
   'Debian' => 'ntp',
 }
 ```
-
-
-
+- Regular Expression Matching (case sensitive)
+```
+$facts['os']['family'] =~ /RedHat/
+$facts['os']['family'] =~ /^RedHat$/   -- Exact matching
+$facts['networking']['fqdn'] =~ /^www\d/   -- www.__ any digits
+$facts['networking']['fqdn'] =~ /\.example\.com$/   -- escape . with \
+```
+- Iteration
+```
+each ($facts['partitions']) | $devname, $devprops | { }
+```
 
 
