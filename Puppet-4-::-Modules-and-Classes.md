@@ -31,4 +31,4 @@ Environments -> Modules -> classes -> parameters -> Inheritance -> Custom Resour
   - To skip all we can use ```puppet module generate skota/test --skip-interview``` - This will use the defaults
   - stores data in metadata.json
   - This will help us in versioning our Modules
-
+  - ```tree module``` will list down the file structure
