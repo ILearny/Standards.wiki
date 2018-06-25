@@ -39,6 +39,8 @@ ntp/manifests/config.pp    # create a file name under module's manifest folder
 
 class ntp::config {        # class name should be prefixed by base class as shown (ntp::)
 }
+
+include ntp::config
 ```
 
 
