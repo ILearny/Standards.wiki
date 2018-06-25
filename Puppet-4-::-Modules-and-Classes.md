@@ -32,3 +32,13 @@ Environments -> Modules -> classes -> parameters -> Inheritance -> Custom Resour
   - stores data in metadata.json
   - This will help us in versioning our Modules
 - ```tree module``` will list down the file structure
+
+## Sub Classes
+```
+ntp/manifests/config.pp    # create a file name under module's manifest folder
+
+class ntp::config {        # class name should be prefixed by base class as shown (ntp::)
+}
+```
+
+
