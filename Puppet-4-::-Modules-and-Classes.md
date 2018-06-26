@@ -78,18 +78,20 @@ include ::test
   - we can use validation functions that are provided by puppetlabs/stdlib
     - Ex: validate_re(<string_to_test>, <regular_expression>)
   - Implementation example
-  ```
-  class test ($param = 'daily') {
-    $allowed = [
-                 '^daily$',    # starts with daily ^
-                 '^weekly$'      # ends with weekly $
-               ]
+```
+class test ($param = 'daily') {
+  $allowed = [
+               '^daily$',    # starts with daily ^
+               '^weekly$'      # ends with weekly $
+             ]
 
-    validate_re($param, $allowed)    # will print out a message saying the allowed param (daily, weekly)
+  validate_re($param, $allowed)    # will print out a message saying the allowed param (daily, weekly)
 
-    file {'temp':
-      ensure => 'present',
-      content => file("etc/${param}"),      # run-time error if "etc/daily" file doesn't exists
-    }
+  file {'temp':
+    ensure => 'present',
+    content => file("etc/${param}"),      # run-time error if "etc/daily" file doesn't exists
   }
-  ```
+}
+```
+
+
