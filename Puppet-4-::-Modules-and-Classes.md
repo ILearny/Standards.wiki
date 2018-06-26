@@ -45,22 +45,25 @@ notify => Class['ntp::config']     # usage 2
 ```
 
 ## Parameterized Classes
+- Examples below:
 ```
-class test ($param = 'kota') {            # $param is a parameter and it's default value is 'kota'.
+class test ($param = 'daily') {            # $param is a parameter and it's default value is 'daily'
   file {'temp':
     ensure => 'present',
-    content => file("etc/${param}"),      # run-time error if "etc/kota" file doesn't exists
+    content => file("etc/${param}"),      # run-time error if "etc/daily" file doesn't exists
   }
 }
 
-class test (String $param = 'kota') {     # Ensuring that only string type can be sent as $param 
+class test (String $param = 'weekly') {     # Ensuring that only string type can be sent as $param 
 
 # Including the class 
 class { 'test': }
+
 # Including the class - with parameter
 class { 'test': 
-  param => 'sandesh',
+  param => 'weekly',
 } 
+
 # using Include
 include test
 include ::test   # scope?
@@ -70,3 +73,23 @@ class {'test':}
 include test
 include ::test
 ```
+
+- Validation 
+  - we can use validation functions that are provided by puppetlabs/stdlib
+    - Ex: validate_re(<string_to_test>, <regular_expression>)
+  - Implementation example
+  ```
+  class test ($param = 'daily') {
+    $allowed = [
+                 '^daily$',    # starts with daily ^
+                 '^weekly$'      # ends with weekly $
+               ]
+
+    validate_re($param, $allowed)    # will print out a message saying the allowed param (daily, weekly)
+
+    file {'temp':
+      ensure => 'present',
+      content => file("etc/${param}"),      # run-time error if "etc/daily" file doesn't exists
+    }
+  }
+  ```
