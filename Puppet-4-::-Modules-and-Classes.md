@@ -69,8 +69,8 @@ include test
 include ::test   # scope?
 
 # same result
-class {'test':}
-include test
+class {'test':}      # Declaring a class using Resource style
+include test         # Declaring a class using Include style
 include ::test
 ```
 
