@@ -1,3 +1,5 @@
+- Andrew Mallet (Puppet 4: Working with Modules and Classes)  
+
 Environments -> Modules -> classes -> parameters -> Inheritance -> Custom Resources
   
 ## Environments & Modules
@@ -119,3 +121,5 @@ class ntp::params {
   }
 }
 ```
+
+## Custom Resource Types
