@@ -93,5 +93,29 @@ class test ($param = 'daily') {
   }
 }
 ```
+- Parser validation ```puppet parser validate file.pp```
+- Inheritance
+```
+class ntp::config (
+    $location = 'london',
+    $admingroup =$ntp::params::admingroup,
+    ) inherits ntp::params
+{
 
-
+}
+class ntp::params {
+  case $facts['os']['family'] {
+    'RedHat': {
+      $ntp_service = 'ntpd'
+      $admingroup = 'wheel'
+    }
+    'RedHat': {
+      $ntp_service = 'ntp'
+      $admingroup = 'sudo'
+    }
+    default: {
+      fail("Your ${facts['os']['family']} is not supported")
+    }
+  }
+}
+```
