@@ -123,3 +123,39 @@ class ntp::params {
 ```
 
 ## Custom Resource Types
+- Create a ruby file under "type" directory "myfile.rb"
+```
+Puppet::Type.newtype(:myfile) do
+  desc "My File Type"
+  ensurable
+  newparam(:path, :namevar => true)  do
+    desc "The file path"
+  end
+end
+```
+- Provider : Create a file under "provider/myfile" directory "posix.rb"
+```
+Puppet::Type.type(:myfile).provide(:posix) do
+  desc "Simple File Support"
+  
+  def exists?
+    File.exists?(@resource[:name])
+  end
+  
+  def create
+    File.open(@resource[:name], "w") { |f| f.puts "" }
+  end
+
+  def destroy
+    File.unlink(@resource[:name])
+  end
+
+end
+
+# usage
+class test {
+  myfile { '/etc/myfile':
+    ensure => present
+  }
+}
+```
