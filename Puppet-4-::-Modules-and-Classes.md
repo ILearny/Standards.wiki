@@ -181,6 +181,6 @@ class test {
 }
 ```
 
-
-
-
+- Custom Resource Types :  These are written in ruby and are used when a specific type is required but does not exist. Ths maybe because you want to control some system setting such as http proxy that is not manageable with standard types. # what has to be done. Location 'lib/puppet/type/'
+- Custom Providers: These too, are written in ruby and are used to control how the resource state will be obtained. # how to achieve that. Location 'lib/puppet/provider/<typename>/'
+- Defined Types: These are written in Puppet and extend existing resource types. Location 'manifests/'
