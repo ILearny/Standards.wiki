@@ -60,10 +60,10 @@ file { $title :
 ```
 define ntp:admin_file ( $ntp_location = 'london' ) {
   $ntp_regional_server = $ntp_location ? {
-  'london' => 'uk.pool.ntp.org',
-  'paris' => 'uk.pool.ntp.org',
-  'nyc' => 'uk.pool.ntp.org',
-  default => 'pool.ntp.org',
+    'london' => 'uk.pool.ntp.org',
+    'paris' => 'fr.pool.ntp.org',
+    'nyc' => 'us.pool.ntp.org',
+    default => 'pool.ntp.org',
   }
   $ntp_local_server = '192.168.0.0'
 
@@ -82,3 +82,33 @@ class ntp::config ( $location = 'london' ) {
   }
 }
 ```
+- Logic with non-printing tags
+```
+# if
+<% if @monitor == false -%>
+  disable monitor
+<% end -%>
+
+# loop (each)
+$ntp_regional_server = $ntp_location ? {
+  'london' => ['uk.pool.ntp.org', 'ie.pool.ntp.org'],
+  'paris' => ['fr.pool.ntp.org', 'de.pool.ntp.org'],
+  'nyc' => ['us.pool.ntp.org', 'ca.pool.ntp.org'],
+  default => ['uk.ntp.org', 'us.pool.ntp.org'],
+}
+<% @ntp_regional_server.each do |s| -%>
+  server <%= s %>
+<% end -%>
+```
+- Validating ERB templates (mainly on ruby env not on puppet env) - Syntax Check
+  - we need to use the 'erb' and the ruby command
+  - In /opt/puppetlabs/puppet/bin path. set PATH variable     #global
+  - ./erb -PxT '-' <template.erb> | ./ruby -c                 #relative path
+
+```
+<%= ... %>   # Expression tags
+<% ... -%>   # Ruby Code
+```
+
+## Working with EPP templates
+
