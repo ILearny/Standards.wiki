@@ -1,0 +1,31 @@
+- Andrew Mallet
+- ERB: Embedded Ruby Language (any version of puppet). Uses ruby code within tags and require basic ruby knowledge. Variables begin with @ symbol.
+  - template = read a template
+  - inline_template = read a string
+```
+$down_time = '23:00'
+$motd = @(END)
+Welcome to the server: <%= @facts['networking']['fqdn'] %>
+The server will be shutdown today at: <%= @down_time %>
+END
+
+file { 'etc/motd'
+  ensure => 'file',
+  content => inline_template($motd),
+}
+```
+- EPP: Embedded Puppet (Requires Version 4 +). Uses puppet expressions within tags and easier validation tools.
+  - epp = read a template
+  - inline_epp = read a string
+```
+$motd = @(END)
+Welcome to the server: <%= $facts['networking']['fqdn'] %>
+The server will be shutdown today at: <%= $down_time %>
+END
+
+file { 'etc/motd'
+  ensure => 'file',
+  content => inline_epp($motd, {'down_time' => '17:00' }, ),
+}
+```
+
