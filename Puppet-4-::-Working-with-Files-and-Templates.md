@@ -56,3 +56,29 @@ file { $title :
   ...
 }
 ```
+- Admin.pp file
+```
+define ntp:admin_file ( $ntp_location = 'london' ) {
+  $ntp_regional_server = $ntp_location ? {
+  'london' => 'uk.pool.ntp.org',
+  'paris' => 'uk.pool.ntp.org',
+  'nyc' => 'uk.pool.ntp.org',
+  default => 'pool.ntp.org',
+  }
+  $ntp_local_server = '192.168.0.0'
+
+  file { $title :
+    content => template('ntp/ntp.conf.erb'),      # assumes the template directory so no need to mention
+    owner => 'root',
+    group => 'admingroup',
+    ensure => file,
+  }
+}
+
+# usage
+class ntp::config ( $location = 'london' ) {
+  ntp::admin_file { '/etc/ntp.conf':
+    ntp_location => $location,
+  }
+}
+```
