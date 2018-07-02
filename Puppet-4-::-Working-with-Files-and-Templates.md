@@ -29,3 +29,30 @@ file { 'etc/motd'
 }
 ```
 
+## Working with ERB Templates
+- located in the <module-name>/templates/ directory
+- Create ntp.conf.erb file
+```
+# Managed by Puppet - do not edit
+server <%= @ntp_local_server %> iburst prefer
+server <%= @nto_regional_server %>
+driftfile /var/lib/ntp/drift
+```
+- Setting variables
+```
+#ntp/manifests/admin_file.pp
+
+$ntp_regional_server = $ntp_location ? {
+  'london' => 'uk.pool.ntp.org',
+  'paris' => 'uk.pool.ntp.org',
+  'nyc' => 'uk.pool.ntp.org',
+  default => 'pool.ntp.org',
+}
+$ntp_local_server = '192.168.0.0'
+
+#usage
+file { $title :
+  content => template('ntp/ntp.conf.erb')       # assumes the template directory so no need to mention
+  ...
+}
+```
