@@ -151,4 +151,14 @@ $ntp_local_server = '192.168.0.0'
 - Validating EPP templates: ```puppet epp validate <EPP file>```
 - Validate & Render EPP templates: ```puppet epp validate <EPP file> --values '{ m => 3, param => value}' ```
 
+## Delivering Files with Puppet
+- Purging Resources
+```
+resources { 'host' :
+  purge => true,    # host resources that are not managed by puppet will be removed
+  noop => true,     # no-operation. Not going to do anything. (remove after development?)
+}
+```
+
+
 
