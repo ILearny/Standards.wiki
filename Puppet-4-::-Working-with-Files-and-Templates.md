@@ -111,4 +111,44 @@ $ntp_regional_server = $ntp_location ? {
 ```
 
 ## Working with EPP templates
+- Variables
+```
+# Managed by Puppet - do not edit
+server <%= $ntp_local_server %> iburst prefer
+```
+- Logic with non-printing tags
+```
+# if
+<% unless $monitor == true { -%>
+  disable monitor
+<% } -%>
+```
+- Iteration
+```
+# The "-" at the end suppresses the line feed. Ensure that no characters are there after -%> (not even an empty space)
+<% $ntp_regional_server.each |$server| { -%>
+  server <%= $server %>
+<% } -%>
+```
+- Usage
+```
+$monitor = false
+$ntp_regional_server = $ntp_location ? {
+  'london' => 'uk.pool.ntp.org',
+  'paris' => 'fr.pool.ntp.org',
+  'nyc' => 'us.pool.ntp.org',
+  default => 'pool.ntp.org',
+}
+$ntp_local_server = '192.168.0.0'
+
+ file { $title :
+    content => epp('ntp/ntp.conf.erb', {'monitor' => $monitor, 'ntp_local_server' => $ntp_local_server, 'ntp_regional_server' => $ntp_regional_server, } ),
+    owner => 'root',
+    group => 'admingroup',
+    ensure => file,
+  }
+```
+- Validating EPP templates: ```puppet epp validate <EPP file>```
+- Validate & Render EPP templates: ```puppet epp validate <EPP file> --values '{ m => 3, param => value}' ```
+
 
