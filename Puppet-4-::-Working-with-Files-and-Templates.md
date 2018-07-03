@@ -158,6 +158,26 @@ resources { 'host' :
   purge => true,    # host resources that are not managed by puppet will be removed
   noop => true,     # no-operation. Not going to do anything. (remove after development?)
 }
+
+# usage
+class host_entries {
+  host { 'localhost':
+    ip => '127.0.0.1',
+  }
+  host { $facts['networking']['fqdn']:
+    ip => $facts['networking']['ip'],
+  }
+  
+  host { 'centos7':                   #2.0 error: Duplicate declaration Host[centos]
+    ip => '192.168.56.15',
+  }
+
+  resources { 'host':
+    purge => true,
+  }
+}
+
+# puppet apply-e 'include host_entries'
 ```
 
 
