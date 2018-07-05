@@ -209,5 +209,5 @@ class host_entries {
   }
 }
 ```
-
+- any manual entry to etc/hosts file other than puppet will be removed on the next puppet run because of "purge=>true"
 
