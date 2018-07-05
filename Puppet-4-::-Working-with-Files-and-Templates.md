@@ -217,7 +217,9 @@ class host_entries {
 file { '/etc/yum.repos.d' :
   ensure => 'directory',
   source => 'puppet:///modules/centos_repo/repos',
-  recurse => true,                            # copy content in the directory too
-  purge => true,                              # remove everything and copy fresh so that no manual changes will persist
+  recurse => true,         # copy content in the directory too
+  purge => true,           # remove everything and copy fresh so that no manual changes will persist
 }
 ```
+
+## Standard library
