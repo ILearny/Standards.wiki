@@ -164,11 +164,11 @@ class host_entries {
   host { 'localhost':
     ip => '127.0.0.1',
   }
-  host { $facts['networking']['fqdn']:
+  host { $facts['networking']['fqdn']:               # this also centos so error. on other system this should work fine.
     ip => $facts['networking']['ip'],
   }
   
-  host { 'centos7':                   #2.0 error: Duplicate declaration Host[centos]
+  host { 'centos7':             #2.0 error: Duplicate declaration Host[centos]. Fix check before creating (usign unless)
     ip => '192.168.56.15',
   }
 
@@ -179,6 +179,35 @@ class host_entries {
 
 # puppet apply-e 'include host_entries'
 ```
+- Encapsulating logic in Defined Types
+```
+define host_entries::host_entry ( $ip, ) {
+  unless $facts['netowrking']['fqdn'] == $title {
+    host { $title :
+      ip => $ip,
+    }
+  }
+}
 
+class host_entries {
+  host { 'localhost':
+    ip => '127.0.0.1',
+  }
+  host { $facts['networking']['fqdn']:
+    ip => $facts['networking']['ip'],
+  }
+  
+  host_entries::host_entry { 'ubuntu':
+    ip => '192.168.56.16',
+  }
+  host_entries:;host_entry { 'centos7':
+    ip => '192.168.56.15',
+  }
+
+  resources { 'host':
+    purge => true,
+  }
+}
+```
 
 
