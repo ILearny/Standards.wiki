@@ -223,3 +223,54 @@ file { '/etc/yum.repos.d' :
 ```
 
 ## Standard library
+- [puppetlabs/stdlib](https://forge.puppet.com/puppetlabs/stdlib)    # few functionalities are dependent on other modules
+- Ex: file_line - Ensures that the complete line exists in the file specified. If not puppet adds this line to the end of the file
+```
+# single entry
+file_line { '/etc/ssh/sshd_config':
+  line=> 'PermitRootLogin yes',
+}
+```
+```
+# Multiple lines withing the same file
+File_line { path => 'etc/ssh/sshd-config', }
+file { 'PermitRootYes':
+  line => 'PermitRootLogin yes',
+}
+file { 'PermitRootNo':
+  line => 'PermitRootLogin no',
+  ensure => 'absent',
+}
+```
+```
+# regular expressions
+File_line { path => 'etc/ssh/sshd-config', }
+file { 'PermitRootYes':
+  line => 'PermitRootLogin yes',
+  match => '^\s*PermitRootLogin\s+yes',
+}
+
+# Better - replaces both 'PermitRootLogin yes' & 'PermitRootLogin no'
+File_line { path => 'etc/ssh/sshd-config', }
+file { 'PermitRootYes':
+  line => 'PermitRootLogin yes',
+  match => '^PermitRootLogin\s+[a-z]',
+}
+```
+
+- Cleaning Configurations
+  - deleting commented and empty lines
+```
+File_line { path => 'etc/ssh/sshd-config', }
+file_line { 'clean':
+  ensure => 'absent',
+  match_for_absence => true,
+  replace => false,
+  match => '^$|^#',     # ^ begin of line. $ end of line. # comments
+  multiple => true,
+}
+```
+
+
+
+
