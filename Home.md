@@ -1,1 +1,5 @@
-Welcome to the Standards wiki!
+## Puppet
+- [Puppet - Fundamentals](https://github.com/ILearny/Standards/wiki/Puppet-::-Fundamentals)
+- [Puppet 4 - Language Essentials](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Language-Essentials)
+- [Puppet 4 - Modules & classes](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Modules-and-Classes)
+- [Puppet 4 - Working with Files & Templates](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Working-with-Files-and-Templates)
