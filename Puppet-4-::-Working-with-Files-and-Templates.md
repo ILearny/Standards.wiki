@@ -260,16 +260,16 @@ file { 'PermitRootYes':
 
 - Cleaning Configurations
   - deleting commented and empty lines
-```
-File_line { path => 'etc/ssh/sshd-config', }
-file_line { 'clean':
-  ensure => 'absent',
-  match_for_absence => true,
-  replace => false,
-  match => '^$|^#',     # ^ begin of line. $ end of line. # comments
-  multiple => true,
-}
-```
+  ```
+  File_line { path => 'etc/ssh/sshd-config', }
+  file_line { 'clean':
+    ensure => 'absent',
+    match_for_absence => true,
+    replace => false,
+    match => '^$|^#',     # ^ begin of line. $ end of line. # comments
+    multiple => true,
+  }
+  ```
 
 
 
