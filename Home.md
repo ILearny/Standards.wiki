@@ -3,3 +3,6 @@
 - [Puppet 4 - Language Essentials](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Language-Essentials)
 - [Puppet 4 - Modules & classes](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Modules-and-Classes)
 - [Puppet 4 - Working with Files & Templates](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Working-with-Files-and-Templates)
+
+## SQL Server
+- [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
