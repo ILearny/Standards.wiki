@@ -271,6 +271,19 @@ file { 'PermitRootYes':
   }
   ```
 
-
+- File parts with Concat ``` puppet module install puppetlabs/concat```
+  - Gives us two resource types: concat and concat::fragment
+  ```
+  concat { '/etc/motd':
+    ensure => present,        # ensure that file exists
+    ensure_newline => true,   # ensure that if fragments don't have new line at the end of the file. We add new line at the end of each fragment
+  }
+  
+  concat::fragement { 'localcontent':
+    target => '/etc/motd',
+    source => 'file:///etc/motd.local'
+    order => '02',
+  }
+  ```
 
 
