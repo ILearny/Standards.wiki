@@ -6,3 +6,11 @@
 
 ## SQL Server
 - [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
+
+## Generic
+- [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
+- [Useful Commands](https://github.com/ILearny/Standards/wiki/Useful-Commands)
+
+## Standards
+- [Clean Code](https://github.com/ILearny/Standards/wiki/Clean-Code)
+- [Coding Standards](https://github.com/ILearny/Standards/wiki/Coding-Standards)
