@@ -264,7 +264,7 @@ file { 'PermitRootYes':
   File_line { path => 'etc/ssh/sshd-config', }
   file_line { 'clean':
     ensure => 'absent',
-    match_for_absence => true,
+    match_for_absence => true,   # match for deletions
     replace => false,
     match => '^$|^#',     # ^ begin of line. $ end of line. # comments
     multiple => true,
