@@ -1,6 +1,6 @@
 - An Open source framework which helps to create, process and manage background jobs
-- https://www.hangfire.io/
-- Repo: https://github.com/ILearny/Hangfire
+- [Hangfire](https://www.hangfire.io/)
+- [Actual Repo](https://github.com/HangfireIO/Hangfire) | [Forked Repo](https://github.com/ILearny/Hangfire)
 
 ## Types:
 - Fire-and-forget jobs
