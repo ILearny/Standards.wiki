@@ -8,6 +8,13 @@
   ```
   var jobId = BackgroundJob.Enqueue(() => Console.WriteLine("Fire-and-forget!"));
   ```
+  - steps:
+    - Serialize method and parameters
+    - Create new background job based on the serialized information
+    - Save to Job Storage and Queue
+    - Return to Caller
+    - Hangfire server picks up Job and processes
+    - Job status updated
 - Delayed jobs
   - Delayed jobs are executed only once too, but not immediately, after a certain time interval.
   ```
