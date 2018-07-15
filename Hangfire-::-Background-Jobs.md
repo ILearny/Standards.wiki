@@ -1,6 +1,7 @@
 - An Open source framework which helps to create, process and manage background jobs
 - [Hangfire](https://www.hangfire.io/)
 - [Actual Repo](https://github.com/HangfireIO/Hangfire) | [Forked Repo](https://github.com/ILearny/Hangfire)
+- provides a dashboard to monitor/control the Jobs
 
 ## Types:
 - Fire-and-forget jobs
@@ -20,11 +21,16 @@
   ```
   var jobId = BackgroundJob.Schedule( () => Console.WriteLine("Delayed!"), TimeSpan.FromDays(7));
   ```
+  - Ensure that ASP.Net application is configured to always run in IIS
+  - Hangfire server checks every 15 seconds to see if there are any scheduled jobs
 - Recurring jobs
   - Recurring jobs fire many times on the specified CRON schedule.
   ```
-  RecurringJob.AddOrUpdate( () => Console.WriteLine("Recurring!"), Cron.Daily);
+  RecurringJob.AddOrUpdate("JOB_ID", () => Console.WriteLine("Recurring!"), Cron.Daily);
   ```
+  - Cron types \ Cron expressions used to schedule the recurring time
+  - RemoveIfExists(jobId) -> To remove if there is a recurring Job
+  - Trigger(jobId) -> trigger the job at any time without affecting the schedule
 - Continuations
   - Continuations are executed when its parent job has been finished.
   ```
@@ -37,23 +43,38 @@
   {
       x.Enqueue(() => Console.WriteLine("Job 1"));
       x.Enqueue(() => Console.WriteLine("Job 2"));
-  });
+  },
+  "Batch jobs" -> Description of batch jobs
+  );
   ```
+  - Nuget package Hangfire.Pro
+  - Configuration.useBatches() -> to show background jobs in dashboard
 - Batch Continuations Pro
   - Batch continuation is fired when all background jobs in a parent batch finished.
   ```
-  BatchJob.ContinueWith(batchId, x =>
+  BatchJob.ContinueWith(parentJobId, x =>
   {
       x.Enqueue(() => Console.WriteLine("Last Job"));
   });
   ```
+  - Child batch job starts after Parent job
 
+- Generic Comments
+  - .ContinueWith() -> Is available for all jobs Ex: BackgroundJob.ContinueWith() & BatchJob.ContinueWith()
+  - Any paramters can be used (should be serializable - json)
+  - Reference parameters (ref & out) are not supported (as the memory location may not be available for the background Job)
+  - Use concrete values where possible. Ex: Store id and send the same to Job.
+  - Passing Dependencies (for injected objects)
+    - Preferably make jobs Static Background Methods
+    - For reference objects
+      - JobActivator creates an instance using default constructor
+      - Constructor for Unit Testing
 
-
-
-
-
-
-
-
+## Hangfire Dashboard & Job Storage
+- Written as OWIN Middleware (ASP.Net, Nancy, ServiceStack)
+- OWIN Self-host (Console app | Windows services)
+- Requirements
+  - Microsoft.OWIN.Host.SystemWeb
+  - OWIN startup class
+    - app.UseHangfireDashboard()
 
