@@ -119,5 +119,43 @@
     - hangfire.Pro.Redis
     - .UseRedisStorage("localhost:6379", 0, options)
 
+## Best practices, Scaling out & Performance
+- Background Job Code
+  - Reentrant methods
+    - Interruptible: The job is done at in-memory first and later saved into the database
+    - repeatable for retries
+  - Method parameters
+    - should be small and simple
+    - Use primitives datatypes instead of objects - because of the serialization process
+      - Send an ID and later load the data in the job code as required
+  - Unit tests, IOC and filters
+  - Tracking Job Progress - to inform users about the status
+    - Polling v/s Pushing (Signal R)
+- Unit Tests
+  - IBackgroundJobclient: instead of BackgroundJob
+  - Enables mocking
+- IOC
+  - Hangfire.Autofac
+  ```
+  var builder = new ContainerBuilder();
+  builder.RegisterType<>().As<I>().WithParameter("paramname", paramObject);
+  var container = builder.Build();
+  GlobalConfiguration.Configuration.UseAutofacActivator(container);
+  ```
+  - Hangfire.Ninject
+  - Hangfire.SimpleInjector
+  - Hangfire.Windsor
+
+
+
+
+
+
+
+
+
+
+
+
 
 
