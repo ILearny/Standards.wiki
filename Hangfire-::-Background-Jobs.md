@@ -146,16 +146,56 @@
   - Hangfire.SimpleInjector
   - Hangfire.Windsor
 
+## Job Filters
+- Certain events can be intercepted
+  - Creation of background jobs
+  - Start background processing
+  - Status change of background jobs
+  - Can be applied to
+    - Methods
+    - Classes
+    - Entire application (Global)
+- Creating Filter Attribute:
+  - JobFilter should inherit JobFilterAttribute
+  - IApplyStateFilter -> For Status change events
+  - IClientFilter -> OnCreating / OnCreated Jobs
+  - IElectStatefilter
+  - IServerFilter
+- Using Filter Attribute
+  - [Custom_JobFilterAttribute] above Class/Method definition
+  - Global: ``` GlobalJobFilters.Filters.Add(new Custom_JobFilterAttribute()); ``` in Startup.cs
 
-
-
-
-
-
-
-
-
-
-
-
+## Deployment
+- Hangfire server in an ASP.NET web app
+  - Configure IIS web app as always running
+    - Asp.Net auto-start web applications
+    - Hangfire.io
+    - Azure switch on auto-start
+  - Separate out Hangfire Server (from Asp.Net app -> may be to a windows service) - remove application dependency
+    - Create a windows Service
+    - Install [TopShelf](http://topshelf-project.com/) - Make it run and behave like a Windows Service (Nuget package)
+      - Lets us run Windows service as a console application
+    - Install Hangfire.Core & hangfire.SqlServer (Nuget package)
+    - Install TestProject.Data , TestProject.Models , TestProject.OptimizationEngine
+    - Install Logging Framework (Nuget package)
+  - Multiple instances of console application can be started for Scaling-out
+    - Start => _server = new BackgroundJobServer | Stop => _server.Dispose();
+- Multiple Queues
+  - Queues with different priorities
+  - Split queues by server
+  - How
+    - Background job code set Queue Attribute
+    ```
+    [Queue("critical")] -> Class, Method
+    ```
+    - BackgroundServer options
+    ```
+    var options = new BackgroundJobServerOptions {
+      Queues = new[] { "critical", "default" }
+    };
+    app.UsehangfireServer(options);
+    ```
+- Configuring Worker Threads (# => number of jobs that can run in parallel)
+  - By default Hangfire senses the number of worker threads and uses it
+  ``` new BackgroundJobServerOptions { WorkerCount = 30 }; ```
 
