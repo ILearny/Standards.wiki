@@ -78,3 +78,46 @@
   - OWIN startup class
     - app.UseHangfireDashboard()
 
+## Exception Handling
+- Retry is triggered (10 times) after certain interval. 
+  - AutomaticRetry => can be overridden at global & method level
+    - Global: ``` GlobalJobFilters.Filters.Add(new AutomaticRetryAttribute { Attempts = 1 }); ```
+    - Method: ```[AutomaticRetry(attempts = 0)]``` attribute above method
+- Details are shared in Dashboard. Under Failed jobs
+- Exceptions can be logged. Requires configuration
+
+## Logging
+- Automatic Logging: Serilog, NLog, Log4Net, EntLib Logging, Loupe and Elmah
+  - ```Log.Logger = new LoggerConfiguration().WriteTo.RollingFile(@"c:\hangfirelogs.txt").CreateLogger();```
+- Custom Logger: ILogProvider, ILog (using Hangfire.Logging)
+  - ```LogProvider.SetCurrentLogProvider(new CustomHangfireLogProvider());```
+
+## Cancellation Tokens
+- Used when the job is cancelled because of:
+  - Hangfire server shutdown
+  - Manual cancellation of job
+- IJobCancellationToken
+  - ThrowIfCancellationRequested()
+  - OperationCanceledException
+
+## Job Storage
+- SQL Server Configuration
+  - Polling Interval (default 15 seconds)
+  - PrepareSchemaIfNecessary (default true) - Tells Hangfire to create Hangfire DB if it doesn't exists
+  ```
+  car options = new sqlServerStorageOptions {
+    QueuePollInterval = TimeSpan.FromSeconds(60),
+    PrepareSchemaIfNecessary = false
+  };
+  GlobalConfiguration.Configuration.UseSqlServerStorage("ConStringName", options);
+  ```
+- Redis Support : Hangfire PRO feature
+  - For performance
+  - For Linux
+  - Unofficial windows version
+  - Configuration
+    - hangfire.Pro.Redis
+    - .UseRedisStorage("localhost:6379", 0, options)
+
+
+
