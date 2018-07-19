@@ -3,6 +3,7 @@
   - A framework for creating all types of fake objects (mocks, stubs, etc..)
 - Package Manager Console ```Install-Package FakeItEasy```
 - [https://fakeiteasy.github.io/](https://fakeiteasy.github.io/)
+- [Github](https://github.com/FakeItEasy)
  - Key Points of a Good Unit Test:
   - Atomic
   - Deterministic
@@ -15,8 +16,20 @@
   - No distinction between the three when defining the object
   - Object usage determines if it is a Fake or Mock or Stub
 - Supports .Net 4.0 or higher
+- No support for Sealed, Static, Private only Constructor Class, private methods
+- Creating Fakes : There are several restrictions in creating Fake Objects
 
 ## Examples
+- Faking
+```
+A.Fake<T>();
+var fake = new Fake<IFoo>();
+A.CollectionOfFake<T>(10);
+
+// Create wrapper - unconfigured calls will be forwarded to wrapped
+var wrapped = new FooClass("foo", "bar");
+var foo = A.Fake<IFoo>(x => x.Wrapping(wrapped));
+```
 - AAA
   - Arrange
     - Creating a fake object
