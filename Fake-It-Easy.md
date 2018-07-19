@@ -1,10 +1,11 @@
 - Donald Belcham and Jim Cooper
 - Easy mocking library for .Net framework
   - A framework for creating all types of fake objects (mocks, stubs, etc..)
+- Easily readable
 - Package Manager Console ```Install-Package FakeItEasy```
 - [https://fakeiteasy.github.io/](https://fakeiteasy.github.io/)
 - [Github](https://github.com/FakeItEasy)
- - Key Points of a Good Unit Test:
+- Key Points of a Good Unit Test:
   - Atomic
   - Deterministic
   - Repeatable
