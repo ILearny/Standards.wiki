@@ -1,0 +1,3 @@
+- Donald Belcham and Jim Cooper
+- Easy mocking library for .Net framework
+- Package Manager Console ```Install-Package FakeItEasy```
