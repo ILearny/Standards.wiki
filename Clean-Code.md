@@ -56,6 +56,7 @@ DRY : Don't repeat yourself
 - Readability : understanding the intent of the code
 
 Dirty:
+```
 List<decimal> p = new List<decimal>() { 5.50m, 10.48m, 12.69m };
 decimal t = 0;
 foreach (var i in p)
@@ -63,8 +64,10 @@ foreach (var i in p)
 	t += i;
 }
 return t;
+```
 
 Clean:
+```
 List<decimal> prices = new List<decimal>() { 5.50m, 10.48m, 12.69m };
 decimal total = 0;
 foreach (var price in prices)
@@ -72,6 +75,7 @@ foreach (var price in prices)
 	total += price;
 }
 return total;
+```
 
 CLASS Names:
 Dirty:
@@ -110,8 +114,8 @@ ABBREVIATIONS: No
 - Abbreviations may have different meanings.
 
 BOOLEAN Values:
-Dirty: -  open, start, status, login			Ex: if(login) {}
-Clean: - isOpen, done, isActive, loggedIn	Ex: if(loggedIn){}
+Dirty: -  open, start, status, login		Ex: ``` if(login) {} ```
+Clean: - isOpen, done, isActive, loggedIn	Ex: ``` if(loggedIn){} ```
 
 SYMMETRY:
 Dirty:
@@ -136,47 +140,49 @@ min/max
 
 ASSIGN BOOLEAN IMPLICITLY
 Dirty:
+```
 bool goingOut;
-
 if(cashInwallet > 6)
 {
 	goingOut = true;
 } else {
 	goingOut = false;
 }
+```
 
 Clean:
-bool goingOut = cashInWallet > 6;
+```bool goingOut = cashInWallet > 6;```
 
 
 POSITIVE CONDITIONALS:
-Dirty: if(!isNotLoggedIn)
-Clean: if(loggedIn)
+Dirty: ``` if(!isNotLoggedIn) ```
+Clean: ``` if(loggedIn) ```
 
 
 TERNARY ELEGANCE:
 
 Dirty:
+```
 int registrationFee;
-
 if(isSpeaker) 
 {
 	registrationFee = 0;
 } else {
 	registrationFee = 50;
 }
+```
 
 Clean:
-int registrationFee = isSpeaker ? 0 : 50;
+``` int registrationFee = isSpeaker ? 0 : 50; ```
 
 
 STRINGLY TYPED:
 
 Dirty:
-if (employeeType = "manager")
+``` if (employeeType = "manager") ```
 
 Clean:
-if (employeeType =  Enums.EmployeeType.Manager)
+``` if (employeeType =  Enums.EmployeeType.Manager) ```
 
 Benefits:
 - No Typos
@@ -185,25 +191,28 @@ Benefits:
 
 MAGIC NUMBERS:
 Dirty:
+```
 If(age > 21)
 {
 }
 If (status == 2)
 {
 }
+```
 
 Clean:
+```
 Const int legalDrinkingAge = 21;
 If (age > legalDrinkingAge)
 {
 }
-
 If (status == Status.Active)
 {
 }
-
+```
 
 COMPLEX CONDITIONALS
+```
 If (car.Year > 1980
 && (car.Make == “Ford” || car.Make == “Chevrolet”)
 && car.Odometer < 100000
@@ -211,39 +220,43 @@ If (car.Year > 1980
 {
 
 }
+```
 
 Better:
 -	Intermediate variables
 -	Encapsulate with a function
 
 Dirty:
+```
 If (employee.Age > 55
 	&& employee.YearsEmployed > 10
 	&& employee.IsRetired == true)
 {
 }
+```
 
 Clean:
+```
 Bool eligibleForPension = employee.Age > MinretirementAge
 		&& employee.YearsEmployed > MinPensionEmploymentYears
 		&& employee.IsRetired;
-
+```
 
 
 Dirty:
+```
 If (fileExtension == “mp4” ||
 	fileExtension == “mpg” ||
 	fileExtension == “avi”)
 	&& (isAdmin || isActiveFile)
-
+```
 
 Clean:
-If (ValidFileRequest(fileExtension, isActiveFilem isAdmin))
+``` If (ValidFileRequest(fileExtension, isActiveFilem isAdmin)) ```
 
 
 POLYMORPHISM vs ENUMS
 Instead of Switch statements use Polymorphism : Parent – Child Classes
-
 
 BE DECLARATIVE
 C# : LINQ to Objects
@@ -252,7 +265,8 @@ Java : Lambdaj
 Python : Pynq
 
 Dirty:
-Var matchingUsers = new List<User>();
+```
+Var matchingUsers = new List<User>(); 
 
 foreach (var user in users)
 {
@@ -261,15 +275,15 @@ foreach (var user in users)
 		matchingUsers.Add(user);
 }
 }
-
-Return matchingUsers;
-
+return matchingUsers;
+```
 
 Clean:
-Return users
+```
+return users
 	.Where(u =>  u.AccountBalance < minimumAccountBalance )
 	.Where(u =>  u.Status == Status.Active );
-
+```
 
 # 4.0	Functions
 
@@ -317,26 +331,30 @@ Parameters:
 
 Should not have flag arguments:
 Dirty:
+```
 private void Saveuser(User user, bool emailUser)
 {
-	// some logic to save user
-	If (emailUser)
-{
-	// send email to user
+  // some logic to save user
+  if (emailUser)
+  {
+    // send email to user
+  }
 }
-}
+```
 
 Clean:
+```
 private void Saveuser(User user)
 {
-	// some logic to save user
+  // some logic to save user
 }
+
 
 private void Emailuser(User user)
 {
-// send email to user
+  // send email to user
 }
-
+```
 
 What’s Too Long:
 -	If there are more comments and whitespaces
@@ -358,6 +376,7 @@ o	Ignorable: Logging
 -	Do not catch an exception if you are not handling it. Let it flow
 
 Dirty:
+```
 try
 {
 	// many 
@@ -374,8 +393,10 @@ Catch()
 {
 	// do something here
 }
+```
 
 Clean:
+```
 try
 {
 	SaveThePlanet();
@@ -397,7 +418,7 @@ Private void SaveThePlanet()
 // logic
 // here
 }
-
+```
 
 # 5.0	Classes
 
@@ -474,12 +495,14 @@ Comments to Avoid:
 
 1.	Redundant
 Dirty:
-Int i =1; // Set i = 1
+``` Int i =1;   // Set i = 1 ```
 
 2.	Intent
 Dirty:
+```
 // Assure user’s account is deactivated
 If (user.Status == Status.Inactive)
+```
 Clean:
 o	Improved function naming
 o	Intermediate variable
@@ -495,8 +518,8 @@ Dirty:
 // begin here…
 
 Clean:
-o	Fix it before commit / merge
-o	Add a TODO marker comment if you must
+-	Fix it before commit / merge
+-	Add a TODO marker comment if you must
 
 4.	Zombie Code – Commented Code
 a.	Risk Aversion – comment to solve
