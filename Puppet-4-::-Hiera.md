@@ -31,3 +31,24 @@ motd::message: "This is a dev system for developers only!"     ## this will ensu
   :datadir: "%{settings::confdir}/configuration"
 ```
 
+## YAML
+- 
+``` 
+## Strings (can be unquoted - but quotes are recommended)  
+ntp::ntp_local_server: 192.168.0.3
+ntp::ntp_local_server: '192.168.0.3'
+## Boolean (yes, no, true, false, on, off)
+ntp::monitor: false 
+## Arrays (Indents are important)
+ntp::ntp_regional_server:
+  - 'server1'
+  - 'server2'
+  - true
+```
+
+
+
+
+
+
+
