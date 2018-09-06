@@ -8,6 +8,9 @@
 ## SQL Server
 - [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
 
+## Logging Framework
+- [Log4Net](https://github.com/ILearny/Standards/wiki/Log4Net)
+
 ## Faking Frameworks for Tests
 - [FakeItEasy for .Net](https://github.com/ILearny/Standards/wiki/Fake-It-Easy)
 
