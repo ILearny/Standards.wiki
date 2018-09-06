@@ -6,10 +6,10 @@ For Java: log4j
 ## Basic configuration
 ```
 // Configure
-log4net.Config.BasicConfiguration.Configure();
+log4net.Config.BasicConfigurator.Configure();
 
 // Get a Logger
-var log = log4net.LogManager.GetLogger(ypeof(Program));
+var log = log4net.LogManager.GetLogger(typeof(Program));
 
 // Log : Default is Console Log
 log.Info("Hello from log4net!");
