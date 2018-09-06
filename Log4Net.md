@@ -11,6 +11,19 @@ log4net.Config.BasicConfiguration.Configure();
 // Get a Logger
 var log = log4net.LogManager.GetLogger(ypeof(Program));
 
-// Log
+// Log : Default is Console Log
 log.Info("Hello from log4net!");
+```
+
+## Introduction
+- Logging Event: can be stored anywhere (more than one storage)
+  - Storage: Application Event Log (Appender) , SQLServer Database (Appender), Local Text File (Appender)
+  - Log Levels: DEBUG, INFO, WARN, ERROR, FATAL
+
+### For Xml Configuration ``` log4net.Config.BasicConfiguration.Configure(); ```
+    - By default it looks for app.config / web.config for XML Path
+```
+<configuration>
+<configSections>    
+</configuration>
 ```
