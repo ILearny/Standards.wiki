@@ -71,8 +71,22 @@ log.Info("Info!");
 - Look for Configuration errors in debugger output window of Visual Studio
 - Make sure Layout is set for Appenders ``` <layout type="log4net.Layout.SimpleLayout" />```
 - Make sure Appenders is set for Loggers``` <appender-ref ref="Console" />```
-
-
+- Log Level Order: Debug > Info > Warn > Error > Fatal
+  - At root Levl
+  ```
+   <root>
+      <level value="All" />
+      <appender-ref ref="Console" />
+    </root>  
+  ```
+  - Logger Object Properties
+  ```
+  <logger name="Sample.Program" >
+    <level value="INFO" />
+      <appender-ref ref="File" />        // prints twice on Console. AS the root one also gets copied
+      <appender-ref ref="Console" />
+  </logger>
+  ```
 
 
 
