@@ -24,6 +24,12 @@ log.Info("Hello from log4net!");
     - By default it looks for app.config / web.config for XML Path
 ```
 <configuration>
-<configSections>    
+  <configSections>
+    <section name="log4net" type="log4net.config.Log4NetConfigurationSectionHandler, log4net" />
+  </configSections> 
+
+  <log4net>
+    <appender>
+  </log4net>
 </configuration>
 ```
