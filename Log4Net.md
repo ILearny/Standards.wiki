@@ -29,7 +29,14 @@ log.Info("Hello from log4net!");
   </configSections> 
 
   <log4net>
-    <appender>
+    <appender name="Console" type="log4net.Appender.ConsoleAppender" >
+      <layout type="log4net.Layout.SimpleLayout" />
+    </appender>
   </log4net>
+
+  <root>
+    <level value="All" />
+    <appender-ref ref="Console" />
+  </root>
 </configuration>
 ```
