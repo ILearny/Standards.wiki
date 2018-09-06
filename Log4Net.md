@@ -3,7 +3,7 @@ Nuget: ```install-package log4net```
 Link: https://logging.apache.org/log4net/  
 For Java: log4j  
 
-- Basic configuration
+## Basic configuration
 ```
 // Configure
 log4net.Config.BasicConfiguration.Configure();
