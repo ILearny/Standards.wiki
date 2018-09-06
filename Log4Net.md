@@ -65,12 +65,15 @@ ILog log = LogManager.GetLogger(typeof(Program));
 log.Info("Info!");
 ```
 
-### Common Config Issues   - No error and No log
+### Common Config Issues   
+- (No error and No log so ensure below points)
 - Forgetting to Initialize ```log4net.Config.<basicConfigurator>.Configure();```
 - Ensure Logging Level is not OFF ``` <level value="All" /> ```
 - Look for Configuration errors in debugger output window of Visual Studio
 - Make sure Layout is set for Appenders ``` <layout type="log4net.Layout.SimpleLayout" />```
 - Make sure Appenders is set for Loggers``` <appender-ref ref="Console" />```
+
+### Log Level, Appenders - Hierarchy
 - Log Level Order: Debug > Info > Warn > Error > Fatal
   - At root Levl
   ```
@@ -88,7 +91,39 @@ log.Info("Info!");
   </logger>
   ```
 
+### Appenders
+- Common Properties: Level, Layout, Filter
+- Console Appender
+- Colored Console Appender
+```
+<configuration>
+  <configSections>
+    <section name="log4net" type="log4net.config.Log4NetConfigurationSectionHandler, log4net" />
+  </configSections> 
 
+  <log4net>
+    <appender name="Console" type="log4net.Appender.ColoredConsoleAppender" >
+      <target value="Console.Out" />
+      <mapping>
+        <level value="DEBUG" />
+        <foreColor value="Green" />
+      </mapping>
+      <mapping>
+        <level value="ERROR" />
+        <foreColor value="Red, HighIntensity" />
+      </mapping>
+      <mapping>
+        <level value="FATAL" />
+        <foreColor value="Red" />
+        <backColor value="White" />
+      </mapping>
+      <layout type="log4net.Layout.SimpleLayout" />
+    </appender>
+    
+    ...
+  </log4net>
+</configuration>
+```
 
 
 
