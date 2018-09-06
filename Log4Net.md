@@ -20,7 +20,8 @@ log.Info("Hello from log4net!");
   - Storage: Application Event Log (Appender) , SQLServer Database (Appender), Local Text File (Appender)
   - Log Levels: DEBUG, INFO, WARN, ERROR, FATAL
 
-### For Xml Configuration ``` log4net.Config.BasicConfiguration.Configure(); ```
+## Configuration
+### Xml Configuration
     - By default it looks for app.config / web.config for XML Path
 ```
 <configuration>
@@ -32,11 +33,51 @@ log.Info("Hello from log4net!");
     <appender name="Console" type="log4net.Appender.ConsoleAppender" >
       <layout type="log4net.Layout.SimpleLayout" />
     </appender>
-  </log4net>
+    <appender name="File" type="log4net.Appender.FileAppender" >
+      <file value="GuiApplicationLog.txt" />
+      <layout type="log4net.Layout.SimpleLayout" />
+    </appender>
 
-  <root>
-    <level value="All" />
-    <appender-ref ref="Console" />
-  </root>
+    <root>
+      <level value="All" />
+      <appender-ref ref="Console" />
+    </root>
+  </log4net>
 </configuration>
 ```
+### Code Based - requires compilation
+```
+var layout = new SimpleLayout();
+layout.ActivateOptions();
+
+var appender = new ConsoleAppender();
+appender.Layout = layout;
+appender.ActivateOptions();
+
+var hierarchy = (Hierarchy)LogManager.GetRepository();
+Logger root = hierarchy.Root;
+root.Level = log4net.Core.Level.All;
+
+BasicConfiguration.Configure(appender);
+
+// Usage
+ILog log = LogManager.GetLogger(typeof(Program));
+log.Info("Info!");
+```
+
+### Common Config Issues   - No error and No log
+- Forgetting to Initialize ```log4net.Config.<basicConfigurator>.Configure();```
+- Ensure Logging Level is not OFF ``` <level value="All" /> ```
+- Look for Configuration errors in debugger output window of Visual Studio
+- Make sure Layout is set for Appenders ``` <layout type="log4net.Layout.SimpleLayout" />```
+- Make sure Appenders is set for Loggers``` <appender-ref ref="Console" />```
+
+
+
+
+
+
+
+
+
+
