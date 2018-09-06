@@ -96,37 +96,57 @@ log.Info("Info!");
 - Console Appender
 - Colored Console Appender
 ```
-<configuration>
-  <configSections>
-    <section name="log4net" type="log4net.config.Log4NetConfigurationSectionHandler, log4net" />
-  </configSections> 
-
-  <log4net>
-    <appender name="Console" type="log4net.Appender.ColoredConsoleAppender" >
-      <target value="Console.Out" />
-      <mapping>
-        <level value="DEBUG" />
-        <foreColor value="Green" />
-      </mapping>
-      <mapping>
-        <level value="ERROR" />
-        <foreColor value="Red, HighIntensity" />
-      </mapping>
-      <mapping>
-        <level value="FATAL" />
-        <foreColor value="Red" />
-        <backColor value="White" />
-      </mapping>
-      <layout type="log4net.Layout.SimpleLayout" />
-    </appender>
-    
-    ...
-  </log4net>
-</configuration>
+<appender name="Console" type="log4net.Appender.ColoredConsoleAppender" >
+  <target value="Console.Out" />
+  <mapping>
+    <level value="DEBUG" />
+    <foreColor value="Green" />
+  </mapping>
+  <mapping>
+      <level value="ERROR" />
+      <foreColor value="Red, HighIntensity" />
+    </mapping>
+    <mapping>
+      <level value="FATAL" />
+      <foreColor value="Red" />
+      <backColor value="White" />
+    </mapping>
+    <layout type="log4net.Layout.SimpleLayout" />
+</appender>
 ```
-
-
-
+- Debug Appender (works on release binaries too :( )
+  - Sends output to [System.Diagnostics.Debug.Write]
+- Trace Appender
+  - Sends output to [System.Diagnostics.Trace.Write]
+- EventLog Appender (requires Administrator Access)
+  - To show in Event Logs (eventvwr)
+  - Properties: Log Name (default-Application), Application Name (Source), Category, EventId, Mapping 
+- File Appender (Not to use - as the logs will increase)
+  - Properties: Path, Encoding, AppendToFile (false-rewrites after app restart), LocakingModel (Exclusive(default), Minimal, InterProcess)
+- Rolling File Appender
+  - Same as File Appender but creates new Log file once it reaches certain size / after certain time. Also no of files can be configured (deletes the old log files if count increases)
+  - +Properties: RollingStyle (size, date), MaxFileSize, MaxFileSizeRollBackups, CountDirection, PreserveLogFileExtension
+- ADO.NET Appender (Buffering)
+  - ConnectionString, ConnectionStringName, AppSettingsKey (connectionstringtouse), ConnectionType, ReconnectOnError, 
+  - CommandType, CommandText, UseTransactions, Parameters (Name, DBType, Size)
+- ASP.NET Trace Appender
+  - P: Category. DEBUG, INFO => System.Web.Trace.Write | WARN, ERROR, FATAL => System.Web.Trace.Warn
+- Remoting Appender (Buffering)
+  - P: Sink (Sink URL, IRemoteLoggingSink)
+- Telnet Appender
+  - Port (TCP/IP - default 23)
+- UDP Appender
+  - Encoding, LocalPort, RemoteAddress, RemotePort
+- SMTP and SMTPPickupDir Appender (Buffering) (Emails)
+  - SmtpHost, Port, Authentication, Username, Password, EnableSSL, Other(From, To, CC/BCC, Priority, ReplyTo, Subject)  
+- SMTPPickupDir Appender: Stores Email formatted Logs for later (Buffering)
+  - PickupDir, From, To, Subject
+- Forwarding Appender (Forwards message to other Appender)
+  - Appender-ref
+  - Can be set with a different Threshold than To Appender 
+- Buffering Appender (Buffering)
+  - Appender-ref
+  - Collects message till buffer is reached and forwards to other Appender
 
 
 
