@@ -239,5 +239,30 @@ ThreadContext.Stacks["name"].Push("B")
 - Filters can forward to another Filter OR Reject the logs. ( Accept / Deny / Neutral )
   - LevelRangeFilter denies message if it doesn't match based on config (acceptOnMatch)
 
+### Effective Logging (Logging Mantras)
+- Logging Code is Still Code
+- Logging uses Resources
+  - Lossy Logging | Lossy Appender are Buffering Appender
+    - Keeps the logs in the buffer. New logs deletes the old logs and stores in the buffer. Once there is a FATAL (can be configured - LogLevel/Exception/Time) occurs, the logs are processed and stored
+    - Properties: Lossy, BufferSize, LevelEvaluator, ExceptionEvaluator, TimeEvaluator
+    ``` 
+      <evaluator type="log4net.Core.LevelEvaluator" >
+        <threshold value="ERROR" />
+      </evaluator>
+    ```
+- Log Now
+- Tips
+  - Surround values with [] so that if it's null it will show the square braces
+  - Logging is not Exception Handling
+  - Logging Unhandled Exceptions
+  ```
+  AppDomain.CurrentDomain.UnhandledException += LogUnhandledException;
 
+  void LogUnhandledException(object sender, UnhandledExceptionEventArgs e) {
+    Log.Error(
+      String.Format("A {0}fatal Unhandled exception occured", e.IsTerminating ? string.Empty : "non-" ),
+      e.ExceptionObject as Exception
+    );
+  }
+  ```
 
