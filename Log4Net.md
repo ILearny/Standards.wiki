@@ -235,6 +235,7 @@ ThreadContext.Stacks["name"].Push("B")
   - Property Match Filter. Key, RegexToMatch, StringToMatch, AcceptOnMatch
     - Can be Property on Global/Thread/LogicalThread Contexts
   - Deny All Filter
+  ``` <filter type="log4net.Filter.DenyAllFilter" /> ```
 - Filters can forward to another Filter OR Reject the logs
   - LevelRangeFilter denies message if it doesn't match based on config (acceptOnMatch)
 
