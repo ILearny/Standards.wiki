@@ -236,7 +236,7 @@ ThreadContext.Stacks["name"].Push("B")
     - Can be Property on Global/Thread/LogicalThread Contexts
   - Deny All Filter
   ``` <filter type="log4net.Filter.DenyAllFilter" /> ```
-- Filters can forward to another Filter OR Reject the logs
+- Filters can forward to another Filter OR Reject the logs. ( Accept / Deny / Neutral )
   - LevelRangeFilter denies message if it doesn't match based on config (acceptOnMatch)
 
 
