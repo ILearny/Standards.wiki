@@ -148,5 +148,40 @@ log.Info("Info!");
   - Appender-ref
   - Collects message till buffer is reached and forwards to other Appender
 
-
+## Layouts
+  - Appenders : Helps in Storage
+  - Layouts: Helps in formatting the content. Contains Header, Footer
+- Simple Layout
+  - Console doesnt shows header & footer, File appender shows
+```
+<appender> 
+  <layout type="log4net.Layout.SimpleLayout">
+    <header value="==== BEGIN LOG =====&#13;&#10;" >
+    <footer value="==== END LOG =====&#13;&#10;" >
+  </layout>
+</appender>
+```
+- XML Layout (Prefix, Encode etc..)
+```
+  <layout type="log4net.Layout.XmlLayout">
+```
+- Pattern Layout
+  - Conversion Pattern (Format Specifiers => http://bit.ly/12YuBgE)
+  ``` 
+  // %<> is called as format specifier
+  LOG:[%logger]%-5level-%message-%newline 
+  LOG:[MyApp.Program]DEBUG-Program Starting
+  ```
+  Example Setup
+  ```
+  <layout type="log4net.Layout.PatternLayout" >
+    <conversionPattern value="%timestamp [%thread] %level %logger - %message%newline%exception" />
+  </layout>
+  ```
+    - Format Modifier => %number
+    ``` %5level means the no of characters are limited to 5 character  ```
+    ``` %-5level means the minimum no of characters is 5 character  ```
+    ``` %.5level means the no of characters is limited to 5 character and excess is truncated from beginning ```
+- Raw Layout
+  - RawTimeStampLayout , RawUtcTimeStampLayout
 
