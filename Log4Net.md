@@ -92,6 +92,8 @@ log.Info("Info!");
   ```
 
 ### Appenders
+- Decides where to store the log message. File, Console, DB, Events etc...
+- Two appenders of same type can also be used by multiple refs (also can be done using Forwarding Appender)
 - Common Properties: Level, Layout, Filter
 - Console Appender
 - Colored Console Appender
@@ -184,4 +186,57 @@ log.Info("Info!");
     ``` %.5level means the no of characters is limited to 5 character and excess is truncated from beginning ```
 - Raw Layout
   - RawTimeStampLayout , RawUtcTimeStampLayout
+
+## Log Event Context
+  - Custom Logging properties. Ex: CPU Utilization, No of threads etc..
+  ```
+  log4net.GlobalContext.Properties["WindowTitle"] = Process.GetCurrentProcess().MainWindowTitle;
+  logger.Info("Info log");
+  ```
+  - Accesing this property in Layout. Ex: Pattern Layout
+  ``` %property{WindowTitle} ```
+- Property Contexts
+  - Global Context
+  - Thread Context
+  - Logical Thread Context (http://bit.ly/13Dwu66)
+- Context Property Stacks
+```
+ThreadContext.Properties["name"] = "A"
+ThreadContext.Properties["name"] = "B"   // overrides
+
+=> %property{name} gets "B"
+
+ThreadContext.Stacks["name"].Push("A")
+ThreadContext.Stacks["name"].Push("B")
+
+=> %property{name} gets both "A" and "B"
+```
+- Properties can be of any type: string, new Object();. Conversion calls ToString() on that object for logging
+
+## Filters
+- Filters log message before it reaches the appender
+- Filters can be chained (in order of setup)
+- Types
+  - Level Match Filter. LevelToMatch, AcceptOnMatch
+```
+<appender>
+  <filter type="log4net.Filter.LevelMatchFilter" >
+    <levelToMatch value="ERROR" />
+    <acceptOnMatch value="true" />
+  </filter>
+  <filter type="log4net.Filter.DenyAllFilter"  />
+</appender>
+```
+  - Level Range Filter. LevelMin, LevelMax, AcceptOnMatch
+  - Logger Match Filter. LoggerToMatch, AcceptOnMatch
+  ``` String.StartsWith() ```
+  - String Match Filter. RegexToMatch, StringToMatch, AcceptOnMatch
+    - RegexToMatch takes 1st priority if both regex & string is used
+  - Property Match Filter. Key, RegexToMatch, StringToMatch, AcceptOnMatch
+    - Can be Property on Global/Thread/LogicalThread Contexts
+  - Deny All Filter
+- Filters can forward to another Filter OR Reject the logs
+  - LevelRangeFilter denies message if it doesn't match based on config (acceptOnMatch)
+
+
 
