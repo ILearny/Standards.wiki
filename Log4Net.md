@@ -268,3 +268,116 @@ ThreadContext.Stacks["name"].Push("B")
   }
   ```
 
+### Better Code
+- Generics
+```
+class LogManager 
+{
+  static readonly ILogManager _logManager;
+  static LogManager()
+  {
+    log4net.Config.XmlConfigurator.Configure(new FileInfo("log4net.config"));
+    _logManager = new LogManager();
+  }
+
+  public static ILogger GetLogger<T>()
+  {
+    return _logManager.GetLogger(typeof(T));
+  }
+}
+// usage
+var logger = LogManager.GetLogger<Program>();
+```
+- Extension methods :: Log what is required
+```
+// Existing :: In client code
+if(Log.IsDebugEnabled)
+{
+  Log.DebugFormat("Value is {0}", value);
+}
+
+// NEW
+static class LoggerExtensions
+{
+  public static void Debug(this ILogger log, Func<string> getMessage)
+  {
+    if(! log.IsDebugEnabled)
+    {
+      return;
+    }
+
+    var logMessage = getMessage();
+    log.Debug(logMessage);
+  }
+}
+// usage
+private static Ilogger Log = LogManager.GetLogger<Program>();
+Log.Debug(() => String.Format("Value is {0}", value));
+```
+- Extension methods :: Logger On-demand
+```
+static class GenericLoggingExtensions
+{
+  public static ILogger Log<T>(this T thing)
+  {
+    var log = LogManager.GetLogger<T>();
+    return log;
+  }
+}
+// usage
+this.Log().Debug("Debugging!");
+```
+- Disposable Activity Pattern
+```
+static class LogActivityExtensions
+{
+  static IDisposable Activity(this ILogger log, string format, params object[] args) 
+  {
+    return new LoggingActivity(log, String.Format(format, args));
+  }
+}
+
+class LoggingActivity : IDisposable
+{
+  private readonly ILogger _log, string _activityName, IDisposable _scope;
+
+  public LoggingActivity(ILogger log, string activityName)
+  {
+    _log = log;
+    _activityName = activityName;
+
+    _scope = _log.PushActivity(activityName);
+    log.DebugFormat(">> Entering activity [{0}]", activityName);
+  }
+  public void Dispose()
+  {
+    _log.DebugFormat(">> Leavingactivity [{0}]", _activityName);
+    _scope.Dispose();
+  }
+}
+//LoggerAdapter .cs
+public bool IsDebugEnabled { get { return _log.IsDebugEnabled; } }
+public IDisposable PushActivity(string activityName)
+{
+  return ThreadContext.Stacks["activity"].Push(activityName);
+}
+
+// usage
+this.Log().Debug("Preparing to Run.");
+using (this.Log().Activity("Run))
+{
+  this.Log().Debug("We are running now.");
+}
+
+// Patter Layout
+<conversionPattern value="%level [Current Activity: %property{activity}] - %message%newline" />
+
+// output
+DEBUG [Current Activity: <null>] - Preparing to Run.
+DEBUG [Current Activity: Run] - >> Entering activity [Run]
+DEBUG [Current Activity: Run] - We are running now.
+DEBUG [Current Activity: Run] - << Leaving activity [Run]
+```
+- Object Patterns (Decorator)
+
+
