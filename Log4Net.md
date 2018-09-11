@@ -386,3 +386,11 @@ DEBUG [Current Activity: Run] - << Leaving activity [Run]
   - LogMethodAspect : OnMethodBoundaryAspect
   - Implement: OnEntry() { .... logging ...  }, OnExit(), OnException()
   - Use it [assembly: LogMethodAspect] namespace { ... // logs every method call (entry,exit,exception) ... }
+
+### Extending Log4Net
+- Custom Layout
+- Custom Filter
+- Custom Appender
+- Custom Object Renderer (like Layouts but focuses on specific type of objects)
+- Custom Plugins
+
