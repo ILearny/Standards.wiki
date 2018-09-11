@@ -379,5 +379,10 @@ DEBUG [Current Activity: Run] - We are running now.
 DEBUG [Current Activity: Run] - << Leaving activity [Run]
 ```
 - Object Patterns (Decorator)
-
-
+  - Decorating an actual object to Log info and then proceed with its normal behavior
+- PostSharp
+  - using log4net, PostSharp.Aspects, PostSharp.Extensibility
+  - [MulticastAttributeUsage(MulticastTragets.Method ......)], [AttributeUsage(AttributeTargets.Assembly)]
+  - LogMethodAspect : OnMethodBoundaryAspect
+  - Implement: OnEntry() { .... logging ...  }, OnExit(), OnException()
+  - Use it [assembly: LogMethodAspect] namespace { ... // logs every method call (entry,exit,exception) ... }
