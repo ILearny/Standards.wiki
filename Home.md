@@ -4,7 +4,7 @@
   - [Puppet 4 - Language Essentials](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Language-Essentials)
   - [Puppet 4 - Modules & classes](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Modules-and-Classes)
   - [Puppet 4 - Working with Files & Templates](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Working-with-Files-and-Templates)
-  - [Puppet 4 - Hiera](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Hiera)
+  - [Puppet 4 - Hiera](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Hiera)  
 **Ansible**
 
 ## Containerization Platform
