@@ -19,6 +19,7 @@
 
 ## UI Libraries
 - [Hopscotch JS -Tour Framework](https://github.com/ILearny/hopscotch)
+- [Vue JS](https://github.com/ILearny/VueJS)
 
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
