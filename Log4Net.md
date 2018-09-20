@@ -388,9 +388,177 @@ DEBUG [Current Activity: Run] - << Leaving activity [Run]
   - Use it [assembly: LogMethodAspect] namespace { ... // logs every method call (entry,exit,exception) ... }
 
 ### Extending Log4Net
-- Custom Layout
-- Custom Filter
-- Custom Appender
-- Custom Object Renderer (like Layouts but focuses on specific type of objects)
-- Custom Plugins
+- Custom Layout : inherit **LayoutSkeleton**
+```
+class SerializableLogEvent
+{
+  ......
+}
 
+class JsonLayout : LayoutSkeleton
+{
+  private JavaScriptSerializer _serializer;
+  
+  public override void ActivateOptions()
+  {
+    _serializer = new JavaScriptSerializer();
+  }
+
+  public override void Format(TextWriter writer, LoggingEvent loggingEvent)
+  {
+    var logEvent = new SerializableLogEvent(loggingEvent);
+    var json = _serializer.Serialize(logEvent);
+    writer.WriteLine(json);
+  }
+}
+```
+- Custom Filter : inherit **FilterSkeleton** (Accept / Deny / Neutral)
+```
+class QueryStringfilter : FilterSkeleton
+{
+  public override FilerDecision Decide(LoggingEvent loggingEvent)
+  {
+    if (null == HttpContext.Current)
+    {
+      return FilterDecision.Neutral;
+    }
+    
+    if (!HttpContext.Current.Request.QueryString.Get("log"))
+    {
+      return FilterDecision.Neutral;
+    }
+    
+    var logQueryStringValue = HttpContext.Current.Request.QueryString.Get("log");
+    var values = new[] {"1", "yes", "true"};
+    if (values.Contains(logQueryStringValue.ToLowerInvariant()))
+    {
+      return FilterDecision.Accept;
+    }
+
+    return FilterDecision.Deny;
+  }
+}
+```
+- Custom Appender : **AppenderSkeleton**, **BufferingAppenderSkeleton** (this.BufferSize, Append => SendBuffer())
+```
+using Twilio;
+
+public class TwilioAppender : AppenderSkeleton
+{
+    TwilioRestclient _twilio;
+
+    public string AccountSid { get; set; }
+    public string AuthToken { get; set; }
+    public string From { get; set; }
+    public string To { get; set; }
+
+    public override void ActivatOptions()
+    {
+        _twilio = new TwilioRestclient(AccountSid, AuthToken);
+        base.ActivatOptions();
+    }
+
+    protected override void Append(LoggingEvent loggingEvent)
+    {
+        var message = this.RenderLoggingEvent(loggingEvent);
+        _twilio.SendSmsMessage(From, To, message);
+    }
+}
+// In config
+<appender name="Twilio" type="namespace.TwilioAppender, namespace" >
+  <accountSid value="AccountSid" />
+  <authToken value="authToken" />
+  <from value="143" />
+  <to value="864" />
+  <filter />
+  <layout />
+</appender>
+```
+- Custom Object Renderer (like Layouts but focuses on specific type of objects) : **IObjectRenderer**
+```
+public class RequestRenderer : IObjectRenderer
+{
+    public void RenderObject(RendererMap rendererMap, object obj, TextWriter writer)
+    {
+        HttpRequestBase requestBase = obj as HttpRequestBase;
+        if (null == requestBase)
+        {
+            return;
+        }
+
+        var renderedRequest = FormatRequest(requestBase);
+        writer.WriteLine(renderedRequest);
+    }
+
+    private static string FormatRequest()
+    {
+        var renderedRequest = String.Format(
+            "([{0}] [{1}] from browser [{2}])",
+            request.HttpMethod,
+            request.RawUrl,
+            request.Browser.Browser
+        );
+        return  renderedRequest;
+    }
+}
+// config
+<log4net>
+  <appender>
+    <layout />
+  </appender>
+
+  <renderer 
+    renderingClass="nampespace.RequestRenderer, namespace" 
+    renderedClass="System.Web.HttprequestBase"  />
+</log4net>
+```
+- Custom Plugins : **PluginSkeleton**
+```
+public class AutoregisterRenderersPlugin : PluginSkeleton
+{
+    public AutoregisterRenderersPlugin() : base("AutoregisterRenderers")
+    {
+    }
+
+    public override void Attach(log4net.Repository.ILoggerRepository repository)
+    {
+        var renderMap = log4net.LogManager.GetRepository().RendererMap;
+
+        var renderers = from assembly in AppDomain.CurrentDomain.GetAssemblies()
+                        from type in assembly.GetTypes()
+                        from attr in type.GetCustomAttributes(typeof(RendersAttribute), true)
+                        let renderAttr = attr as RendersAttribute
+                        let renderer = Activator.CreateInstance(type) as IObjectrenderer
+                        select new {RenderType = renderAttr.rendersType, Renderer= renderer };
+
+        renderers.ToList().ForEach( r = renderMap.Put(r,RenderType, r.Renderer) );
+
+        base.Attach(repository);
+    }
+
+    public override void Shutdown()
+    {
+        bsae.Shutdown();
+    }
+}
+class RendersAttribute : Attribute
+{
+  ...
+}
+
+[Renders(typeof(HttpRequestBase))]
+class RequestRenderer : IObjectRenderer
+{
+  ...
+}
+// usage :: Register as below in startup
+[assembly: log4net.Config.Plugin(typeof(namespace.AutoregisterRenderersPlugin))]
+namespace 
+{
+  class Application
+  {
+      protected void Application_Start(){}
+  }
+}
+// config - no need to add renderers
+```
