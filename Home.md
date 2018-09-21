@@ -1,15 +1,5 @@
-## Configuration Management
-**Puppet**
-  - [Puppet - Fundamentals](https://github.com/ILearny/Standards/wiki/Puppet-::-Fundamentals)
-  - [Puppet 4 - Language Essentials](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Language-Essentials)
-  - [Puppet 4 - Modules & classes](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Modules-and-Classes)
-  - [Puppet 4 - Working with Files & Templates](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Working-with-Files-and-Templates)
-  - [Puppet 4 - Hiera](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Hiera)  
-
-**Ansible**
-
-## Containerization Platform
-**Docker**
+## Queuing
+- [Rabbit MQ](https://github.com/ILearny/Standards/wiki/Rabbit-MQ)
 
 ## SQL Server
 - [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
@@ -27,6 +17,19 @@
 ## UI Libraries
 - [Hopscotch JS -Tour Framework](https://github.com/ILearny/hopscotch)
 - [Vue JS](https://github.com/ILearny/VueJS)
+
+## Configuration Management
+**Puppet**
+  - [Puppet - Fundamentals](https://github.com/ILearny/Standards/wiki/Puppet-::-Fundamentals)
+  - [Puppet 4 - Language Essentials](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Language-Essentials)
+  - [Puppet 4 - Modules & classes](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Modules-and-Classes)
+  - [Puppet 4 - Working with Files & Templates](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Working-with-Files-and-Templates)
+  - [Puppet 4 - Hiera](https://github.com/ILearny/Standards/wiki/Puppet-4-::-Hiera)  
+
+**Ansible**
+
+## Containerization Platform
+**Docker**
 
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
