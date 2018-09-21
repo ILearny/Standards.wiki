@@ -1,4 +1,3 @@
-- Donald Belcham and Jim Cooper
 - Easy mocking library for .Net framework
   - A framework for creating all types of fake objects (mocks, stubs, etc..)
 - Easily readable
