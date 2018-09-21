@@ -16,6 +16,7 @@
 
 ## Logging Framework
 - [Log4Net](https://github.com/ILearny/Standards/wiki/Log4Net)
+- [Serilog](https://github.com/ILearny/Standards/wiki/SeriLog)
 
 ## Faking Frameworks for Tests
 - [FakeItEasy for .Net](https://github.com/ILearny/Standards/wiki/Fake-It-Easy)
