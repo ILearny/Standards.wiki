@@ -21,3 +21,15 @@ var _logger = new LoggerConfiguration()
 Log.Logger = _logger;
 Log.Logger.Information("Log Message");
 ```
+
+### Logging Structured Data
+  - Scalar Data: Boolean, Int (byte <=> decimal), String, DateTime, Others (GUID, URI, nullables)
+  - Collections, Objects, Dictionary<key, value> (key must be Scalar), 
+
+
+
+
+
+
+
+
