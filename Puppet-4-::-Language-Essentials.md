@@ -1,5 +1,3 @@
-- Andrew Mallet (Puppet 4: Language Essentials)
-
 Intro:
   - Puppet script should be Idempotent : Same result every time the script is ran
   - Ex: Create User 'kota' with id 101
