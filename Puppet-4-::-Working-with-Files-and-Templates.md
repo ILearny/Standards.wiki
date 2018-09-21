@@ -1,4 +1,3 @@
-- Andrew Mallet
 - ERB: Embedded Ruby Language (any version of puppet). Uses ruby code within tags and require basic ruby knowledge. Variables begin with @ symbol.
   - template = read a template
   - inline_template = read a string
