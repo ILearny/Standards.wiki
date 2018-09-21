@@ -561,3 +561,6 @@ namespace
 }
 // config - no need to add renderers
 ```
+
+## Interesting Reads:
+[Fix attribute of Log4Net](https://stackoverflow.com/questions/11319319/log4net-bufferingforwardingappender-performance-issue/11351400#11351400)
