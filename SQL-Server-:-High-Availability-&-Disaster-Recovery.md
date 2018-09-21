@@ -1,4 +1,4 @@
-[HA] High Availability -> minimum downtime
+[HA] High Availability -> minimum downtime  
 [DR] Disaster Recovery -> Quick time to recover
 
 # SQL Server Transaction Log:
