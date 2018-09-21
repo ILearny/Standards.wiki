@@ -1,5 +1,3 @@
-- Ben Piper (Pupper Fundamentals for System Administrators)
-
 ## Intro
 - Puppet master runs only on LINUX. Puppet Agent runs on many platforms
 - Basically for System Administrators
