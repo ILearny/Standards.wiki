@@ -1,0 +1,1 @@
+- Serilog provides diagnostic logging to files, the console, and elsewhere
