@@ -28,20 +28,24 @@ Log.Logger.Information("Log Message");
 
 - Simple Scalar values
 ```
+//      String, Int, DateTime, GUID
 Log.Information("Added user {UserName}, Age {UserAge}, DOB {BirthDate} - ID {_id}", 
                                                   _name, _age, _birthDate, GUID.NewGUID);
 // output: Added user "Kota", Age 99, DOB 05/20/2018 01:01:01 - 616165sda1sd-asfjwqafaw-sfa
 ```
 - Collections and Objects
 ```
+//      LIST
 var _colors = new List<string> { "red", "blue", "green" };
 Log.Information("Basic Colors - {Colors}", _colors)
 // Output: Basic Colors - ["red", "blue", "green"]
 
+//      DICTIONARY
 var _countryCodes = new Dictionary<string, int> { {"India",91 }, {"UK",44 } };
 Log.Information("Country Codes - {CountryCodes}", _countryCodes)
 // Output: Country Codes - [ ("India": 91 ), ("UK": 44) ]
 
+//      OBJECT
 class Color { 
   public string Red {get; set;}
   public string Green {get; set;}
@@ -57,6 +61,7 @@ Log.Information("Header Color - {HeaderColor}", headerColor)
 //Output: Header Color - namespace.Color -> It calls ToString() of Color object. So overwrite ToString() of Color class
 
 //output: Header Color - "R:100 G:0 B:50"
+// this stores the data in the form of string and not objects
 ```
 
 
