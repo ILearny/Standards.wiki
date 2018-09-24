@@ -71,7 +71,7 @@ Log.Information("Header Color - {@HeaderColor}", headerColor)
 // To log only few properties and not all - change Config
 Log.Logger = new LoggerConfiguration()
                   .Destructure.ByTransforming<Color>(x=> new {x.Red, x.Green})
-                  .WriteTo.Console().Create.Logger();
+                  .WriteTo.Console().CreateLogger();
 Log.Information("Header Color - {@HeaderColor}", headerColor)
 //output: Header Color - Color { Red:100, Green:0 }
 ```
@@ -93,3 +93,38 @@ userToAdd = new User { name ="sda", Age = 21 }
 Log.Information("Added user {@NewUser}", userToAdd);
 // output: http://localhost:8080/raven/studio.html
 ```
+
+## Beyond Fundamentals
+- Formatting
+```
+//      STRING
+Log.Information("Added {username}, name")
+// Added "Kota"
+Log.Information("Added {username:l}, name")
+// Added Kota
+
+//      NUMBER
+Log.Information("PI is {pi}, Math.PI")
+// PI is 3.14159265358979
+Log.Information("PI is {pi:0.00}, Math.PI")
+// PI is 3.14 ==> storage will still have all decimals
+```
+- Levels (verbose, Debug, Information, Warning, Error, Fatal)
+  - Configuring minimum level (default Information)
+  ```
+  Log.Logger = new LoggerConfiguration()
+                  .MinimumLevel.Verbose()
+                  .WriteTo.Console().CreateLogger();
+  ```
+  - Sink Specific
+  ```
+  Log.Logger = new LoggerConfiguration()
+                  .MinimumLevel.Verbose()
+                  .WriteTo.Console(restrictedToMinimumLevel: LogEventLevel.Information)
+                  .WriteTo.File("verboselog.txt", restrictedToMinimumLevel: LogEventLevel.Verbose)
+                  .CreateLogger();
+
+  ```
+
+
+
