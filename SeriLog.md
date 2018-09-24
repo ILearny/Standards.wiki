@@ -208,4 +208,5 @@ Serilog.Debugging.SelfLog.Out = Console.Out;
 ```
 .WriteTo.Seq("http://localhost:5341")
 ```
+- [Seq apps](https://www.nuget.org/packages?q=Tags%3A%22seq-app%22) helps to further add functionality
 
