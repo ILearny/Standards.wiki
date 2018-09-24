@@ -17,7 +17,6 @@ var _logger = new LoggerConfiguration()
                             .WriteTo.File("log.txt")
                             .WriteTo.RollingFile("rollinglogfile.txt", retainedFileCountLimit: 2)
                             .CreateLogger();
-
 Log.Logger = _logger;
 Log.Logger.Information("Log Message");
 ```
@@ -77,6 +76,20 @@ Log.Information("Header Color - {@HeaderColor}", headerColor)
 //output: Header Color - Color { Red:100, Green:0 }
 ```
 
+## Sinks
+- Are place where we can store messages. Ex: Azure Table Storage, Colored/Console, Rolling/File, Elastic Search, ElmahIO, Log4Net, MongoDb, MS SQL Server, Seq, RavenDB, Trace, Win Events etc..
+  
+### Serliog.Sinks.RavenDB example
+```
+// add RavenDB Sink
+var logDocumentStore = new DocumentStore{ Url="http://localhost:8080", Defaultdatabase = "log" }
+logDocumentStore.Initialize();
+var _logger = new LoggerConfiguration()
+                            .WriteTo.RavenDB(logDocumentStore)
+                            .CreateLogger();
+Log.Logger = _logger;
 
-
-
+userToAdd = new User { name ="sda", Age = 21 }
+Log.Information("Added user {@NewUser}", userToAdd);
+// output: http://localhost:8080/raven/studio.html
+```
