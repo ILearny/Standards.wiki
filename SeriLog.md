@@ -172,7 +172,7 @@ Log.Information("PI is {pi:0.00}, Math.PI")
                   .CreateLogger();
     ```
 
-- Extras
+### Extras
   - Serilog.Extras.Appsettings : Gives us ability to use application configuration files for setting up Serilog
     - App.Config , Web.Config
     - Configure Minimum Logging Level, Add Sinks, Configure Sink Properties
