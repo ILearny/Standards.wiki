@@ -125,6 +125,60 @@ Log.Information("PI is {pi:0.00}, Math.PI")
                   .CreateLogger();
 
   ```
+  - Adding Logging Context
+  ```
+  var contextLogger =   Log.Logger.ForContext<Program>();
+  contextLogger.Information();
+
+  // output: "SourceContext": "namespace.Program"
+
+   Log.Logger = new LoggerConfiguration()
+                  .MinimumLevel.Debug()
+                  .WriteTo.Console()
+                  .Filter.ByExcluding(x => x.properties.ContainsKey("CommandLineArguements"))
+                  .CreateLogger();
+
+  Log.Information("Params {CommandLineArguements}", args); // will not be logged
+
+  // some more
+  .Filter.ByExcluding(Matching.WithProperty("CommandLineArguements")) // same as above
+  .Filter.ByIncludingOnly(x => x.MessageTemplate.Text.Contains("Attempting to divide"))
+  .Filter.ByExcluding(Matching.FromSource<Program>())
+  .Filter.ByExcluding(Matching.FromSource("ConsoleApplication"))
+  ```
+  - Correlating Log Entries
+    - Adding property for all log entries
+    ```
+    Log.Logger = new LoggerConfiguration()
+                  .Enrich.WithProperty("ApplicationName", "SampleApp")
+                  .WriteTo.Console()
+                  .CreateLogger();
+    ```
+    - Adding 
+    ```
+    class ApplicationDetailsEnricher
+    {
+      public void Enrich(LogEvent logEvent, ILogEventPropertyFactory propertyFactory)
+      {
+        logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty())
+      }
+    }
+    
+    Log.Logger = new LoggerConfiguration()
+                  .Enrich.With(new ApplicationDetailsEnricher)
+                  .WriteTo.Console()
+                  .CreateLogger();
+  ```
+
+
+
+
+
+
+
+
+
+
 
 
 
