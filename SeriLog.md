@@ -195,3 +195,17 @@ Log.Information("PI is {pi:0.00}, Math.PI")
 // setup file
 Serilog.Debugging.SelfLog.Out = Console.Out;
 ```
+
+## [Seq](https://getseq.net/) - A log server
+- Creates DB and web server (browser interface)
+- Requirements: .NET Framework 4.5 | Win 7 SP1+ / Win Server 2008 R2 SP1+
+### Installation
+- Go to https://getseq.net/ install and you are done
+- Start browsing http://localhost:5341
+- Default log store path C:\ProgramData\Seq\ (Data | Logs)
+### Serilog Integration
+- Seq.Client.Serilog
+```
+.WriteTo.Seq("http://localhost:5341")
+```
+
