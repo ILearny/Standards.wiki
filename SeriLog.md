@@ -63,7 +63,19 @@ Log.Information("Header Color - {HeaderColor}", headerColor)
 //output: Header Color - "R:100 G:0 B:50"
 // this stores the data in the form of string and not objects
 ```
+- Destructured Objects (@ - Destructuring operator)
+```
+// from the example above - now serilog saves the whole object (not string)
+Log.Information("Header Color - {@HeaderColor}", headerColor)
+//output: Header Color - Color { Red:100, Green:0, Blue:50 }
 
+// To log only few properties and not all - change Config
+Log.Logger = new LoggerConfiguration()
+                  .Destructure.ByTransforming<Color>(x=> new {x.Red, x.Green})
+                  .WriteTo.Console().Create.Logger();
+Log.Information("Header Color - {@HeaderColor}", headerColor)
+//output: Header Color - Color { Red:100, Green:0 }
+```
 
 
 
