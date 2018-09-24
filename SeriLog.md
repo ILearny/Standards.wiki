@@ -154,31 +154,44 @@ Log.Information("PI is {pi:0.00}, Math.PI")
                   .WriteTo.Console()
                   .CreateLogger();
     ```
-    - Adding 
+    - Adding Custom Enricher
     ```
     class ApplicationDetailsEnricher
     {
       public void Enrich(LogEvent logEvent, ILogEventPropertyFactory propertyFactory)
       {
-        logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty())
+        var applicationAssemblyName = Assembly.GetEntryAssembly().GetName()
+        logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty("ApplicationName", applicationAssemblyName.Name))
+        logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty("ApplicationVersion", applicationAssemblyName.Version))
       }
     }
     
     Log.Logger = new LoggerConfiguration()
-                  .Enrich.With(new ApplicationDetailsEnricher)
+                  .Enrich.With(new ApplicationDetailsEnricher())
                   .WriteTo.Console()
                   .CreateLogger();
-  ```
+    ```
 
+- Extras
+  - Serilog.Extras.Appsettings : Gives us ability to use application configuration files for setting up Serilog
+    - App.Config , Web.Config
+    - Configure Minimum Logging Level, Add Sinks, Configure Sink Properties
+    - Either Code Configuration OR AppSettings
+  - Serilog.Extras.Web
+    - Enriches HttpRequestId, HttpRequestNumber, HttpRequestTraceId, HttpSessionId, UserName
+    - custom HttpModule: Current Url & method, optionally store posted form data, Log unhandled exceptions
+  - Serilog.Extras.Timing
+    - Timed Operations Log Events
+      - [Information] Beginning...
+      - [Information] Completed...
+      - [Warning] Took longer than expected...
+    - Available Properties
+      - TimedOperationId
+      - TimedOperationDescription
+      - TimedOperationElapsed
 
-
-
-
-
-
-
-
-
-
-
-
+-  By default, If we configure wrong we don't get any message but the logger doesn't work
+```
+// setup file
+Serilog.Debugging.SelfLog.Out = Console.Out;
+```
