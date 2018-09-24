@@ -26,8 +26,38 @@ Log.Logger.Information("Log Message");
   - Scalar Data: Boolean, Int (byte <=> decimal), String, DateTime, Others (GUID, URI, nullables)
   - Collections, Objects, Dictionary<key, value> (key must be Scalar), 
 
+- Simple Scalar values
+```
+Log.Information("Added user {UserName}, Age {UserAge}, DOB {BirthDate} - ID {_id}", 
+                                                  _name, _age, _birthDate, GUID.NewGUID);
+// output: Added user "Kota", Age 99, DOB 05/20/2018 01:01:01 - 616165sda1sd-asfjwqafaw-sfa
+```
+- Collections and Objects
+```
+var _colors = new List<string> { "red", "blue", "green" };
+Log.Information("Basic Colors - {Colors}", _colors)
+// Output: Basic Colors - ["red", "blue", "green"]
 
+var _countryCodes = new Dictionary<string, int> { {"India",91 }, {"UK",44 } };
+Log.Information("Country Codes - {CountryCodes}", _countryCodes)
+// Output: Country Codes - [ ("India": 91 ), ("UK": 44) ]
 
+class Color { 
+  public string Red {get; set;}
+  public string Green {get; set;}
+  public string Blue{get; set;}
+
+  public override string ToString()
+  {
+    return string.Format("R:{0} G:{1} B:{2}", Red, Green, Blue)
+  }
+}
+var headerColor = new Color{ Red=100, Green=0, Blue=50 };
+Log.Information("Header Color - {HeaderColor}", headerColor)
+//Output: Header Color - namespace.Color -> It calls ToString() of Color object. So overwrite ToString() of Color class
+
+//output: Header Color - "R:100 G:0 B:50"
+```
 
 
 
