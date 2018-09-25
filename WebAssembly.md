@@ -34,15 +34,18 @@
 
 ### Links:
 Resources:  
-  - https://webassembly.org/  - Official WebAssembly website
-  - https://developer.mozilla.org/docs/WebAssembly - Developer documentation
+  - https://webassembly.org/  - Official WebAssembly website  
+  - https://developer.mozilla.org/docs/WebAssembly - Developer documentation  
   - http://www.wasmrocks.com - Tutorials and articles
-Downloads:
-  - https://marketplace.visualstudio.com/items?itemName=aspnet.blazor - Blazor for Visual Studio
-Tool   
-  - https://github.com/aspnet/Blazor - Run C# in the browser
-  - https://webassembly.studio/   - Online WebAssembly development environment
-  - https://mbebenita.github.io/WasmExplorer - online C/C++ to wasm convertor
+  
+Downloads:  
+  - https://marketplace.visualstudio.com/items?itemName=aspnet.blazor - Blazor for Visual Studio  
+
+Tool:   
+  - https://github.com/aspnet/Blazor - Run C# in the browser  
+  - https://webassembly.studio/   - Online WebAssembly development environment  
+  - https://mbebenita.github.io/WasmExplorer - online C/C++ to wasm convertor  
+
 Demo:  
-  - https://webassembly.org/demo/Tanks/
-  - https://www.funkykarts.rocks/demo.html
+  - https://webassembly.org/demo/Tanks/  
+  - https://www.funkykarts.rocks/demo.html  
