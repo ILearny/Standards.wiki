@@ -17,6 +17,8 @@
 ## UI Libraries
 - [Hopscotch JS -Tour Framework](https://github.com/ILearny/hopscotch)
 - [Vue JS](https://github.com/ILearny/VueJS)
+- **Angular JS**
+  - [Intro](https://github.com/ILearny/Standards/wiki/Angular)
 
 ## Configuration Management
 **Puppet**
