@@ -32,6 +32,9 @@
 **Docker**
 - [The Big Picture](https://github.com/ILearny/Standards/wiki/Docker-and-Containers:-The-Big-Picture)
 
+## Other Topics
+- [Web Assembly](https://github.com/ILearny/Standards/wiki/WebAssembly)
+
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
 - [Useful Commands](https://github.com/ILearny/Standards/wiki/Useful-Commands)
