@@ -6,7 +6,9 @@
   - More apps on the same physical server compared to vm(s)
   - Docker: Earlier dotCloud. From 2013, a open source containerization tool.
   
-  
+### Docker Containers
+  - Like an app store for Docker Images
+  - Dockerhub, Quay.io
   
   
   
