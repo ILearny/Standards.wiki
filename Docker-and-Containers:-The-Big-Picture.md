@@ -17,8 +17,12 @@
   - Ship: Docker Trusted Registry (DTR)
   - Run: Docker Universal Control Panel
 
-
-  
+### Container Orchestration
+  - Docker Machine: Provisions Docker hosts/engines
+  - Docker Compose: Compose multi-container apps
+  - Docker Swarm: Schedule containers over multiple docker engines
+  - Docker Tutum: UI to control and manage everything
+  - More: Kubernetes, Mesosphere DCOS, (CoreOS fleet, etcd..), OpenStack Magnum..  
   
 ### Links
   - https://github.com/docker
