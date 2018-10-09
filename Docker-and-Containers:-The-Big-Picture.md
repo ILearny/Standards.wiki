@@ -5,15 +5,19 @@
 - Containers: Several containers are created on the physical server which are shared by single OS
   - More apps on the same physical server compared to vm(s)
   - Docker: Earlier dotCloud. From 2013, a open source containerization tool.
-  
+  - Authentication: DCT - Docker Content Trust
+
 ### Docker Containers
-  - Like an app store for Docker Images
-  - Dockerhub, Quay.io
-  
-  
-  
-  
-  
+- Cloud
+  - Build: engine, Swarm etc..
+  - Ship: Dockerhub, Quay.io, Like an app store for Docker Images
+  - Run: Tutum etc
+- On Premises
+  - Build: engine, Swarm etc..  
+  - Ship: Docker Trusted Registry (DTR)
+  - Run: Docker Universal Control Panel
+
+
   
   
 ### Links
