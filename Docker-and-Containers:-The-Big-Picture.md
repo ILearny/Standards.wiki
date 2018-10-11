@@ -23,6 +23,15 @@
   - Docker Swarm: Schedule containers over multiple docker engines
   - Docker Tutum: UI to control and manage everything
   - More: Kubernetes, Mesosphere DCOS, (CoreOS fleet, etcd..), OpenStack Magnum..  
-  
+
+### Installation
+- Docker for Linux, Mac
+- Docker for Windows: Runs Docker on Linux Hyper VM (MobyLinuxVM). This doesn't stops running cmd/powershell and execute docker commands. Native Docker for windows is coming soon.
+  - Hyper-V feature installed (Turn Windows feature on or off)
+  - Download docker for windows from www.docker.com & Install. That's Done !! (cmd> docker version)
+  - HyperV Manager helps you know whats going on behind the scenes
+  - Installation is different for Windows Server 2016
+
+
 ### Links
   - https://github.com/docker
