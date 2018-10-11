@@ -36,5 +36,19 @@
   - HyperV Manager helps you know whats going on behind the scenes
   - Installation is different for Windows Server 2016
 
+### Commands
+- Basic
+  - ```docker run hello-world``` starts a new "hello-world" container (Docker Daemon searches for hello-world containers locally if not found searches in hub.docker.com)
+  - ```docker run -d <image>``` Runs the Container in detached mode
+  - ```docker ps``` lists active containers running
+  - ```docker ps -a``` lists containers which ran and exited
+  - ```docker info``` high level information
+  - ```docker images``` lists all images that are created locally (~ Images are stopped containers. Containers are running Images)
+  - Run commands call "Docker Client" which calls "Docker Daemon" through APIs
+  - Examples: ```docker pull alpine```, ```docker pull ubuntu:14.04``` (pulls images and stores locally)
+  - ```docker rmi ubuntu:14.04``` deletes images from local
+  - Start a Container: ```docker start <container>```, Stop a Container: ```dockr stop <container>```
+
+
 ### Links
   - https://github.com/docker
