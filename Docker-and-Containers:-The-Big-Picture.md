@@ -1,11 +1,15 @@
 - vmware: multiple apps running safely on the same server
+  - VM / Hypervisor: Slices physical CPU/RAMDisk into virtual machines. Each runs on its own OS
   - Hypervisors virtualization model: a single physical server (processors, memory, diskspace) will be sliced into multiple VMs
     - 4 vms on a single server configured to take 25% of the physical server's processors, memory, disk space
     - Each vm need it's own OS (Windows,linux etc..): uses CPU, RAM, disk space and also requires a license
+
 - Containers: Several containers are created on the physical server which are shared by single OS
+  - Conatiners: Slice OS resources - process namespace, network stack, storage stack, file root system etc..
   - More apps on the same physical server compared to vm(s)
   - Docker: Earlier dotCloud. From 2013, a open source containerization tool.
   - Authentication: DCT - Docker Content Trust
+
 
 ### Docker Containers
 - Cloud
@@ -31,7 +35,6 @@
   - Download docker for windows from www.docker.com & Install. That's Done !! (cmd> docker version)
   - HyperV Manager helps you know whats going on behind the scenes
   - Installation is different for Windows Server 2016
-
 
 ### Links
   - https://github.com/docker
