@@ -56,13 +56,13 @@
 - Services: A declarative way of running and scaling tasks.
   - If any one goes down it will boot up a new one.
 - Tasks: A unit of work assigned to workers. ~ Containers
+- Stacks & Bundles: to ensure that the above works with multiple services
 - Basic Commands
   - Creating a Swarm: ``` docker swarm init ...``` on the first manager (on any node)
   - Joining the Swarm: ``` docker swarm join ...``` on the rest of the nodes
   - Creating a Service: ``` docker service create ... <with_replicas>```  runs a service and assigned to all the nodes so that the swarm can balance the load
   - ```docker service scale ...``` Increasing the no of services (in parallel)
   - ```docker service update ...``` Updating the service (to newer versions ?)
-  - Stacks & Bundles: to ensure that the above works with multiple services
 
 ### Links
   - https://github.com/docker
