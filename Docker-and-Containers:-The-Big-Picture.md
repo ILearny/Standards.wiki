@@ -49,6 +49,15 @@
   - ```docker rmi ubuntu:14.04``` deletes images from local
   - Start a Container: ```docker start <container>```, Stop a Container: ```dockr stop <container>```
 
+### Swarm Mode
+- Collection of several Docker Engines = Clustering = Swarm
+- A manager node maintain the swarm
+- Worker nodes accept tasks from manager nodes and executes it
+- Services: A declarative way of running and scaling tasks.
+  - If any one goes down it will boot up a new one.
+- Tasks: A unit of work assigned to workers. ~ Containers
+
+
 
 ### Links
   - https://github.com/docker
