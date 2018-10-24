@@ -61,12 +61,12 @@ export class AppModule {}
 - Any new component added should be loaded in the base module so that angular can find it.
 - template: use "" for inline template. backticks (`) for multiple lines. Or a templateUrl: './test.html'
 - Directives: Custom & Angular Built In (Ex: *ngIf, *ngFor - structural directives)
-- Interpolation:   
-  - ``` {{ }}  One way Binding ``` 
-  - ``` <img [src]='product.imageUrl' /> ``` property binding
-  - ``` <img src={{product.imageUrl}} /> ``` property binding
-  - ``` <button (click)='toggleImage()' /> ``` event binding
-  - ``` <input [(ngModel)]='listFilter' >  ``` two way binding
+- Binding:   
+  - ``` {{ }}  One way Binding ```  Interpolation
+  - ``` <img [src]='product.imageUrl' /> ``` Property binding
+  - ``` <img src={{product.imageUrl}} /> ``` Property binding
+  - ``` <button (click)='toggleImage()' /> ``` Event binding
+  - ``` <input [(ngModel)]='listFilter' >  ``` Two way binding (ngModule belongs to FormsNodule)
 - Pipes for display
   - ``` {{ name | lowercase }}  ```
   - ``` {{ amount | currency:'USD':'symbol':'1.2-2' }}  ```
