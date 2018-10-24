@@ -2,6 +2,7 @@
 - Application = Components + Services | Components = View + Class + MetaData
 - Modules => Root Angular Module (components) + Feature Angular Modules (components)
 - Supports ES 5. Scripts written in ES 2015 (ES 6) or Typescript should be transpiled. ES = ECMA Script (European Computer Manufacturer's Association)
+- Angular is modular (consists of many modules) https://www.npmjs.com/~angular
 
 - Why not Javascript
   - Doesn't provide namespace and all methods/function will be under global namespace
@@ -17,26 +18,44 @@
     ```
     - Angular Module: can communicate to other modules and a module can have many components
 
+
 ### component
 - Includes a template (**view**) which is created with HTML. includes binding and directives to show the intended View
 - Contains a Class (**Code**, ex: typescript) with Properties and Methods
 - Contains **Metadata**, which is defined with a decorator
+- Component = Template + Class (Properties,methods) + Metadata
 ```
 import { Component } from '@angular/core';
 
-// Metadata & Template
-@Component ({
-  selector: 'app-root',
+// Metadata & Template  : Like an attribute for the class
+@Component ({      
+  selector: 'app-root',   // directive name - a custom element
   template: '<div> <h1> {{ pageTitle }} </h1> 
                 <div> My First Component </div>
              </div>'
 })
-
-// Class
-export class AppComponent {
+export class AppComponent {                     // Class
   pageTitle: string = 'Hello World!'
 }
-```
 
+// index.html
+<body>
+  <pm-root></pm-root>
+</body>
+
+// module
+import { NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
+
+@NgModule({
+  imports: [ BrowserModule ],         // external modules
+  declarations: [ AppComponent ],     // our custom components
+  bootstrap: [ AppComponent ]         // 
+})
+export class AppModule {}
+```
+- Decorator adds metadata to a class, its members, or its method arguments (prefixed with @) (~ attribute)
+- Module organizes and loads the required components and bootstraps what is required
 
 
