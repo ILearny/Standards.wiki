@@ -67,3 +67,6 @@ export class AppModule {}
   - ``` <img src={{product.imageUrl}} /> ``` property binding
   - ``` <button (click)='toggleImage()' /> ``` event binding
   - ``` <input [(ngModel)]='listFilter' >  ``` two way binding
+- Pipes for display
+  - ``` {{ name | lowercase }}  ```
+  - ``` {{ amount | currency:'USD':'symbol':'1.2-2' }}  ```
