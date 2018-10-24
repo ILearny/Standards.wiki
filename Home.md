@@ -4,7 +4,8 @@
 ## SQL Server
 - [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
 
-## Logging Framework
+## Monitoring
+- Confirming that all components that constitue a service/application are fully functional and supervised and that all exceptions are detected and escalated appropriately. The goal is to ensure that delivered services have been running, are running, and will run as expected, by stakeholders through supporting IT processes.
 - [Log4Net](https://github.com/ILearny/Standards/wiki/Log4Net)
 - [Serilog](https://github.com/ILearny/Standards/wiki/SeriLog)
 
