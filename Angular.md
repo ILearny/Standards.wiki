@@ -44,9 +44,9 @@ export class AppComponent {                     // Class
 </body>
 
 // module
+import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { NgModule } from '@angular/core';
-import { NgModule } from '@angular/core';
+import { AppComponent} from './app.component';
 
 @NgModule({
   imports: [ BrowserModule ],         // external modules
@@ -60,8 +60,10 @@ export class AppModule {}
 - Component should belong to only one module
 - Any new component added should be loaded in the base module so that angular can find it.
 - template: use "" for inline template. backticks (`) for multiple lines. Or a templateUrl: './test.html'
-- Interpolation:   ``` {{ }}  One way Binding ```
 - Directives: Custom & Angular Built In (Ex: *ngIf, *ngFor - structural directives)
-
-
-
+- Interpolation:   
+  - ``` {{ }}  One way Binding ``` 
+  - ``` <img [src]='product.imageUrl' /> ``` property binding
+  - ``` <img src={{product.imageUrl}} /> ``` property binding
+  - ``` <button (click)='toggleImage()' /> ``` event binding
+  - ``` <input [(ngModel)]='listFilter' >  ``` two way binding
