@@ -17,5 +17,26 @@
     ```
     - Angular Module: can communicate to other modules and a module can have many components
 
+### component
+- Includes a template (**view**) which is created with HTML. includes binding and directives to show the intended View
+- Contains a Class (**Code**, ex: typescript) with Properties and Methods
+- Contains **Metadata**, which is defined with a decorator
+```
+import { Component } from '@angular/core';
+
+// Metadata & Template
+@Component ({
+  selector: 'pm-root',
+  template: '<div> <h1> {{ pageTitle }} </h1> 
+                <div> My First Component </div>
+             </div>'
+})
+
+// Class
+export class AppComponent {
+  pageTitle: string = 'Hello World!'
+}
+```
+
 
 
