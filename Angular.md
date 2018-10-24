@@ -30,9 +30,9 @@ import { Component } from '@angular/core';
 // Metadata & Template  : Like an attribute for the class
 @Component ({      
   selector: 'app-root',   // directive name - a custom element
-  template: '<div> <h1> {{ pageTitle }} </h1> 
+  template: `<div> <h1> {{ pageTitle }} </h1> 
                 <div> My First Component </div>
-             </div>'
+             </div>`
 })
 export class AppComponent {                     // Class
   pageTitle: string = 'Hello World!'
@@ -51,11 +51,17 @@ import { NgModule } from '@angular/core';
 @NgModule({
   imports: [ BrowserModule ],         // external modules
   declarations: [ AppComponent ],     // our custom components
-  bootstrap: [ AppComponent ]         // 
+  bootstrap: [ AppComponent ]         // startup components
 })
 export class AppModule {}
 ```
 - Decorator adds metadata to a class, its members, or its method arguments (prefixed with @) (~ attribute)
 - Module organizes and loads the required components and bootstraps what is required
+- Component should belong to only one module
+- Any new component added should be loaded in the base module so that angular can find it.
+- template: use "" for inline template. backticks (`) for multiple lines. Or a templateUrl: './test.html'
+- Interpolation:   ``` {{ }}  One way Binding ```
+- Directives: Custom & Angular Built In (Ex: *ngIf, *ngFor - structural directives)
+
 
 
