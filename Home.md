@@ -44,3 +44,4 @@
 ## Standards
 - [Clean Code](https://github.com/ILearny/Standards/wiki/Clean-Code)
 - [Coding Standards](https://github.com/ILearny/Standards/wiki/Coding-Standards)
+- [Interesting Reads](https://github.com/ILearny/Standards/wiki/Interesting-Reads)
