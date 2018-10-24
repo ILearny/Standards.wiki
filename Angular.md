@@ -26,7 +26,7 @@ import { Component } from '@angular/core';
 
 // Metadata & Template
 @Component ({
-  selector: 'pm-root',
+  selector: 'app-root',
   template: '<div> <h1> {{ pageTitle }} </h1> 
                 <div> My First Component </div>
              </div>'
