@@ -88,3 +88,14 @@ export class ProductList {
   products: IProduct[] = [...];
 }
 ```
+- Encapsulating Component Styles
+  - Through @Component decorator properties: styles and styleUrls
+```
+@Component({
+  selector:...,
+  styles: ['thead {color: black;}'],    // applicable only to the content of the component
+  styleUrls: ['./custom-component.css']
+});
+```
+
+
