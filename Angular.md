@@ -70,7 +70,7 @@ export class AppModule {}
 - Pipes for display
   - ``` {{ name | lowercase }}  ```
   - ``` {{ amount | currency:'USD':'symbol':'1.2-2' }}  ```
-  - Custom Pipes
+  - ### Custom Pipes
   ```
   import { Pipe, PipeTransform }  from '@angular/core';
   @Pipe({
