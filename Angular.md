@@ -70,6 +70,22 @@ export class AppModule {}
 - Pipes for display
   - ``` {{ name | lowercase }}  ```
   - ``` {{ amount | currency:'USD':'symbol':'1.2-2' }}  ```
+  - Custom Pipes
+  ```
+  import { Pipe, PipeTransform }  from '@angular/core';
+  @Pipe({
+    name: 'convertToSpaces'
+  })
+  export class ConvertToSpacesPipe implements PipeTransform {
+    transform(value: string, character: string) : string {
+      return value.replace(character, ' ');
+    }
+  }
+
+  // use
+  @NgModule ({ ... declarations: [ ..., ConvertToSpacesPipe ]  ... })
+  {{ product.productCode | convertToSpaces: '-' }}
+  ```
 - Strong Typing: In Typescript we can specify the type of data for properties and methods
 - Interface in typescript
 ```
