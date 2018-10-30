@@ -70,3 +70,21 @@ export class AppModule {}
 - Pipes for display
   - ``` {{ name | lowercase }}  ```
   - ``` {{ amount | currency:'USD':'symbol':'1.2-2' }}  ```
+- Strong Typing: In Typescript we can specify the type of data for properties and methods
+- Interface in typescript
+```
+export interface IProduct {
+  productId: number;
+  productName: string;
+  releaseDate: Date;
+  calculate(percent: number): number;
+}
+
+// use
+import { IProduct } from './product';
+
+export class ProductList {
+  pageTitle: string = "Welcome";
+  products: IProduct[] = [...];
+}
+```
