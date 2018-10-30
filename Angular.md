@@ -97,5 +97,17 @@ export class ProductList {
   styleUrls: ['./custom-component.css']   // applicable only to the content of the component
 });
 ```
+- Component Life Cycle: Create -> Render -> Create and render children -> process changes -> Destroy
+  - Hooks: 
+    - OnInit: perform component initialization, retrieve data
+    - OnChanges: perform action after change to input properties
+    - OnDestroy: perform cleanup
+    - ......
+```
+import {Component, OnInit} from '@angular/core';
 
-
+@Component({...})
+export class TestComponent implements OnInit {
+  ngOnInit(): void { ... }
+}
+```
