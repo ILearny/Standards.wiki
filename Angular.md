@@ -19,7 +19,7 @@
     - Angular Module: can communicate to other modules and a module can have many components
 
 
-### component
+### Component
 - Includes a template (**view**) which is created with HTML. includes binding and directives to show the intended View
 - Contains a Class (**Code**, ex: typescript) with Properties and Methods
 - Contains **Metadata**, which is defined with a decorator
@@ -127,3 +127,27 @@ export class TestComponent implements OnInit {
   ngOnInit(): void { ... }
 }
 ```
+- **Nested Component**
+```
+import {}
+
+@Component({
+  selector: 'pm-star',
+  templateUrl: ...
+  styleUrls: ...
+})
+export class StarComponent implements OnChanges {
+  @Input() rating: number;    // @input says that the data should be sent by a parent component
+  starWidth: number;
+
+  ngOnChanges(): void {
+    this.startWidth = this.rating *75 / 5;
+  }
+}
+
+//use
+// load in NgModule declarations
+<pm-star [rating]='product.StarRating' >   // works as we have marked rating property as @input
+</pm-star>
+```
+
