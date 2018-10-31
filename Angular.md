@@ -140,14 +140,31 @@ export class StarComponent implements OnChanges {
   @Input() rating: number;    // @input says that the data should be sent by a parent component
   starWidth: number;
 
+  @Output() notify: eventEmitter<string> = new EventEmitter<string>();
+
+  onclick() {
+    this.notify.emit('clicked!');
+  }
+
   ngOnChanges(): void {
     this.startWidth = this.rating *75 / 5;
   }
 }
 
-//use
+//use - inside the parent component template
 // load in NgModule declarations
-<pm-star [rating]='product.StarRating' >   // works as we have marked rating property as @input
+<pm-star [rating]='product.StarRating'    // works as we have marked rating property as @input
+   (notify)='onNotify($event)' >          // works as we are emitting the event from star component
 </pm-star>
+
+// inside <pm-star>
+<div (click)='onClick()' >
+  ... stars ...
+</div>
+
+// parentcomponent 
+export class ParentComponent {
+  onNotify(message: string): void { }
+}
 ```
 
