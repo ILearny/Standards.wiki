@@ -168,3 +168,44 @@ export class ParentComponent {
 }
 ```
 
+### Services 
+- Shared Service instance, to be registered with angular.
+  - can be registered to Root Injector or Component Injector
+- use Angular Dependency injector to get the service instance
+```
+import { Injectable } from '@angular/core';
+import { IProduct } from './product';
+
+@Injectable({
+  providedIn: 'root'                 // available for whole application (new in Angular 6.0)
+})
+export class ProductService {
+  getProducts(): IProduct[] {
+    return [{...},{...}];
+  }
+}
+
+// for registering service at component level
+@Component({
+  providers: [ProductService]
+})
+
+// usage
+@Component({
+  ...
+})
+export class ProductComponent {
+  private _productService;
+  constructor(productService: ProductService) {                            // dependency Injector injects
+    this._productService = productService;
+  }
+
+  constructor(private productService: ProductService) {                    // shorthand for above code
+  }
+}
+```
+
+
+
+
+
