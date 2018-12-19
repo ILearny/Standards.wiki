@@ -234,6 +234,29 @@ export class AppModule { }
 
 <router-outlet></router-outlet>
 ```
+- Routing with parameters
+```
+{ path: 'products/:id', component: ProductDetailComponent }
 
+<a [routerLink]="['/products', product.productId]" >{{product.Name}}</a>
 
+...
+class ProductDetailComponent{
+  constructor(private route: ActivatedRoute) {
+    console.log(this.route.snapshot.paramMap.get('id'));   // only initial value
+    // use observable to have latest data. With changes (if any)
+  }
+}
+```
+- Navigate through Code
+```
+...
+class Component {
+  constructor(private router: Router){}
+
+  onBack(): void {
+    this.router.navigate(['/products']);
+  }
+}
+```
 
