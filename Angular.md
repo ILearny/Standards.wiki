@@ -259,4 +259,8 @@ class Component {
   }
 }
 ```
+- Protecting Routes with Guards: CanActivate, canDeactivate
+```
+import { Injectable } from '@angular/core';
 
+```
