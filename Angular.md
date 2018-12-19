@@ -205,7 +205,33 @@ export class ProductComponent {
 }
 ```
 
+### ROUTING
+```
+import { RouterModule } from '@angular/router'
 
+@NgModule({
+  imports: [ RouterModule.forRoot(
+                  [
+                    { path: 'products', component: ProductListComponent },
+                    { path: 'products/:id', component: ProductDetailComponent },
+                    { path: 'welcome', component: WelcomeComponent },
+                    { path: '',  redirectTo: 'welcome', pathMatch: 'full' },
+                    { path: '**', component: PageNotFoundComponent }
+                  ], { useHash: true }  ) ],
+  declarations: [ ]
+})
+export class AppModule { }
+
+
+// route html
+<div class="nav navbar-nav" >
+    <a routerLink="/" class="navigation-element" >Welcome</a>
+    <a routerLink="/products" class="navigation-element" >Product List</a>
+    <a [routerLink]=['/products/10'] class="navigation-element" >Laptop</a>
+</div>
+
+<router-outlet></router-outlet>
+```
 
 
 
