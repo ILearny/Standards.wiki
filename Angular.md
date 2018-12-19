@@ -217,7 +217,9 @@ import { RouterModule } from '@angular/router'
                     { path: 'welcome', component: WelcomeComponent },
                     { path: '',  redirectTo: 'welcome', pathMatch: 'full' },
                     { path: '**', component: PageNotFoundComponent }
-                  ], { useHash: true }  ) ],
+                  ], 
+                  { useHash: true }      // if required
+           )],
   declarations: [ ]
 })
 export class AppModule { }
@@ -227,7 +229,7 @@ export class AppModule { }
 <div class="nav navbar-nav" >
     <a routerLink="/" class="navigation-element" >Welcome</a>
     <a routerLink="/products" class="navigation-element" >Product List</a>
-    <a [routerLink]=['/products/10'] class="navigation-element" >Laptop</a>
+    <a [routerLink]=['/product/10'] class="navigation-element" >Laptop</a>
 </div>
 
 <router-outlet></router-outlet>
