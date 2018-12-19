@@ -12,3 +12,6 @@ for (let name in names) {
 }
 // output: 0, 1, 2
 ```
+
+### javascript shortcut (+) to convert string to numeric
+``` let id = +"10" ```
