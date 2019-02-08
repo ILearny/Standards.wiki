@@ -21,6 +21,13 @@
 public Guid Id { get; } = Guid.NewGuid();
 ```
 - Primary Constructor
+```
+public class Money(string currency, decimal amount)
+{
+  public string Currency { get; } = currency;
+  public string Amount { get; } = amount;
+}
+```
 - using Static Typename
 ```
 using System.Console;
@@ -38,6 +45,12 @@ var _users = new Dictionary<string, string>() {
   ["admin"] = "Ram",
   ["guest"] = "Sham"
 }
+// earlier
+var _users = new Dictionary<string, string>() { 
+  { "admin", "Ram" },
+  { "guest", "Sham" }
+}
+
 ```
 - Numeric Literals
 ```
