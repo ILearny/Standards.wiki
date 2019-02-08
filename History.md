@@ -14,7 +14,8 @@
 ### 5.0 (2012)
 - async
 
-### 6.0 (2005)
+## 6.0 (2005)
+### Language Features
 - Auto Property Initializer
 ```
 public Guid Id { get; } = Guid.NewGuid();
@@ -50,6 +51,7 @@ foreach (var n in var odd = numbers(n +. n %2 == 1).ToList())
 }
 ```
 - Await in Catch block
-
+### Compiler Features
+- Rosyln : .Net Compiler -> [Open Source](https://github.com/dotnet/roslyn)
 
 
