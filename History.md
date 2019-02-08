@@ -52,6 +52,7 @@ var _users = new Dictionary<string, string>() {
 }
 
 ```
+- Event Initializer : Wiring up an event while creating the object
 - Numeric Literals
 ```
 public byte Code { get; } = 0b1100;
