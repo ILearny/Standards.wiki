@@ -63,6 +63,13 @@ public long Length { get; } = 1_000_000_000;
 foreach (var n in var odd = numbers(n +. n %2 == 1).ToList())
 {
 }
+
+// old
+var amount = 0;
+decimal.TryParse("10.0", out amount);
+
+// new
+decimal.TryParse("10.0", var out amount);
 ```
 - Await in Catch block
 ### Compiler Features
