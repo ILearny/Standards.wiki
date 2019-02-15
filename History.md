@@ -71,6 +71,10 @@ decimal.TryParse("10.0", out amount);
 // new
 decimal.TryParse("10.0", var out amount);
 ```
+- Conditional Access
+```
+var name = action?.Method?.Name ?? "no name";
+```
 - Await in Catch block
 ### Compiler Features
 - Rosyln : .Net Compiler -> [Open Source](https://github.com/dotnet/roslyn)
