@@ -40,7 +40,7 @@
 
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
-- [Useful Commands](https://github.com/ILearny/Standards/wiki/Useful-Commands)
+- [Code Snippets](https://github.com/ILearny/Standards/wiki/Code-Snippets)
 
 ## Standards
 - [Clean Code](https://github.com/ILearny/Standards/wiki/Clean-Code)
