@@ -9,7 +9,7 @@ public void NullUserIdInConstructor()
 ```
 
 ### Manual Compilation of Csharp code using Rosyln
-- Nuget package Microsoft.CodeAnalysis.CSharp
+- Nuget package _Microsoft.CodeAnalysis.CSharp_
 ```
 \\ A code.cs file has class "Greeter" and method "SayHello"
 
