@@ -1,3 +1,28 @@
+## Methods and Overloads
+- Date Airthmatic
+```
+static DateTime IncrementByYear(DateTime d)
+{
+  return new DateTime(d.Year + , d.Month, d.Day);
+}
+```
+This code throws an exception on Feb 29, 2012. As it is not a valid date.  
+This issue caused much of Azure to Crash in Feb 2012  
+```
+// Right Way
+var newDate = date.AddYears(1);
+```
+
+
+
+
+
+
+
+
+
+-------------------------
+
 ## Floating Point Numbers
 - Operations
 ```
@@ -56,8 +81,8 @@ Int zero   =  0;
 Int three  =  3;
 Int result  = 3  / 0;
 
--- Int, Decimal => Throws exception
--- Single / Double => They can hold Infinity (Double.PositiveInfinity , Double.NegativeInfinity)
+// Int, Decimal => Throws exception
+// Single / Double => They can hold Infinity (Double.PositiveInfinity , Double.NegativeInfinity)
 ```
 
 - Rounding
@@ -75,9 +100,9 @@ Math.Round(4.5, MidpointRounding.AwayFromZero);     ==> 5
 Int top  =  int.MaxValue;
 Int next = top + 1;
 
--- Int => Airthmatic overflow is not turned ON by default =>  Value rolls over to minimum value
--- Decimal => overflow exception
--- Single, Double => Infinity is supported => top + 1 is same as top.
+// Int => Airthmatic overflow is not turned ON by default =>  Value rolls over to minimum value
+// Decimal => overflow exception
+// Single, Double => Infinity is supported => top + 1 is same as top.
 ```
 
 
