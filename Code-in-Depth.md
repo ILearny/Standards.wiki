@@ -31,6 +31,10 @@ Test(itemInt16)   => 32
 // When a specific overload is not available, "closest match" is determined.
 // Implicit Conversion and Explicit Compiler behavior is more ! than inheritance in fining the closest match
 // So Int16's closest match Int32 is called
+
+private string Test<T>(T item) {  return "Generic";  }
+Test(itemInt16)   => "Generic"
+// Presence of Generic makes the Exact match for Int16 and so the generic method is called
 ```
 
 
