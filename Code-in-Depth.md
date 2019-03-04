@@ -12,8 +12,26 @@ This issue caused much of Azure to Crash in Feb 2012
 // Right Way
 var newDate = date.AddYears(1);
 ```
+- Overload Puzzle
+```
+private string Test(Int64 item) { return "Int64"; }
+private string Test(Int32 item) { return "Int32"; }
+private string Test(Object item) { return "Object"; }
 
+Int16 itemInt16 = 42;
+Int16 itemInt32 = 42;
+Int16 itemInt64 = 42;
+DateTime itemDate = new DateTime(2006, 03, 25);
 
+Test(itemInt32)
+Test(itemInt64)
+Test(itemdate)
+Test(itemInt16)   => 32
+
+// When a specific overload is not available, "closest match" is determined.
+// Implicit Conversion and Explicit Compiler behavior is more ! than inheritance in fining the closest match
+// So Int16's closest match Int32 is called
+```
 
 
 
