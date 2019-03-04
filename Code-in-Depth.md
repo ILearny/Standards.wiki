@@ -36,6 +36,27 @@ private string Test<T>(T item) {  return "Generic";  }
 Test(itemInt16)   => "Generic"
 // Presence of Generic makes the Exact match for Int16 and so the generic method is called
 ```
+- Overloads
+```
+class A
+{
+  public string Test(string value) { return "string"; }
+  public virtual string Test(Object value) { return "object"; }
+}
+class A : B
+{
+  public override string Test(Object value) { return base.Test(value); }
+}
+
+// Test Code
+(new B()).Sample("");     => "string" (direct call to A.Test(string))
+
+// Pickups
+// 1 - For candidate methods, determine the best function member
+// 2 - Explicit types trump generics
+// 3 - Overloads that don't require conversion trump implicit conversions
+// 4 - Looks for overridden methods (after looking for specific signature in base classes)
+```
 
 
 
@@ -89,9 +110,8 @@ discount  ?
 == 0
 ```
 Reason: Integer division in C# truncates the value to nearest integer. So 20 / 30 becomes Zero
-
-Error Code:
 ```
+// Error Code:
 Int x = 9, int y = 10; int z = 100;
 decimal interim = x / y;
 Decimal result = z / interim ;
