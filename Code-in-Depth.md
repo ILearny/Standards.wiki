@@ -1,8 +1,8 @@
 ## Floating Point Numbers
-- Example 1
+- Operations
 ```
 Single one  =  1;
-Single three =  1;
+Single three =  3;
 Single x  =  one / three;
 Double result = 3 * x ;
 result ==  ?
