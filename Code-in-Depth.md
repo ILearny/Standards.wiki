@@ -117,8 +117,23 @@ b1.Foo2();      =>   ""
 foo.Foo();      =>   ""
 foo.Foo2();     =>   "foo2 base"
 ```
+- Override instead of HideBySig
+```
+public class A1
+{
+  public string Foo(int Fred) { return "base foo"; }
+}
+public class B1: A1
+{
+  public string Foo(int George) { return "derived foo"; }
+}
 
-
+// Test
+var b1 = new B1();
+b1.Foo(42);     =>    "derived foo"
+b1.Foo(George: 42);     =>    "derived foo"
+b1.Foo(Fred: 42);     =>    "base foo"
+```
 
 
 -------------------------
