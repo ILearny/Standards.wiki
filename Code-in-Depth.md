@@ -27,6 +27,7 @@ for (int i = GetListCount(list) - 1, i >= 0 , i--)
 }
 ```
 - LINQ Evaluation
+```
 var list = new List<int>() { 0, 1, 2, 3, 4, 5, 6 };
 var a = list.Where(x => { return true; } );
 var avg = a.Average();
@@ -43,7 +44,7 @@ foreach(var x in aa) { }
 // Wrong
 for (int i = 0; i < list.Count(); i++ ) { }
 // The list is iterated as many times as the number of elements in the list because of "list.Count()"
-
+```
 -------------------------
 
 
