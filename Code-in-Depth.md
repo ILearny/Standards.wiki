@@ -143,6 +143,36 @@ b1.Foo(Fred: 42);     =>    "base foo"
   - Changing default value in the declaration does not affect calling code until the calling code is recompiled
   - Can only be constants (no new instances, no new value types created with constructor like DateTime)
 
+```
+public class A1 
+{
+  public string Method(int x, int y = 0) { return "Optional"; }
+  public string Method(int x) { return "Normal"; }
+}
+
+// Test
+var b1 = new B1();
+b1.Method(1);     =>    "Normal"
+
+// EXAMPLE TWO
+public class A1 
+{
+  public string Method(int x) { return "Normal"; }
+  public string Method2(int x) { return "Normal"; }
+}
+public class B1
+{
+  public string Method(int x, int y = 0) { return "Optional"; }
+  public string Method2(int x, int y = 0) { return "Optional"; }
+  public string Method2(int x, string y = "") { return "Optional"; }
+}
+
+// Test
+var b1 = new B1();
+b1.Method(1);     =>    "Optional"
+```
+
+
 -------------------------
 
 ## Floating Point Numbers
