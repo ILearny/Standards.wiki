@@ -90,7 +90,7 @@ b1.Foo(i)  =>  "Int64 Derived"
 A1 a1 = b1;
 a1.Foo(i)  =>  "Int64 Derived"
 ```
-Interface
+- Interface
 ```
 public interface IFoo
 {
@@ -135,6 +135,13 @@ b1.Foo(George: 42);     =>    "derived foo"
 b1.Foo(Fred: 42);     =>    "base foo"
 ```
 
+### Optional Params
+- provide default in method declaration
+- Actually a compiler trick
+  - The default value is coded into the method call
+  - This creates versioning issues because the value is in the calling code
+  - Changing default value in the declaration does not affect calling code until the calling code is recompiled
+  - Can only be constants (no new instances, no new value types created with constructor like DateTime)
 
 -------------------------
 
