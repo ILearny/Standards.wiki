@@ -57,8 +57,39 @@ class A : B
 // 3 - Overloads that don't require conversion trump implicit conversions
 // 4 - Looks for overridden methods (after looking for specific signature in base classes)
 ```
-
-
+- HideBySig
+```
+public class A1
+{
+  public string Foo(Int32 x) { return "Int32 Overload"; }
+  public string Foo(Int64 x) { return "Int64 base"; }
+}
+public class B1: A1
+{
+  public new string Foo(Int64 x) { return "Int64 Derived"; }
+}
+int i = 42;
+var b1 = new B1();
+b1.Foo(i)  =>  "Int64 Derived"
+A1 a1 = b1;
+a1.Foo(i)  =>  "Int32 Overload"
+```
+```
+public class A2
+{
+  public string Foo(Int32 x) { return "Int32 Overload"; }
+  public virtual string Foo(Int64 x) { return "Int64 base"; }
+}
+public class B2: A2
+{
+  public override string Foo(Int64 x) { return "Int64 Derived"; }
+}
+int i = 42;
+var b1 = new B1();
+b1.Foo(i)  =>  "Int64 Derived"
+A1 a1 = b1;
+a1.Foo(i)  =>  "Int64 Derived"
+```
 
 
 
