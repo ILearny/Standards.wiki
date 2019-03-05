@@ -90,7 +90,33 @@ b1.Foo(i)  =>  "Int64 Derived"
 A1 a1 = b1;
 a1.Foo(i)  =>  "Int64 Derived"
 ```
+Interface
+```
+public interface IFoo
+{
+  string Foo(Int32 x);
+  string Foo2(Int32 x);
+}
+public class A1 : IFoo
+{
+  public virtual string Foo(Int32 x) { return "Foo base"; }
+  public string Foo2(Int32 x) { return "Foo2 base"; }
+}
+public class B1 : A1 
+{
+  public override string Foo(Int32 x) { return "Foo derived"; }
+  public new string Foo2(Int32 x) { return "Foo2 derived"; }
+}
 
+//Test
+Int32 i = 42;
+var b1 = new B1();
+Ifoo foo = b1;
+b1.Foo();       =>   "foo derived"
+b1.Foo2();      =>   ""
+foo.Foo();      =>   ""
+foo.Foo2();     =>   "foo2 base"
+```
 
 
 
