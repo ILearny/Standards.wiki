@@ -1,3 +1,52 @@
+## Collections
+- Altering a List as You Iterate
+  - Use a "for" loop
+  - Use a second list
+  - Use List.RemoveAll<T>()
+```
+// Problem - You cannot alter list when iterating
+var list = new List<int>() { 0, 1, 2, 3, 4, 5, 6 };
+foreach (var item in list)
+{
+  if (item % 2 == 0) { list.Remove(item); }
+}
+
+// Solution ? Nope
+for (int i = 0; i< GetListCount(list), i++)
+{
+  var item = list[i];
+  if (item % 2 == 0) { list.Remove(item); }  
+}
+private int GetListCount<T>(List<T> list) { return list.Count(); }
+
+// Right Way
+for (int i = GetListCount(list) - 1, i >= 0 , i--)
+{
+  var item = list[i];
+  if (item % 2 == 0) { list.Remove(item); }  
+}
+```
+- LINQ Evaluation
+var list = new List<int>() { 0, 1, 2, 3, 4, 5, 6 };
+var a = list.Where(x => { return true; } );
+var avg = a.Average();
+var count = a.Count();
+foreach(var x in a) { }
+// The query is evaluated 3 times
+
+var aa = a.ToList();     // If you assign the query output to a list then the query is executed only once.
+var avg = aa.Average();
+var count = aa.Count();
+foreach(var x in aa) { }
+// The query is evaluated only once
+
+// Wrong
+for (int i = 0; i < list.Count(); i++ ) { }
+// The list is iterated as many times as the number of elements in the list because of "list.Count()"
+
+-------------------------
+
+
 ## Methods and Overloads
 - Date Airthmatic
 ```
@@ -175,6 +224,7 @@ b1.Method2(1);     =>    COMPILE_ERROR
 
 
 -------------------------
+
 
 ## Floating Point Numbers
 - Operations
