@@ -170,6 +170,7 @@ public class B1
 // Test
 var b1 = new B1();
 b1.Method(1);     =>    "Optional"
+b1.Method2(1);     =>    COMPILE_ERROR
 ```
 
 
