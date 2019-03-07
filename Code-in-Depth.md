@@ -45,7 +45,12 @@ foreach(var x in aa) { }
 for (int i = 0; i < list.Count(); i++ ) { }
 // The list is iterated as many times as the number of elements in the list because of "list.Count()"
 ```
+- For Contains() use HashSet | looping ? list | ordered ? Adding ? Removing SortedSet
+
+
+
 -------------------------
+
 
 
 ## Methods and Overloads
@@ -222,7 +227,6 @@ var b1 = new B1();
 b1.Method(1);     =>    "Optional"
 b1.Method2(1);     =>    COMPILE_ERROR
 ```
-
 
 -------------------------
 
