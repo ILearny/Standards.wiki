@@ -45,9 +45,10 @@ foreach(var x in aa) { }
 for (int i = 0; i < list.Count(); i++ ) { }
 // The list is iterated as many times as the number of elements in the list because of "list.Count()"
 ```
-- For Contains() use HashSet | looping ? list | ordered ? Adding ? Removing SortedSet
-
-
+- Which Collection ? 
+  - For Contains() use HashSet | looping ? list | ordered ? Adding ? Removing ? SortedSet
+- Big O Notation
+- set.UnionWith() [Updates the item] is faster than set.Union() [creates new IEnumerable]
 
 -------------------------
 
