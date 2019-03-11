@@ -1,3 +1,33 @@
+## Type Design
+```
+public class Contact : ISerializable
+{
+  void ISerializable.GetObjectdata(SerializationInfo info, StreamingContext context)
+  {
+    GetObjectDataInternal(info, context);
+  }
+  
+  protected virtual void GetObjectDataInternal(SerializationInfo info, StreamingContext context)
+  {
+    Console.WriteLine("Base");
+  }
+}
+
+public class Customer : Contact
+{
+  protected override void GetObjectDataInternal(SerializationInfo info, StreamingContext context)
+  {
+    base.GetObjectDataInternal(info, context);
+  }
+}
+```
+
+
+
+
+
+---------------------------------------------------
+
 ## Collections
 - Altering a List as You Iterate
   - Use a "for" loop
