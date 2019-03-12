@@ -220,6 +220,30 @@ b1.Foo(42);     =>    "derived foo"
 b1.Foo(George: 42);     =>    "derived foo"
 b1.Foo(Fred: 42);     =>    "base foo"
 ```
+- Return Type
+```
+using System;
+
+class Test
+{
+    static string Foo(int x)
+    {
+        Console.WriteLine("Foo(int x)");
+        return "";
+    }
+    
+    static Guid Foo(double y)
+    {
+        Console.WriteLine("Foo(double y)");
+        return Guid.Empty;
+    }
+
+    static void Main()
+    {
+        Guid guid = Foo(10);  => Guid Foo(double y) will be called since the other method return type cannot be assigned to Guid
+    }
+}
+```
 
 ### Optional Params
 - provide default in method declaration
