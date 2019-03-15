@@ -1,3 +1,5 @@
+- string.IsNullOrWhiteSpace()   : Checks for Null, empty, only whitespaces
+
 ## Type Design
 ```
 public class Contact : ISerializable
