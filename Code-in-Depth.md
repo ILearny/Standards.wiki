@@ -1,4 +1,7 @@
 - string.IsNullOrWhiteSpace()   : Checks for Null, empty, only whitespaces
+- Const v/s Static
+  - Constant values are copied into the calling place
+  - static usage will have reference and so you will get latest values even after compilation
 
 ## Type Design
 ```
