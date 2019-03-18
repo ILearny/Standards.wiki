@@ -1,3 +1,6 @@
+- Async : Responsiveness (backend)
+- Parallel : Performance (divide workload)
+
 ### Task
 - Creating a Task in parallel (depends on # of cores also)
   - Single core: threads are shared - Still best for responsiveness (ex: main thread is for UI)
