@@ -1,4 +1,4 @@
-### measuring Time
+### Time Measurment
 ```
 var start = System.Environment.TickCount;
 // code 
