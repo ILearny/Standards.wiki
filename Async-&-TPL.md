@@ -6,6 +6,11 @@
 ```
 using System.Threading.Tasks;
 
-Task t = new Task( _code_ );
+Task t = new Task( () => { 
+  // code
+});
 t.Start();
+
+// another way to create and start task
+task tnew = task.Factory.StartNew( _code_ );
 ```
