@@ -1,3 +1,11 @@
+### measuring Time
+```
+var start = System.Environment.TickCount;
+// code 
+var stop = System.Environment.TickCount;
+var elapsedTimeInSeconds = (stop - start) / 1000.0;
+```
+
 ### Unit tests for Exceptions
 ```
 [TestMethod]
