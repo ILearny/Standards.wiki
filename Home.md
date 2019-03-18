@@ -6,7 +6,6 @@
 
 ## Monitoring
 - Confirming that all components that constitue a service/application are fully functional and supervised and that all exceptions are detected and escalated appropriately. The goal is to ensure that delivered services have been running, are running, and will run as expected, by stakeholders through supporting IT processes.
-- [Log4Net](https://github.com/ILearny/Standards/wiki/Log4Net)
 - [Serilog](https://github.com/ILearny/Standards/wiki/SeriLog)
 
 ## Faking Frameworks for Tests
@@ -38,10 +37,13 @@
 ## Other Topics
 - [Web Assembly](https://github.com/ILearny/Standards/wiki/WebAssembly)
 
+## Only .NET
+- [Code In Depth](https://github.com/ILearny/Standards/wiki/Code-in-Depth)
+- [Log4Net](https://github.com/ILearny/Standards/wiki/Log4Net)
+
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
 - [Code Snippets](https://github.com/ILearny/Standards/wiki/Code-Snippets)
-- [Code In Depth](https://github.com/ILearny/Standards/wiki/Code-in-Depth)
 - [Everything Else](https://github.com/ILearny/Standards/wiki/Everything-Else)
 
 ## Standards
