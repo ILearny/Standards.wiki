@@ -41,6 +41,7 @@
 ## Generic
 - [Important Links](https://github.com/ILearny/Standards/wiki/Important-Links)
 - [Code Snippets](https://github.com/ILearny/Standards/wiki/Code-Snippets)
+- [Code In Depth](https://github.com/ILearny/Standards/wiki/Code-in-Depth)
 
 ## Standards
 - [Clean Code](https://github.com/ILearny/Standards/wiki/Clean-Code)
