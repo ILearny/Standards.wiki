@@ -16,6 +16,10 @@ t.Start();
 
 // another way to create and start task
 task tnew = task.Factory.StartNew( _code_ );
+
+
+// To Wait for the task completion
+tnew.Wait();
 ```
 - Continue With
 ```
