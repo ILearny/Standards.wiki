@@ -1,5 +1,8 @@
 - Async : Responsiveness (backend)
 - Parallel : Performance (divide workload)
+- Risk:
+  - Race Conditions
+  - Dependency -> ensure that you wait for the dependent task to have the required data
 
 ### Task
 - Creating a Task in parallel (depends on # of cores also)
