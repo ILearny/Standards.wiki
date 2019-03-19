@@ -33,3 +33,12 @@ Task t = new Task( () => {
 Task t2 = t.ContinueWith( (antecedent) => { } ); // starts after T is finished
 t.Start();
 ```
+- Safe Way (typesafe, reduce the race condition issues)
+```
+Task<int> t = Task.Factory.StartNew( () => 
+{
+  // ...
+  return 1;
+});
+int r = t.Result;      // implicitlly calls t.Wait()
+```
