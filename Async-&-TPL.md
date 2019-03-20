@@ -76,4 +76,28 @@ while (tasks.Count > 0)
   tasks.removeAt(index);
 }
 ```
+- Task Dependency
+```
+Task t1 = Task.Factory.StartNew( code );
+
+Task t2 = Task.Factory.StartNew( ()=>
+{
+  t1.wait();
+  // code
+});
+OR
+Task t2 = t1.ContinueWith( (antecedent) => { } );
+```
+- Variations (WaitAll / WaitAny)
+```
+Task[] tasks = {t1, t2, t3};
+Task.Factory.ContinueWhenAll(tasks, (setOfTasks) =>
+{
+  // when all are finished
+});
+Task.Factory.ContinueWhenAny(tasks, (firstTask) =>
+{
+  // when firstTask has finished
+});
+```
 
