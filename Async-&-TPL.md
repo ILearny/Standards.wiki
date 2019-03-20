@@ -108,3 +108,12 @@ catch(AggregateException ae){
     Console.WriteLine(ex.Message);
 }
 ```
+- Exception Handling
+  - You should design to **observe** all unhandled exception
+    - otherwise exception is re-thrown when a task is garbage-collected
+  - 4 techniques to **observe** (follow any 1)
+    - call _.Wait_ or _.result_
+    - call _Task.WaitAll_
+    - call _.Exception_ property after task has completed
+    - subscribe to _TaskScheduler.UnobservedTaskException_
+  
