@@ -42,3 +42,38 @@ Task<int> t = Task.Factory.StartNew( () =>
 });
 int r = t.Result;      // implicitlly calls t.Wait()
 ```
+- WAIT
+```
+Task t = new Task( () => { 
+  // code
+});
+t.Start();
+t.Wait();
+
+int r = t.Result; // implicitlly calls t.Wait()
+
+
+// Multiple tasks
+Task t1 = Task.Factory.startNew( code );
+Task t2 = Task.Factory.startNew( code );
+Task t3 = Task.Factory.startNew( code );
+
+Task[] tasks = {t1, t2, t3 };
+Task.WaitAll( tasks ); // wait for ALL to finish
+
+int index = Task.WaitAny( tasks );  // wait for FIRST to finish
+Task completedTask = tasks[index];
+
+// Wait All One By One - (when some may fail | hide latency)
+List<task<TResult> tasks = new List<task<TResult>();
+for (int i =0 ....)
+  tasks.Add( Task.Factory.StartNew( code ) );
+
+while (tasks.Count > 0)
+{
+  int index = Task.WaitAny( tasks.ToArray() );
+  // ... process tasks[index].Result
+  tasks.removeAt(index);
+}
+```
+
