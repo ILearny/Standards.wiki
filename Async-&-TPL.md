@@ -19,19 +19,6 @@ t.Start();
 
 // another way to create and start task
 task tnew = task.Factory.StartNew( _code_ );
-
-
-// To Wait for the task completion
-tnew.Wait();
-```
-- Continue With
-```
-Task t = new Task( () => { 
-  // code
-});
-
-Task t2 = t.ContinueWith( (antecedent) => { } ); // starts after T is finished
-t.Start();
 ```
 - Safe Way (typesafe, reduce the race condition issues)
 ```
