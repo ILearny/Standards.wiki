@@ -116,13 +116,13 @@ catch(AggregateException ae){
     - call _Task.WaitAll_
     - call _.Exception_ property after task has completed
     - subscribe to _TaskScheduler.UnobservedTaskException_ : The best since we can handle even exceptions from 3rd party libraries which uses TPL
-```
-TaskScheduler.UnobservedTaskException += new EventHandler<UnobservedTaskExceptioneventArgs>(TaskEx_Handler);
+    ```
+    TaskScheduler.UnobservedTaskException += new EventHandler<UnobservedTaskExceptioneventArgs>(TaskEx_Handler);
 
-static void TaskEx_Handler(object sender, UnobservedTaskExceptioneventArgs e)
-{
-  Console.WriteLine("Unobserver: " + e.Exception.Message);
-  e.SetObserved();
-}
-```
+    static void TaskEx_Handler(object sender, UnobservedTaskExceptioneventArgs e)
+    {
+      Console.WriteLine("Unobserver: " + e.Exception.Message);
+      e.SetObserved();
+    }
+    ```
   
