@@ -4,7 +4,7 @@
   - Race Conditions
   - Dependency -> ensure that you wait for the dependent task to have the required data
 
-### Task
+## Task
 - Creating a Task in parallel (depends on # of cores also)
   - Single core: threads are shared - Still best for responsiveness (ex: main thread is for UI)
   - Multi Core: threads run in parallel
@@ -88,3 +88,23 @@ Task.Factory.ContinueWhenAny(tasks, (firstTask) =>
 });
 ```
 
+### Exceptions
+- When a Task throws an exception it is stored and then re-thrown when .Result , .Wait OR .WaitAll is called
+```
+Task<int> t = Task.Factory.StartNew( code );
+int r = t.Result;
+
+try {
+  int r = t.Result;
+} catch(AggregateException ae){
+  Console.WriteLine(ae.InnerException.Message);
+}
+```
+- If a Task creates sub-tasks, the result could be a tree of exception
+```
+catch(AggregateException ae){
+  ae = ae.Flatten();
+  foreach(var ex in ex.InnerExceptions)
+    Console.WriteLine(ex.Message);
+}
+```
