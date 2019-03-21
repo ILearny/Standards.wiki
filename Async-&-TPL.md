@@ -73,7 +73,7 @@ Task t2 = Task.Factory.StartNew( ()=>
   // code
 });
 OR
-Task t2 = t1.ContinueWith( (antecedent) => { } );
+Task t2 = t1.ContinueWith( (antecedent) => { } ); // starts when t1 completes / fails
 ```
 - Variations (WaitAll / WaitAny)
 ```
