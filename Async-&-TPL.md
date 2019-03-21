@@ -139,8 +139,15 @@ Task t = Task.Factory.StartNew( () =>
   token
 );
 
-
 // cancelling
 cts.Cancel();
 ```
-
+- Task Priorities
+  - Child tasks attach to parent
+  - Parent task doesn't complete until all children complete
+```
+Task parent = Task.Factory.StartNew( () =>
+{
+  Task child1 = Task.Factory.StartNew( () => {}, TaskCreationOptions.AttachedToParent );
+});
+```
