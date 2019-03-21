@@ -151,3 +151,28 @@ Task parent = Task.Factory.StartNew( () =>
   Task child1 = Task.Factory.StartNew( () => {}, TaskCreationOptions.AttachedToParent );
 });
 ```
+### Scenarios
+- Issue
+```
+for (int i = 0; i < 10; i++ )
+{
+  Task.Factory.StartNew( () => {
+    int taskid = i;
+    Console.WriteLine(taskid);
+  });
+}
+
+//prints: 10, 10, 10 ..... because the tasks are created in the loop but when the task actually runs the i value would have been incremented to 10 (i++) and so that is used for all the tasks (race condition)
+```
+- Fix (pass i as argument to the task)
+```
+for (int i = 0; i < 10; i++ )
+{
+  Task.Factory.StartNew( (arg) => {
+      int taskid = (int)arg;
+      Console.WriteLine(taskid);
+    },
+    i
+  );
+}
+```
