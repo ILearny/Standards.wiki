@@ -29,7 +29,7 @@ Task<int> t = Task.Factory.StartNew( () =>
 });
 int r = t.Result;      // implicitlly calls t.Wait()
 ```
-- WAIT
+### WAIT
 ```
 Task t = new Task( () => { 
   // code
@@ -63,7 +63,7 @@ while (tasks.Count > 0)
   tasks.removeAt(index);
 }
 ```
-- Task Dependency
+### Task Dependency
 ```
 Task t1 = Task.Factory.StartNew( code );
 
@@ -75,7 +75,7 @@ Task t2 = Task.Factory.StartNew( ()=>
 OR
 Task t2 = t1.ContinueWith( (antecedent) => { } ); // starts when t1 completes / fails
 ```
-- Variations (WaitAll / WaitAny)
+### Variations (WaitAll / WaitAny)
 ```
 Task[] tasks = {t1, t2, t3};
 Task.Factory.ContinueWhenAll(tasks, (setOfTasks) =>
@@ -125,7 +125,7 @@ catch(AggregateException ae){
       e.SetObserved();
     }
     ```
-- Task Cancellation
+### Task Cancellation
   - Creator passes a cancellation token, start task, later signals cancel...
   - Task monitors token, if cancelled performs cleanup & throws exception
 ```
@@ -142,7 +142,7 @@ Task t = Task.Factory.StartNew( () =>
 // cancelling
 cts.Cancel();
 ```
-- Task Priorities
+### Task Priorities
   - Child tasks attach to parent
   - Parent task doesn't complete until all children complete
 ```
