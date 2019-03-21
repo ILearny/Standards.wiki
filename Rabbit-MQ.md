@@ -126,8 +126,8 @@ Topics
 - Message sent to an exchange along with a routing key
 - A copy of message sent to queues which match expressions against the routing key
 - Each Queue will be processed by receivers
-- * can replace one word
-- # can replace zero or more words
+- '*' can replace one word
+- '#' can replace zero or more words
 
 Headers
 - Message sent to an exchange alongincluding some headers
