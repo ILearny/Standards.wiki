@@ -125,4 +125,22 @@ catch(AggregateException ae){
       e.SetObserved();
     }
     ```
-  
+- Task Cancellation
+  - Creator passes a cancellation token, start task, later signals cancel...
+  - Task monitors token, if cancelled performs cleanup & throws exception
+```
+var cts = new CancellationTokenSource();
+var token = cts.Token;
+Task t = Task.Factory.StartNew( () => 
+  {
+     // code
+     // while    if(token.IsCancellationRequested) { //cleanup:    token.ThrowIfcancellationRequested(); }
+  },
+  token
+);
+
+
+// cancelling
+cts.Cancel();
+```
+
