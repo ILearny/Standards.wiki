@@ -1,0 +1,3 @@
+- Virtualization Ex: Hyper-V, VMware, VirtualBox  
+- System Requirements: Win 8.1 Enterprise / Server 2012R2, 16GB RAM, 50GB hard drive, 1 NIC
+- VLAN: Where the Virtual machines can communicate with each other and not with the host machine
