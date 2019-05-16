@@ -22,3 +22,9 @@ middle.Next = last;
     - Adding: Will update the head/tail pointer and the corresponding next-pointer (in case of array there will be 
 performance impacts ex: adding a new value at the beginning will have to shift all the other values by one step)
 - Doubly Linked List
+
+
+
+
+### SOURCES
+- [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
