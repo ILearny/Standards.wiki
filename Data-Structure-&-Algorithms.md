@@ -13,7 +13,7 @@ first.Next = middle;
 Node last = new Node { Value = 9 };
 middle.Next = last;
 ```
-- [Linked List](https://github.com/microsoft/referencesource/blob/master/System/compmod/system/collections/generic/linkedlist.cs)
+- Linked List
   - Single chain of nodes
   - Head Pointer
   - Tail Pointer
@@ -21,7 +21,7 @@ middle.Next = last;
     - If there is only one item in the list, then both head and tail pointers will point to single node
     - Adding: Will update the head/tail pointer and the corresponding next-pointer (in case of array there will be 
 performance impacts ex: adding a new value at the beginning will have to shift all the other values by one step)
-- Doubly Linked List
+- Doubly Linked List: .Net's linked list is [Doubly Linked List](https://github.com/microsoft/referencesource/blob/master/System/compmod/system/collections/generic/linkedlist.cs)
 
 
 
