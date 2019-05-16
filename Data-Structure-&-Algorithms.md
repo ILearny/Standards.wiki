@@ -13,6 +13,9 @@ first.Next = middle;
 Node last = new Node { Value = 9 };
 middle.Next = last;
 ```
-
 - Linked List
+  - Single chain of nodes
+  - Head Pointer
+  - Tail Pointer
+  - Operations: Add, Remove, Find, Enumerate
 - Doubly Linked List
