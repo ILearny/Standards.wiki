@@ -1,4 +1,4 @@
-### array : indexer vs getvalue
+### array : indexer vs getvalue / setvale
 ```
 int[] numbers = new int[]{1, 2, 3, 4};
 var val1 = numbers.GetValue(3);  // object
