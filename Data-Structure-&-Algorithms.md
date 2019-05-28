@@ -23,14 +23,19 @@ middle.Next = last;
 performance impacts ex: adding a new value at the beginning will have to shift all the other values by one step)
 - Doubly Linked List: .Net's linked list is [Doubly Linked List](https://github.com/microsoft/referencesource/blob/master/System/compmod/system/collections/generic/linkedlist.cs)
 
-### Stack
+### Stack (LIFO)
 - Push & Pop
 - Linked list can be used for stacking
   - Pros: No hard size limit. No bounds check (as in case of array)
   - Cons: memory allocation push, per node memory overhead, performance issues
-- [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack)
-
-- [Array Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/ArrayStack)
+- [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack.cs)
+- [Array Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/ArrayStack.cs)
+- Always best to use the Stack that comes in the framework (C# Stack - stores in array)
+- Stack Usages: 
+  - Undo operation
+  - compiler's syntax check for matching braces is implemented by using stack
+  - During Function Calls because it Follows A LIFO Structure
+  - Back/Forward stacks on browsers
 
 
 ### SOURCES
