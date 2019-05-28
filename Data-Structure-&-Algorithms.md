@@ -13,7 +13,7 @@ first.Next = middle;
 Node last = new Node { Value = 9 };
 middle.Next = last;
 ```
-- Linked List
+### Linked List
   - Single chain of nodes
   - Head Pointer
   - Tail Pointer
@@ -23,7 +23,11 @@ middle.Next = last;
 performance impacts ex: adding a new value at the beginning will have to shift all the other values by one step)
 - Doubly Linked List: .Net's linked list is [Doubly Linked List](https://github.com/microsoft/referencesource/blob/master/System/compmod/system/collections/generic/linkedlist.cs)
 
-
+### Stack
+- Push & Pop
+- Linked list can be used for stacking
+  - Pros: No hard size limit. No bounds check (as in case of array)
+  - Cons: memory allocation push, per node memory overhead, performance issues
 
 
 ### SOURCES
