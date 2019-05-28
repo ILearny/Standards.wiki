@@ -28,6 +28,9 @@ performance impacts ex: adding a new value at the beginning will have to shift a
 - Linked list can be used for stacking
   - Pros: No hard size limit. No bounds check (as in case of array)
   - Cons: memory allocation push, per node memory overhead, performance issues
+- [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack)
+
+- [Array Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/ArrayStack)
 
 
 ### SOURCES
