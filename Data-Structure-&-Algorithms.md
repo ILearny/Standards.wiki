@@ -30,7 +30,7 @@ performance impacts ex: adding a new value at the beginning will have to shift a
   - Cons: memory allocation push, per node memory overhead, performance issues
 - [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack.cs)
 - [Array Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/ArrayStack.cs)
-- Always best to use the Stack that comes in the framework ((C# Stack)[https://github.com/microsoft/referencesource/blob/master/mscorlib/system/collections/stack.cs] - stores in array)
+- Always best to use the Stack that comes in the framework ( [C# Stack](https://github.com/microsoft/referencesource/blob/master/mscorlib/system/collections/stack.cs) - stores in array)
 - Stack Usages: 
   - Undo operation
   - compiler's syntax check for matching braces is implemented by using stack
