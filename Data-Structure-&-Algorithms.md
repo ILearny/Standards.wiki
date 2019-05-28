@@ -25,10 +25,9 @@ performance impacts ex: adding a new value at the beginning will have to shift a
 
 ### Stack (LIFO)
 - Push & Pop
-- Linked list can be used for stacking
+- [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack.cs)
   - Pros: No hard size limit. No bounds check (as in case of array)
   - Cons: memory allocation push, per node memory overhead, performance issues
-- [Linked List Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/LinkedListStack.cs)
 - [Array Implementation of stack](https://github.com/ILearny/Standards/blob/master/DataStructure/Stack/ArrayStack.cs)
 - Always best to use the Stack that comes in the framework ( [C# Stack](https://github.com/microsoft/referencesource/blob/master/mscorlib/system/collections/stack.cs) - stores in array)
 - Stack Usages: 
@@ -37,6 +36,8 @@ performance impacts ex: adding a new value at the beginning will have to shift a
   - During Function Calls because it Follows A LIFO Structure
   - Back/Forward stacks on browsers
 
+### Queue (FIFO)
+- Enqueue & Dequeue
 
 ### SOURCES
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
