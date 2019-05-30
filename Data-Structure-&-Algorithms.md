@@ -55,6 +55,10 @@ Find(Node current, Data value){
 }
 // starts with Find(RootNode, value)
 ```
+- Traversal
+  - PreOrder: Process Node -> Visit Left Node -> Visit Right Node (recurring)
+  - InOrder: Visit Left Node -> Process Node -> Visit Right Node (recurring) - processed based on sorted order
+  - PostOrder: Visit Left -> Visit Right -> Process Node (recurring)
 
 
 ### SOURCES
