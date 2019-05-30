@@ -44,5 +44,18 @@ performance impacts ex: adding a new value at the beginning will have to shift a
 - **Priority Queue**
   - Same as Queue but an item can be added anywhere based on the priority of the item that is being added
 
+### Binary Tree
+- A tree structure with only two children
+```
+Find(Node current, Data value){
+  if(current == null) return null;
+  if(current.Value == value) return current;
+  if(value < current.Value) return find(current.Left, value);
+  return Find(current.Right, value);
+}
+// starts with Find(RootNode, value)
+```
+
+
 ### SOURCES
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
