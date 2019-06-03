@@ -66,7 +66,8 @@ Find(Node current, Data value){
 ### Hash Table
 - Key/Value, key is hashed
 - Performance: hashing should be efficient since it is involved in all operations get/save.
-
+- Types if Hashing Ex: Additive, Folding, CRC32, MD5, SHA-2 etc...
+- [Linked List Implementation](https://github.com/ILearny/Standards/blob/master/DataStructure/HashTable/LinkedListHashTable.cs)
 
 ### SOURCES
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
