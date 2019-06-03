@@ -39,8 +39,7 @@ performance impacts ex: adding a new value at the beginning will have to shift a
 
 ### Queue (FIFO)
 - Enqueue & Dequeue
-- [Linked List Implementation of Queue]
-(https://github.com/ILearny/Standards/blob/master/DataStructure/Queue/LinkedListQueue.cs)
+- [Linked List Implementation of Queue](https://github.com/ILearny/Standards/blob/master/DataStructure/Queue/LinkedListQueue.cs)
 - [Array Implementation of Queue](https://github.com/ILearny/Standards/blob/master/DataStructure/Queue/ArrayQueue.cs)
 - **Priority Queue**
   - Same as Queue but an item can be added anywhere based on the priority of the item that is being added
