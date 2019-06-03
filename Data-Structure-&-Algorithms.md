@@ -1,4 +1,4 @@
-## DATASTRUCTURE
+## Data Structure
 - Node (value | next-pointer)
 - Node Chains (two/more nodes connecting with help of next-pointers)
 ```
@@ -68,9 +68,9 @@ Find(Node current, Data value){
 - Key/Value, key is hashed
 - Performance: hashing should be efficient since it is involved in all operations get/save.
 - Types if Hashing Ex: Additive, Folding, CRC32, MD5, SHA-2 etc...
-- [Linked List Implementation](https://github.com/ILearny/Standards/blob/master/DataStructure/HashTable/LinkedListHashTable.cs) - not working
+- [Linked List Implementation](https://github.com/ILearny/Standards/blob/master/DataStructure/HashTable/LinkedListHashTable.cs)
 
-## ALGORITHMS
+## Algorithms
 ### Sorting
 - Bubble Sort
 - Insertion Sort
