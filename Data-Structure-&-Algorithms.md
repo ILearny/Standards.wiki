@@ -63,5 +63,10 @@ Find(Node current, Data value){
 - [Binary Tree Implemenration](https://github.com/ILearny/Standards/blob/master/DataStructure/BinaryTree/BinaryTree.cs)
 - Binary Tree in .Net has default Enumerator as In-Order
 
+### Hash Table
+- Key/Value, key is hashed
+- Performance: hashing should be efficient since it is involved in all operations get/save.
+
+
 ### SOURCES
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
