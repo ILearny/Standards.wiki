@@ -73,7 +73,20 @@ Find(Node current, Data value){
 ## Algorithms
 ### Sorting
 - Bubble Sort
+  - Compare each array item to it's right neighbor
+  - If the right neighbor is smaller then swap right and left
+  - Repeat for the remaining array items
+  - Perform subsequent passes until no swaps are performed
+  -  Results
+    - for sorting "n" values n*n operations are required (worst and Average case) | "n" operations (best case)
+    - Space (n) is required. No additional space since it is done on the array(data) provided
 - Insertion Sort
+  - Sorts each item in the array as they are encountered
+  - Current item works from left to right. Everything left of the item is known to be sorted. Right is unsorted
+  - The current item is "inserted" into place within the sorted section
+  -  Results
+    - for sorting "n" values n*n (Big-O n square) operations are required (worst and Average case) | "n" operations (best case)
+    - Space (n) is required. No additional space since it is done on the array(data) provided
 - Selection Sort
 - Merge Sort
 - Quick Sort
