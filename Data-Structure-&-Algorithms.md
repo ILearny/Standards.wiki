@@ -1,3 +1,4 @@
+## DATASTRUCTURE
 - Node (value | next-pointer)
 - Node Chains (two/more nodes connecting with help of next-pointers)
 ```
@@ -69,5 +70,13 @@ Find(Node current, Data value){
 - Types if Hashing Ex: Additive, Folding, CRC32, MD5, SHA-2 etc...
 - [Linked List Implementation](https://github.com/ILearny/Standards/blob/master/DataStructure/HashTable/LinkedListHashTable.cs) - not working
 
-### SOURCES
+## ALGORITHMS
+### Sorting
+- Bubble Sort
+- Insertion Sort
+- Selection Sort
+- Merge Sort
+- Quick Sort
+
+### Sources
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
