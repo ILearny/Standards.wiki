@@ -135,7 +135,8 @@ Find(Node current, Data value){
 - A collection of any type of comparable object
 - [Set Implementation using List](https://github.com/ILearny/Standards/blob/master/DataStructure/Set/Set.cs)
 
-
+### AVL Tree
+- Self-balancing Binary Search Tree (works based on the heights)
 
 ### Sources
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
