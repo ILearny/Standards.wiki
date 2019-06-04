@@ -84,11 +84,50 @@ Find(Node current, Data value){
   - Current item works from left to right. Everything left of the item is known to be sorted. Right is unsorted
   - The current item is "inserted" into place within the sorted section
   -  Results
-    - for sorting "n" values n*n (Big-O n square) operations are required (worst and Average case) | "n" operations (best case)
+    - for sorting "n" values "n*n" (Big-O n square) operations are required (worst and Average case) | "n" operations (best case)
     - Space (n) is required. No additional space since it is done on the array(data) provided
 - Selection Sort
+ - Enumerate the array from the first unsorted item to the end (for each run)
+  - Identify the smallest item
+  - Swap the smallest item with the first unsorted item
+  - (foreach) find smallest item in the complete array put it in the first place - repeat (keep filling second, third place)
+  -  Results
+    - for sorting "n" values "n*n" (Big-O n square) operations are required (worst, average & best case)
+      - Typically better than Bubble sort but worse than insertion sort
+    - Space (n) is required. No additional space since it is done on the array(data) provided
 - Merge Sort
+  - Array is recursively split in half
+  - When the array is in groups of 1, it is reconstructed in sort order
+  - Each reconstructed array is merged with the other half
+  ``` 
+    [3,8,2,1,5,4,6,7] 
+    => [3,8,2,1] & [5,4,6,7] 
+    => [3,8] & [2,1] & [5,4] & [6,7] 
+    => [3] & [8] & [2] & [1] & [5] & [4] & [6] & [7]
+    => [3,8] & [1,2] & [4,5] & [6,7] 
+    => [1,2,3,8] & [4,5,6,7] 
+    => [1,2,3,4,5,6,7,8]
+  ```
+  -  Results
+    - for sorting "n" values "n log n" (Big-O n log n) operations are required (worst & average) | "n log n" operations (best case)
+      - Data splitting means that the algorithm can be made **parallel**
+    - Space (n) is required. No additional space since it is done on the array(data) provided
+      - Even though the data is split the no of items in the memory is same
 - Quick Sort
-
+  - Divide and Conquer algorithm, Pick a pivot value & partition the array
+  - Put all values before the pivot to the left and above to the right
+  - Perform pivot and partition algorithm on the left and right partitions
+  - Repeat until sorted
+  ```
+  [3,4,2,1,5,8,6,7]
+  => [3,4,2,1,5,8,6,7] (pivot point is 5)
+  => [1,2,3,4,5,8,6,7] (pivot point is 2)
+  => [1,2,3,4,5,8,6,7] (pivot point is 1)
+  => [1,2,3,4,5,8,6,7] (pivot point is 3)
+  => [1,2,3,4,5,6,7,8] (pivot point is 7)
+  ```
+ -  Results
+    - for sorting "n" values "n*n" (Big-O n square) operations are required worst) | "n log n" operations (average & best case)
+    - Space (n) is required. As a recursive algorithm the array space as well as the stack space must be considered
 ### Sources
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
