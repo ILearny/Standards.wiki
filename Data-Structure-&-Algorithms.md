@@ -46,6 +46,7 @@ performance impacts ex: adding a new value at the beginning will have to shift a
 
 ### Binary Tree
 - A tree structure with only two children
+- Finding an item in Binary Tree
 ```
 Find(Node current, Data value){
   if(current == null) return null;
