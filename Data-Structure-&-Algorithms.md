@@ -129,5 +129,11 @@ Find(Node current, Data value){
  -  Results
     - for sorting "n" values "n*n" (Big-O n square) operations are required worst) | "n log n" operations (average & best case)
     - Space (n) is required. As a recursive algorithm the array space as well as the stack space must be considered
+
+### Set Collection & Algorithms
+- [Set Implementation using List](https://github.com/ILearny/Standards/blob/master/DataStructure/Set/Set.cs)
+
+
+
 ### Sources
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
