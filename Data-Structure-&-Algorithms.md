@@ -131,6 +131,7 @@ Find(Node current, Data value){
     - Space (n) is required. As a recursive algorithm the array space as well as the stack space must be considered
 
 ### Set Collection & Algorithms
+- A collection of any type of comparable object
 - [Set Implementation using List](https://github.com/ILearny/Standards/blob/master/DataStructure/Set/Set.cs)
 
 
