@@ -157,51 +157,50 @@ for (var startIndex = 0; startIndex <= (toSearch.Length - toFind.Length); startI
 - Boyer-Moore Search
 - Boyer-Moore-Horspool Search
   - Create a Bad match table
-```
-public BadMatchTable(string pattern)
-{
-  _defaultvalue = pattern.Length;
-  _distances = new Dictionary<int, int>();
-  for (int i = 0; i < pattern.Length - 1; i++)
+  ```
+  public BadMatchTable(string pattern)
   {
-    _distances[pattern[i]] = pattern.Length - i - 1;
+    _defaultvalue = pattern.Length;
+    _distances = new Dictionary<int, int>();
+    for (int i = 0; i < pattern.Length - 1; i++)
+    {
+      _distances[pattern[i]] = pattern.Length - i - 1;
+    }
   }
-}
-// ex pattern = "TRUTH"
-// Table created
-/*  
-  Index    Value
-    ?        5
-    T        1
-    R        3
-    U        2
-*/
-```
+  // ex pattern = "TRUTH"
+  // Table created
+  /*  
+    Index    Value
+      ?        5
+      T        1
+      R        3
+      U        2
+  */
+  ```
   - Search Algorithm
-```
-BadMatchTable badMatchTable = new BadMatchTable(pattern);
+  ```
+  BadMatchTable badMatchTable = new BadMatchTable(pattern);
 
-
-int currentStartIndex = 0;
-while ( currentStartIndex <= toSearch.Length - pattern.Length)
-{
-  int charsLeftToMatch = pattern.Length - 1;
+  int currentStartIndex = 0;
+  while ( currentStartIndex <= toSearch.Length - pattern.Length)
+  {
+    int charsLeftToMatch = pattern.Length - 1;
   
-  while( charsLeftToMatch >= 0 &&
-        Compare( pattern[charsLeftToMatch], toSearch[currentStartIndex + charsLeftToMatch]  ) == 0 )
-  {
-    charsLeftToMatch--;
+    while( charsLeftToMatch >= 0 &&
+          Compare( pattern[charsLeftToMatch], toSearch[currentStartIndex + charsLeftToMatch]  ) == 0 )
+    {
+      charsLeftToMatch--;
+    }
+  
+    if (charsLeftToMatch < 0)
+    {
+      yield return new StringSearchMatch(currentStartIndex, pattern.Length);
+      currentStartIndex += pattern.Length;
+    } else {
+      currentStartIndex += badMatchTable[ toSearch[ currentStartIndex + pattern.Length - 1] ];
+    }
   }
-
-  if (charsLeftToMatch < 0)
-  {
-    yield return new StringSearchMatch(currentStartIndex, pattern.Length);
-    currentStartIndex += pattern.Length;
-  } else {
-    currentStartIndex += badMatchTable[ toSearch[ currentStartIndex + pattern.Length - 1] ];
-  }
-}
-```
+  ```
 
 
 
