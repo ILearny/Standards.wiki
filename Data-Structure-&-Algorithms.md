@@ -138,5 +138,23 @@ Find(Node current, Data value){
 ### AVL Tree
 - Self-balancing Binary Search Tree (works based on the heights)
 
+### String Searching
+- Naive Search Algorithm
+```
+var toSearch = "He Dropped his Phone";
+var toFind = "Drop";
+for (var startIndex = 0; startIndex < toSearch.Length; startIndex++)
+{
+  var matchCount = 0;
+  while ( toSearch[startIndex + matchCount] == toFind[matchCount])
+  {
+    matchCount++;
+    if(toFind.Length == matchcount)
+      return true; // match found
+  }
+}
+```
+
+
 ### Sources
 - [My Own Github](https://github.com/ILearny/Standards/tree/master/DataStructure)
