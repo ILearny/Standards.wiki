@@ -143,7 +143,7 @@ Find(Node current, Data value){
 ```
 var toSearch = "He Dropped his Phone";
 var toFind = "Drop";
-for (var startIndex = 0; startIndex < toSearch.Length; startIndex++)
+for (var startIndex = 0; startIndex <= (toSearch.Length - toFind.Length); startIndex++)
 {
   var matchCount = 0;
   while ( toSearch[startIndex + matchCount] == toFind[matchCount])
