@@ -6,7 +6,8 @@ var stop = System.Environment.TickCount;
 var elapsedTimeInSeconds = (stop - start) / 1000.0;
 ```
 
-### Unit tests for Exceptions
+### Unit tests - NUnit
+- For Exceptions
 ```
 [TestMethod]
 [ExpectedException(typeof(ArgumentException), "A userId of null was inappropriately allowed.")]
@@ -14,6 +15,33 @@ public void NullUserIdInConstructor()
 {
    LogonInfo logonInfo = new LogonInfo(null, "P@ss0word");
 }
+```
+- Multiple Data set
+```
+[Isolated]
+[Test]
+[TestCase(5)]
+[TestCase(10)]
+public void GetPeriodicityTest(int days)
+{
+  // test code
+}
+```
+- Testing private Method
+```
+MyObject objUnderTest = new MyObject();
+MethodInfo methodInfo = typeof(MyObject).GetMethod("SomePrivateMethod", BindingFlags.NonPublic | BindingFlags.Instance);
+object[] parameters = {"parameters here"};
+methodInfo.Invoke(objUnderTest, parameters);
+```
+- Testing Private Static Method
+```
+int days = 10;
+string periodicity = "Invalid";
+var privateTypeObject = new PrivateType(typeof(Employee));
+object[] parameters = { days };
+var actualPeriodicity = (string)privateTypeObject.InvokeStatic("GetPeriodicity", parameters);
+actualPeriodicity.Should().Be(periodicity);
 ```
 
 ### Manual Compilation of Csharp code using Rosyln
