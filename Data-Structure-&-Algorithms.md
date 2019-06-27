@@ -201,6 +201,16 @@ for (var startIndex = 0; startIndex <= (toSearch.Length - toFind.Length); startI
     }
   }
   ```
+### Collection Concurrency
+- Multi-Threaded
+- Caller Synchronization
+- Monitor synchronization
+- ReaderWriterLockSlim
+- Concurrent Collections
+  - ConcurrenctDictionary<TKey, TValue>
+  - ConcurrentBag<T>
+  - ConcurrentQueue<T>     // Lock free - No Dequeue() - instead TryDequeue()
+  - ConcurrentStack<T>     // Lock free
 
 
 
