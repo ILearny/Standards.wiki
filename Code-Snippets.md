@@ -1,3 +1,10 @@
+### Commmon
+- Thread Sleep v/s SpinWait
+```
+Thread.Sleep(500);
+Thread.SpinWait(500);  // To keep the process in thread active rather than releasing it for another thread to execute
+```
+
 ### Time Measurment
 ```
 var start = System.Environment.TickCount;
