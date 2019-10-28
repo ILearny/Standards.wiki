@@ -286,4 +286,4 @@ export class ProductDetailGuard implements CanActivate {
 ```
 
 ## Links
-- [Angular 2 without Typescript and Node](https://medium.com/@areai51/angular-2-without-node-and-typescript-f80cfc853904)
+- [Angular 2 without Typescript and Node](https://medium.com/@areai51/angular-2-without-node-and-typescript-f80cfc853904). [Code](https://github.com/ILearny/angular2-tour-of-heroes-es5)
