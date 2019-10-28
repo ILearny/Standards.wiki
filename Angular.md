@@ -284,3 +284,6 @@ export class ProductDetailGuard implements CanActivate {
 // usage
 { path: 'products/:id', canActivate: [ ProductDetailGuard ], component: ProductDetailComponent }
 ```
+
+## Links
+- [Angular 2 without Typescript and Node](https://medium.com/@areai51/angular-2-without-node-and-typescript-f80cfc853904)
