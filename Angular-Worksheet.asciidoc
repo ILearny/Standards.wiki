@@ -1,4 +1,4 @@
-Project arch:
+## Project arch:
 - package.json :: 
   - A global config file with dependent assemblies, version, command scripts, etc are stored
   - Holds the references of dependent assemblies that are required, uses semantic versioning (semver).
