@@ -19,6 +19,7 @@
 - [Vue JS](https://github.com/ILearny/VueJS)
 - **Angular JS**
   - [Intro](https://github.com/ILearny/Standards/wiki/Angular)
+  - [Worksheet](https://github.com/ILearny/Standards/wiki/Angular-Worksheet)
 
 ## Configuration Management
 **Puppet**
