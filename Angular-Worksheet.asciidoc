@@ -15,3 +15,7 @@
   - Contains the rules that are used to check the typescript code quality
 - **angular.json**
   - Contains configuration that are related to the project (including the test projects)
+
+## Testing
+- Karma tests: unit tests
+- Protractor tests: e2e tests. Testing end to end business functionality
