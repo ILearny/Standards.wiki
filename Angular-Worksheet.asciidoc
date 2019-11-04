@@ -19,3 +19,4 @@
 ## Testing
 - Karma tests: unit tests
 - Protractor tests: e2e tests. Testing end to end business functionality
+- Jasmine: testing framework
