@@ -1,0 +1,34 @@
+- Can we build an Angular app without node, typescript ?
+- Parent Routing & Child routing
+- Lazy Loading for better performance
+- @Input, @Output uses
+- Interceptors
+- Http Module
+- Components, Nested Components
+- Service (Factory, Service, Provider)
+- Testing: Karma, Protractor (Jasmine), Angular Mocks, Mocha, Browserify, Sion
+- Angular CLI
+- Advantages & Disadvantages of Angular
+- Hashing - Different versions in two different system issue
+- Authentication & Authorization
+- Observables & Promises
+- AngularJS & Angular
+- Directives, Types (Attribute, Component, Structural)
+- Difference between Annotation & Decorator
+- Angular Material
+- AOT (Ahead-Of-Time) Compilation
+- Data Binding, How can it be done?
+- Life Cycle, hooks
+- Filters and its types
+- Process name, which coverts Typescript into Javascript
+- ViewEncapsulation? Emulated, Native, None ?
+- Angular vs JQuery vs React
+- Difference b/w DOM & BOM
+- Transclusion in Angular
+- Bootstrapping in Angular. Manual & Automatic
+- Constants
+- Can there be two ng-app?
+- Difference b/w Compile & Link
+- Deep linking
+- Validations, How?
+- Difference b/w Constructor and ngOnInit

@@ -1,2 +1,0 @@
-- Parent Routing & Child routing
-- Lazy Loading for better performance
