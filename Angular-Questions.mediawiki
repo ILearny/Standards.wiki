@@ -28,7 +28,6 @@
 - Transclusion in Angular
 - Bootstrapping in Angular. Manual & Automatic
 - Constants
-- Can there be two ng-app?
 - Difference b/w Compile & Link
 - Deep linking
 - Validations, How?
