@@ -1,0 +1,5 @@
+## Queuing
+- [Rabbit MQ](https://github.com/ILearny/Standards/wiki/Rabbit-MQ)
+
+## SQL Server
+- [SQL Server - High Availability & Disaster Recovery](https://github.com/ILearny/Standards/wiki/SQL-Server-:-High-Availability-&-Disaster-Recovery)
