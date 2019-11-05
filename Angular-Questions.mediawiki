@@ -1,3 +1,4 @@
+## Angular
 - Can we build an Angular app without node, typescript ?
 - Parent Routing & Child routing
 - Lazy Loading for better performance
