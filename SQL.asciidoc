@@ -1,0 +1,14 @@
+## 1
+How to get the difference between two numbers from different rows in SQL  (the max range in the column)
+`
+ID	Amount
+101	10000
+101	5000
+101	3000
+`
+The result should be 
+`
+ID	Amount
+101	7000
+`
+Tip: Difference using Max &  Min
