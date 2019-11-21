@@ -13,7 +13,7 @@ ID	Amount
 `
 Tip: Difference using Max &  Min
 
-#2
+## 2
 How to get the date difference of last two max dates
 `
 Date
@@ -29,7 +29,7 @@ Diff
 `
 Tip: Select max 2 and then difference using Max &  Min
 
-#3
+## 3
 How do I keep adding data to a variable from a table
 `
 Name
@@ -44,7 +44,7 @@ Sandesh, Ramesh, Suresh
 `
 Tip: COALESCE
 
-#4 Output ?
+## 4 Output ?
 - Select 1a
 - Select a =15
 - select 
