@@ -13,7 +13,7 @@
   - sourcemap => true, creates a mapping between the actual js file and the compiled (bundled and minified) so that in case of debugging we can use the map file
 * tslint.json (lint, or a linter, is a tool that analyzes source code to flag programming errors, bugs, stylistic errors, and suspicious constructs)
   - Contains the rules that are used to check the typescript code quality
-- **angular.json**
+* angular.json
   - Contains configuration that are related to the project (including the test projects)
 
 ## Testing
