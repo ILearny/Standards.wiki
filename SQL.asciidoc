@@ -52,4 +52,4 @@ Tip: COALESCE
 - SELECT * FROM (values (1),(2),(null)) as c(id) where c.Id not in (1,3, null)
 
 # Links
-- https://msbiskills.com/2018/08/07/sql-puzzle-the-grouping-puzzle-a-single-select-sql-interview-question/
+- https://msbiskills.com/tsql-puzzles-asked-in-interview-over-the-years/
