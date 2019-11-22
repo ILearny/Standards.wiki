@@ -1,4 +1,4 @@
-1.  How to get the difference between two numbers from different rows in SQL  (the max range in the column)  
+- How to get the difference between two numbers from different rows in SQL  (the max range in the column)  
 ```
     ID	Amount
     101	10000
@@ -12,7 +12,7 @@ ID	Amount
 ```
 Tip: Difference using Max &  Min
 
-2. How to get the date difference of last two max dates
+- How to get the date difference of last two max dates
 ```
 Date
 20-8-2019
@@ -27,7 +27,7 @@ Diff
 ```
 Tip: Select max 2 and then difference using Max &  Min
 
-3. How do I keep adding data to a variable from a table
+-3. How do I keep adding data to a variable from a table
 ```
 Name
 Sandesh
@@ -41,7 +41,7 @@ Sandesh, Ramesh, Suresh
 ```
 Tip: COALESCE
 
-4 Output ?
+- Output ?
 ```
 - Select 1a
 - Select a =15
