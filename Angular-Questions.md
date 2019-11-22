@@ -34,4 +34,4 @@
 - Difference b/w Constructor and ngOnInit
 
 ## External Links
--[Questions](https://github.com/sudheerj/angular-interview-questions#what-is-angular-framework)
+- [Questions](https://github.com/sudheerj/angular-interview-questions#what-is-angular-framework)
