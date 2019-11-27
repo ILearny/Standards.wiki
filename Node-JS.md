@@ -197,5 +197,7 @@ var uc = require('upper-case');
 ```
 
 
-
+### COMMENTS
+- Node.js can be used to connect to various Databases like MySQL, MongoDB etc..
+- Node.js can be used to connect to Raspberry Pi (mini computer)
 
