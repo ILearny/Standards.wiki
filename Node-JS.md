@@ -9,7 +9,7 @@ http.createServer(function (req, res) {
   res.end('Hello World!');
 }).listen(8080);
 ```
-- runt he below command and open http://localhost:8080 in browser
+- run the below command and open http://localhost:8080 in browser
 ```
 d:\> node firstNode.js
 ```
