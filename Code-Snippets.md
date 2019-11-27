@@ -80,6 +80,7 @@ using stream(var stream = new MemoryStream())
 }
 ```
 ### Node JS Sample
+Create a sample node file
 ```
 -- firstnodefile.js
 var http = require('http');
@@ -89,7 +90,7 @@ http.createServer(function (req, res) {
   res.end('Hello World!');
 }).listen(8080);
 ```
-Run the above file in command prompt and open http://localhost:8080
+Run the below command in command prompt and open http://localhost:8080
 ```
 > node firstnodefile.js
 ```
