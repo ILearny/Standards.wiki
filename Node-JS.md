@@ -4,6 +4,27 @@
   - An incoming HTTP request triggers an event which is handled by Event Loop
   - Timers trigger event which is handled by Event Loop
 
+### Synchronus v/s Asynchronus
+- Synchronus
+```
+function serveCustomer(customer) {
+    let order - customer.placeOrder(menu);
+    let food = cook.prepareFood(order);
+    let tip = customer.eatAndPay(food);
+    return tip;
+}
+```
+- Asynchronus
+```
+function serveCustomer(customer, done) {
+    customer.placeOrder(menu, (error, order) => {
+        cook.prepareFood(order, (error, food) => {
+            customer.eatAndPay(food, done);
+        });
+    });
+}
+```
+
 ### Basic
 - Save the below code in a "firstNode.js" file
 ```
