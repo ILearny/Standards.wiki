@@ -8,7 +8,7 @@
 - Synchronus
 ```
 function serveCustomer(customer) {
-    let order - customer.placeOrder(menu);
+    let order = customer.placeOrder(menu);
     let food = cook.prepareFood(order);
     let tip = customer.eatAndPay(food);
     return tip;
@@ -29,6 +29,13 @@ function serveCustomer() {
   return customer.placeOrder(menu)
     .then(order => cook.prepareFood(order))
     .then(food => customer.eatAndPay(food));
+}
+// better way using async & await
+function serveCustomer = async(customer) => {
+  let order = await customer.placeOrder(menu);
+  let food = await cook.prepareFood(order);
+  let tip = await customer.eatAndPay(food);
+  return tip;
 }
 ```
 
