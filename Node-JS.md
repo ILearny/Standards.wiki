@@ -48,6 +48,17 @@ emitter.on('data', (msg) => {
 //emitter.on()
 emitter.emit('data', 'Hello World!');
 ```
+- For Example above
+```
+const serveCustomer = (customer, done) => {
+  cusotmer.on('decided', order => {
+    order.on('prepared', food => customer.eatAndPay(food))
+    cook.prepareFood(order)
+  })
+
+  customer.on('leaving', tip => done(null, tip))
+}
+```
 
 ### Basic
 - Save the below code in a "firstNode.js" file
