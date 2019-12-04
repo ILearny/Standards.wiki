@@ -57,6 +57,7 @@ const serveCustomer = (customer, done) => {
   })
 
   customer.on('leaving', tip => done(null, tip))
+  customer.placeOrder(menu)
 }
 ```
 
