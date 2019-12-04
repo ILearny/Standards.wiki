@@ -211,11 +211,14 @@ npm install upper-case
 var uc = require('upper-case');
 ```
 
-
 ### COMMENTS
 - Node.js can be used to connect to various Databases like MySQL, MongoDB, MSSQL,  etc..
 - Node.js can be used to connect to Raspberry Pi (mini computer)
 - [6.10.3 Built in Modules](https://www.w3schools.com/nodejs/ref_modules.asp)
+
+### Not Fit
+- CPU intensive tasks: Designed to build scalable network (i/o) applications (node shouldn't be used where it spends too much time on its own)
+- Javascript :: Not Type Based (Typescript solves it)
 
 ### Clients
 - webpack, gulp, eslint, yeoman etc...
