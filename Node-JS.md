@@ -38,10 +38,15 @@ function serveCustomer = async(customer) => {
   return tip;
 }
 ```
-### Event Emitter
+### Event Emitter : Built on Event Loop & asynchronus concepts
 ```
-emitter.emit()
-emitter.on()
+// emitter.emit()
+emitter.on('data', (msg) => {
+  console.log(msg);
+});
+
+//emitter.on()
+emitter.emit('data', 'Hello World!');
 ```
 
 ### Basic
