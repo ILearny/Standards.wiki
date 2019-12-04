@@ -219,3 +219,4 @@ var uc = require('upper-case');
 
 ### Clients
 - webpack, gulp, eslint, yeoman etc...
+- Desktop Applications :: ElectronJS Framework - Ex: Skype, Slack, Github Desktop, Visual Studio Code, Hyper, Atom
