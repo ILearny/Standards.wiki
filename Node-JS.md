@@ -14,7 +14,7 @@ function serveCustomer(customer) {
     return tip;
 }
 ```
-- Asynchronus
+- Asynchronus: Node Style
 ```
 function serveCustomer(customer, done) {
     customer.placeOrder(menu, (error, order) => {
