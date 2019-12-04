@@ -61,7 +61,7 @@ const serveCustomer = (customer, done) => {
 }
 ```
 
-### Basic
+### As a Web Server
 - Save the below code in a "firstNode.js" file
 ```
 var http = require('http');
