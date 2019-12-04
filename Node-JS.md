@@ -38,6 +38,11 @@ function serveCustomer = async(customer) => {
   return tip;
 }
 ```
+### Event Emitter
+```
+emitter.emit()
+emitter.on()
+```
 
 ### Basic
 - Save the below code in a "firstNode.js" file
