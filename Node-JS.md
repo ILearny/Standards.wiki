@@ -23,6 +23,13 @@ function serveCustomer(customer, done) {
         });
     });
 }
+
+// better way using promises
+function serveCustomer() {
+  return customer.placeOrder(menu)
+    .then(order => cook.prepareFood(order))
+    .then(food => customer.eatAndPay(food));
+}
 ```
 
 ### Basic
