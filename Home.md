@@ -52,6 +52,7 @@
 - [Code Snippets](https://github.com/ILearny/Standards/wiki/Code-Snippets)
 - [Everything Else](https://github.com/ILearny/Standards/wiki/Everything-Else)
 - [Design Patterns](https://github.com/ILearny/Standards/wiki/Design-Patterns)
+- [Interview](https://github.com/ILearny/Standards/wiki/Interview-Index)
 
 ## Standards
 - [Clean Code](https://github.com/ILearny/Standards/wiki/Clean-Code)
