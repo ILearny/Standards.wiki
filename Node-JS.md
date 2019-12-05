@@ -1,4 +1,6 @@
 - A javascript runtime environment that executes the Javascript code outside of a browser. It can run on various platforms (Windows, Linux, Unix, Mac OS X, etc..)
+- Acts as a Web Server, Server Language (Code), Tools (comes with NPM - Package Manager, Module Dependency Manager)
+- Asynchronous operations without Threading (Single thread handles by using callback functions)
 - Node JS is managed by Event Loop (Libuv Library), using Callback
   - When Open a file is fulfilled by OS, it triggers an event which is handled by Event Loop
   - An incoming HTTP request triggers an event which is handled by Event Loop
