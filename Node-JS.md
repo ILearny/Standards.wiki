@@ -263,7 +263,7 @@ transporter.sendMail(mailOptions, function(error, info){
 ```
 
 
-## NPM - A package manager for Node.js packages (modules)
+## NPM - A package manager for Node.js packages (modules) & also a command line application
 ```
 // command prompt
 npm install upper-case
