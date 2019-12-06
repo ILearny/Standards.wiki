@@ -42,13 +42,40 @@ console.log(obj.PI);
 console.log(obj.mystery);
 console.log(obj.answer);
 ```
-- Dynamic Property from class
+- Dynamic Property from class : Destructuring
 ```
 const PI = Math.PI;
 const E = Math.E;
 const SQRT2 = Math.SQRT2;
 // short code
 const { PI, E, SQRT2 } = Math;
+
+// another example
+// basically takes readFile property/method from 'fs' module and assigns it to locally created variable named readFile
+const { readFile } = require('fs');
+
+// another example - destructuring and taking what exactly is required
+const circleArea = ({ radius }, { precision = 2 } = {}) => {
+  //var result = (radius * radius).ToFixed(2);
+  var result = (radius * radius).toFixed(precision);
+  console.log(result);
+}
+const circle = { radius: 5, diameter: 10, thickness: 1 };
+circleArea(circle, { precision: 0 });
+circleArea({ radius:15, height:100 });
+circleArea({ radius:3 }, { precision: 1});
+// { precision = 2 }     => Default value
+// { precision = 2 }     => Optional
+
+// skip if not required
+const [first, , , fourth] = [10, 20, 30, 40];
+console.log(first);
+console.log(fourth);
+
+// rest of items
+const [first, ...restOfItems] = [10, 20, 30];
+console.log(first);
+console.log(restOfItems);
 ```
 
 - Difference b/w Object.freeze() and Object.seal()
