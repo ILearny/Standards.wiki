@@ -26,6 +26,21 @@ const square = (a) => {
 const square = (a) => a * a;
 const square = a => a * a;   // if only one parameter
 ```
+- Dynamic property
+```
+const mystery = 'answer';
+const PI = Math.PI;
+
+const obj = {
+  p1: 10,
+  PI,
+  [mystery]: 42
+}
+
+console.log(obj.PI);
+console.log(obj.mystery);
+console.log(obj.answer);
+```
 
 - Difference b/w Object.freeze() and Object.seal()
 
