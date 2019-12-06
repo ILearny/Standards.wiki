@@ -1,4 +1,14 @@
-- Output ?
+- Arrow functions
+```
+// sample
+const square = (a) => {
+  return a * a;
+};
+// shot hand
+const square = (a) => a * a;
+const square = a => a * a;   // if only one parameter
+```
+- Arrow Functions :: Output ?
 ```
 this.id = 'exports';
 
@@ -16,16 +26,7 @@ testerObj.func1();  // shows testerObj info
 testerObj.func2();  // shows exports/window info
 testerObj.func3();  // shows exports/window info
 ```
-- Arrow functions
-```
-// sample
-const square = (a) => {
-  return a * a;
-};
-// shot hand
-const square = (a) => a * a;
-const square = a => a * a;   // if only one parameter
-```
+
 - Dynamic property
 ```
 const mystery = 'answer';
