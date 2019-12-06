@@ -76,6 +76,12 @@ console.log(fourth);
 const [first, ...restOfItems] = [10, 20, 30];
 console.log(first);
 console.log(restOfItems);
+
+// shallow copies
+const newA = [...restOfItems];
+console.log(newA);
+// how is it different ??
+const newA = restOfItems;
 ```
 
 - Difference b/w Object.freeze() and Object.seal()
