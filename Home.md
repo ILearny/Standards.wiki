@@ -15,6 +15,7 @@
 - [Hangfire for .NET](https://github.com/ILearny/Standards/wiki/Hangfire-::-Background-Jobs)
 
 ## UI Libraries
+- [Modern Javascript](https://github.com/ILearny/Standards/wiki/Modern-javascript)
 - [Hopscotch JS -Tour Framework](https://github.com/ILearny/hopscotch)
 - [Vue JS](https://github.com/ILearny/VueJS)
 - **Angular JS**
