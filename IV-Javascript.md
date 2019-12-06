@@ -1,5 +1,41 @@
 - Output ?
 ```
+{
+  // block scope
+  {
+    // nested block scope
+    var a = 10;
+    let b = 10;
+    const c = 10;
+  }
+}
+
+if(true) {
+  // block scope
+}
+
+for (var i =1; i <= 10; i ++){
+  // block scope
+}
+
+for (let j =1; j <= 10; j ++){
+  // block scope
+}
+
+function sum(a, b) {
+  // function scope
+  var k = a + b;
+}
+
+console.log(k); // error: Uncaught ReferenceError: k is not defined
+console.log(i);  // 11
+console.log(j);  // error: Uncaught ReferenceError: j is not defined
+console.log(a);  // 10
+console.log(b);  // error: Uncaught ReferenceError: b is not defined
+console.log(c);  // error: Uncaught ReferenceError: c is not defined
+```
+
+```
 const timerId = setTimeout (
     () => console.log('No wati time'),
     0
