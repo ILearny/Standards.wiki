@@ -1,5 +1,36 @@
 - Output ?
 ```
+this.id = 'exports';
+
+const testerObj = {
+  func1: function() {
+    console.log('func1', this);
+  },
+  func2: () => {
+    console.log('func2', this);
+  },
+  func3: () => console.log('func3', this)
+}
+
+testerObj.func1();  // shows testerObj info
+testerObj.func2();  // shows exports/window info
+testerObj.func3();  // shows exports/window info
+```
+- Arrow functions
+```
+// sample
+const square = (a) => {
+  return a * a;
+};
+// shot hand
+const square = (a) => a * a;
+const square = a => a * a;   // if only one parameter
+```
+
+- Difference b/w Object.freeze() and Object.seal()
+
+- Output ?
+```
 // scalars
 const answer = 42;
 const greeting = 'Hello';
