@@ -53,7 +53,7 @@ try{
 
 try{
   console.log('Test 5.1');
-  Object.freeze(person);
+  Object.freeze(person);    // works for only 1 level children
   person.firstName = 'kota' 
   console.log(person);
 } catch { }
