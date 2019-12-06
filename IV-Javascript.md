@@ -50,6 +50,13 @@ try{
   person.firstName = 'kota' 
   console.log(person);
 } catch { }
+
+try{
+  console.log('Test 5.1');
+  Object.freeze(person);
+  person.firstName = 'kota' 
+  console.log(person);
+} catch { }
 ```
 
 - Output ?
