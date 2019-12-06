@@ -1,3 +1,35 @@
+- Classes
+```
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    console.log(`Hello ${this.name}`);
+  }
+}
+
+class Student extends Person {
+  constructor(name, level) {
+    super(name);
+    this.level = level;
+  }
+  greet() {
+    console.log(`Hello ${this.name} from ${this.level}`);
+  }
+}
+
+const o1 = new Person("Ramesh");
+const o2 = new Student("Sandesh", "10th");
+const o3 = new Student("Suresh", "13th");
+
+o3.greet = () => console.log('I am Special!!!');
+
+o1.greet();
+o2.greet();
+o3.greet();
+```
+
 - Templates (the char => ` )
 ```
 // evaluating
