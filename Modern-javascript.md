@@ -154,3 +154,5 @@ console.log(newA);
 var newB = restOfItems;
 console.log(newB);
 ```
+
+### [Questions](https://github.com/ILearny/Standards/wiki/IV-Javascript)
