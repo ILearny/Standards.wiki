@@ -42,6 +42,14 @@ console.log(obj.PI);
 console.log(obj.mystery);
 console.log(obj.answer);
 ```
+- Dynamic Property from class
+```
+const PI = Math.PI;
+const E = Math.E;
+const SQRT2 = Math.SQRT2;
+// short code
+const { PI, E, SQRT2 } = Math;
+```
 
 - Difference b/w Object.freeze() and Object.seal()
 
