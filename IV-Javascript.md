@@ -1,3 +1,14 @@
+- Templates (the char => ` )
+```
+// evaluating
+const html = `<div>${Math.random()}</div>`;
+// multiple lines
+const html = `
+  <div>
+    ${Math.random()}
+  </div>`;
+```
+
 - Arrow functions
 ```
 // sample
@@ -73,15 +84,16 @@ console.log(first);
 console.log(fourth);
 
 // rest of items
-const [first, ...restOfItems] = [10, 20, 30];
+var[first, ...restOfItems] = [10, 20, 30];
 console.log(first);
 console.log(restOfItems);
 
 // shallow copies
-const newA = [...restOfItems];
+var newA = [...restOfItems];
 console.log(newA);
-// how is it different ??
-const newA = restOfItems;
+// how is it different ???
+var newB = restOfItems;
+console.log(newB);
 ```
 
 - Difference b/w Object.freeze() and Object.seal()
