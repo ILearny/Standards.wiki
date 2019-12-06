@@ -34,14 +34,17 @@ console.log(a);  // 10
 console.log(b);  // error: Uncaught ReferenceError: b is not defined
 console.log(c);  // error: Uncaught ReferenceError: c is not defined
 ```
-
+- Output ?
 ```
 const timerId = setTimeout (
     () => console.log('No wati time'),
     0
 );
-clearTimeout(timerId);
+clearTimeout(timerId); 
+
+// no logs - since the thread executes this and the timeout gets cancelled before getting triggered
 ```
+- Output ?
 ```
 setTimeout(
   () => console.log('Hello after 0.5 seconds!'),
@@ -51,6 +54,8 @@ setTimeout(
 for(let i = 0; i < 1e10; i++) {
   // Some logic
 }
+
+// Logs after execution of the for loop regardless of timeout specified
 ```
 - Call a function every 2 second. Retry it only for 5 times
 ```
