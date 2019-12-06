@@ -89,3 +89,24 @@ Print(timer);
 >   Hello World. 200  
 >   Hello World. 200  
 >   ...
+```
+var timer = 1000;
+var counter = 0;
+function Print(timer){
+  var looper = setInterval(
+    () =>{ 
+      console.log('Hello World. ', timer/1000);
+      counter++;
+      if(counter == 5){
+        clearInterval(looper);
+        counter = 1;
+        timer = timer + 1000;
+        Print(timer);
+      }
+    },
+    timer
+  );
+}
+
+Print(timer);
+```
