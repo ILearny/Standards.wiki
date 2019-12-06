@@ -1,4 +1,4 @@
-- Classes
+- Class
 ```
 class Person {
   constructor(name) {
