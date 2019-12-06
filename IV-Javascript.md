@@ -1,5 +1,59 @@
 - Output ?
 ```
+// scalars
+const answer = 42;
+const greeting = 'Hello';
+// immutable - so cannot change the content
+
+// arrays & objects
+var a = [2, 4, 6] ;
+const numbers = a;
+const person = {
+  firstName: 'Hello',
+  lastName: 'World'
+}
+// the reference is constant. but the content can be changed
+
+try{
+  console.log('Test 1');
+  answer = 15;
+  console.log(answer);
+} catch { }
+
+try{
+  console.log('Test 2');
+  greeting = 'ok';
+  console.log(greeting);
+} catch { }
+
+try{
+  console.log('Test 3');
+  a = [ 4,2];
+  console.log(numbers);
+} catch { }
+
+try{
+  console.log('Test 3.1');
+  numbers[0] = 56;
+  console.log(numbers);
+} catch { }
+
+try{
+  console.log('Test 4');
+  person= { age: 50 } 
+  console.log(person);
+} catch { }
+
+
+try{
+  console.log('Test 5');
+  person.firstName = 'kota' 
+  console.log(person);
+} catch { }
+```
+
+- Output ?
+```
 {
   // block scope
   {
