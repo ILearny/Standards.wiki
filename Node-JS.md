@@ -273,9 +273,15 @@ npm install upper-case
 -- usage
 var uc = require('upper-case');
 ```
+-- Dependency tree & updates
 ```
 > npm outdated 
 // will list the dependency installed versions, requested versions (if any change because of semver) & latest versions of the library
+```
+-- publishing to npm registry
+```
+> npm login
+> npm publish
 ```
 
 ### Modularizing Node.js application
