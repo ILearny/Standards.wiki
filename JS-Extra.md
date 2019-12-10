@@ -1,4 +1,4 @@
-### Package Managers
+### Javascript Package Managers
 - NPM
 - HomeBrew
 - Yarn
