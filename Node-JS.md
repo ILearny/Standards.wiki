@@ -300,6 +300,27 @@ const Customer = require('./customer')
 ### Testing
 - OPEN SOURCE TOOLS :: MochaJS (BDD), Chai (Assertion Library), Sinon (Spies, Stubs and Mocks), Istanbul (Code Coverage)
 
+### NPM Scripts
+- Scripts (/commands) which helps in automating
+```
+// pacakge.json
+
+"scripts:" {
+  "start": "node server.js",
+  "test": "jest",
+  "check": "eslint server.js"
+}
+
+// in CMD
+> npm run start OR npm start
+> npx test (npx = npm execute -> Will find the binary under node_modules)
+> npm run check
+
+// for more events
+> npm help npm-scripts
+output => Ex: prepublish, prestest, posttest etc..
+```
+
 ### COMMENTS
 - Node.js can be used to connect to various Databases like MySQL, MongoDB, MSSQL,  etc..
 - Node.js can be used to connect to Raspberry Pi (mini computer)
