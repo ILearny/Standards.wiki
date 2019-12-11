@@ -430,6 +430,8 @@ output => Ex: prepublish, prestest, posttest etc..
 - [6.10.3 Built in Modules](https://www.w3schools.com/nodejs/ref_modules.asp)
 - Streams:: Helps is doing things in chunks 
 - "process" object helps node to interact with OS
+- Node Clusters : Ensure that each node process is running for each CPU cores. 
+  - Even if it is single Core, run a cluster so that the cluster will monitor the process & start a new process if it crashes. Ex: PM2 tool helps in running cluster nodes
 
 ### Not Fit
 - CPU intensive tasks: Designed to build scalable network (i/o) applications (node shouldn't be used where it spends too much time on its own)
