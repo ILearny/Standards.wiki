@@ -66,6 +66,26 @@ const serveCustomer = (customer, done) => {
 ### Event Loop
 - What node uses to process asynchronous actions and interface them for you so that you don't have to deal with threads
 
+### Error v/s Exception
+- Error is a problem
+- Exception is a condition
+```
+const fs = require('fs');
+const path = require('path');
+try {
+  const = filePath = path.resolve(provess.env.HOME, '.npmrc')
+  const data = fs.readFileSync(filePath);   
+  // const data = fs.readFileSync(filePath, 'utf-8');
+  console.log('File data is - ', data);
+} catch (err) {
+  if (err.code === 'ENOENT') {
+    console.log('File not found);
+  } else {
+    throw err;
+  }
+}
+```
+
 ### As a Web Server
 - Save the below code in a "firstNode.js" file
 ```
