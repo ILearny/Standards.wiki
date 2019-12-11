@@ -210,6 +210,86 @@ require(./1.js);
 console.log(number);
 ```
 
+## NPM - A package manager for Node.js packages (modules) & also a command line application
+```
+// command prompt
+npm install upper-case
+
+-- usage
+var uc = require('upper-case');
+```
+- Dependency tree & updates
+```
+> npm outdated 
+// will list the dependency installed versions, requested versions (if any change because of semver) & latest versions of the library
+```
+- publishing to npm registry
+```
+> npm login
+> npm publish
+```
+
+### Modularizing Node.js application
+- By using exports in different JS files
+```
+// cook.js
+const ingredients = 'stuff'
+const prepareFood = (order, done) => {
+  // prepare food
+}
+module.exports = { prepareFood }
+
+// customer.js
+class Customer {
+  // methods and properties
+}
+module.exports = Customer
+
+// waitress.js
+const cook = require('./cook')
+const Customer = require('./customer')
+//cook.prepareFood()
+// new Customer()
+```
+
+### Testing
+- OPEN SOURCE TOOLS :: MochaJS (BDD), Chai (Assertion Library), Sinon (Spies, Stubs and Mocks), Istanbul (Code Coverage)
+
+### NPM Scripts
+- Scripts (/commands) which helps in automating
+```
+// pacakge.json
+
+"scripts:" {
+  "start": "node server.js",
+  "test": "jest",
+  "check": "eslint server.js"
+}
+
+// in CMD
+> npm run start OR npm start
+> npx test (npx = npm execute -> Will find the binary under node_modules)
+> npm run check
+
+// for more events
+> npm help npm-scripts
+output => Ex: prepublish, prestest, posttest etc..
+```
+
+### Debugging
+- Consider a node file as below
+```
+// sample.js
+const arr = [1,3,5]
+console.log('Hello');
+console.log(arr);
+```
+- To debug the above file 
+  - run in cmd
+  ``` node --inspect-brk sample.js ```
+  - open chrome://inspect & you can see node process listed in it. Click on inspect.
+
+
 ## Modules
 - Modules is a wrapper on set of functions. Similar to libraries. In the above example "http" is a module and by writing ```require('http')``` we will have access to HTTP module and its functionalities (like create server).
 ### Custom Module
@@ -382,85 +462,6 @@ transporter.sendMail(mailOptions, function(error, info){
 });
 ```
 
-
-## NPM - A package manager for Node.js packages (modules) & also a command line application
-```
-// command prompt
-npm install upper-case
-
--- usage
-var uc = require('upper-case');
-```
-- Dependency tree & updates
-```
-> npm outdated 
-// will list the dependency installed versions, requested versions (if any change because of semver) & latest versions of the library
-```
-- publishing to npm registry
-```
-> npm login
-> npm publish
-```
-
-### Modularizing Node.js application
-- By using exports in different JS files
-```
-// cook.js
-const ingredients = 'stuff'
-const prepareFood = (order, done) => {
-  // prepare food
-}
-module.exports = { prepareFood }
-
-// customer.js
-class Customer {
-  // methods and properties
-}
-module.exports = Customer
-
-// waitress.js
-const cook = require('./cook')
-const Customer = require('./customer')
-//cook.prepareFood()
-// new Customer()
-```
-
-### Testing
-- OPEN SOURCE TOOLS :: MochaJS (BDD), Chai (Assertion Library), Sinon (Spies, Stubs and Mocks), Istanbul (Code Coverage)
-
-### NPM Scripts
-- Scripts (/commands) which helps in automating
-```
-// pacakge.json
-
-"scripts:" {
-  "start": "node server.js",
-  "test": "jest",
-  "check": "eslint server.js"
-}
-
-// in CMD
-> npm run start OR npm start
-> npx test (npx = npm execute -> Will find the binary under node_modules)
-> npm run check
-
-// for more events
-> npm help npm-scripts
-output => Ex: prepublish, prestest, posttest etc..
-```
-
-### Debugging
-- Consider a node file as below
-```
-// sample.js
-const arr = [1,3,5]
-console.log('Hello');
-console.log(arr);
-```
-- To debug the above file 
-  - run in cmd
-  ``` node --inspect-brk sample.js ```
-  - open chrome://inspect & you can see node process listed in it. Click on inspect.
 
 ### COMMENTS
 - Node.js can be used to connect to various Databases like MySQL, MongoDB, MSSQL,  etc..
