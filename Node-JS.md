@@ -92,6 +92,45 @@ server.listen(port, hostname, () => {
 d:\> node firstNode.js
 ```
 
+
+### Exports, Module, Global
+- Exporting a module
+```
+// 1.js
+exports.name = "kota"
+
+//2.js
+var data = require(./1.js);
+console.log(data.name);
+```
+```
+// 1.js
+exports = [0,1,2]
+
+//2.js
+var data = require(./1.js);
+console.log(data);
+```
+```
+// 1.js
+exports.getSquare = function(number) {
+  return number * number;
+}
+
+//2.js
+var math = require(./1.js);
+console.log(math.getSquare(2));
+```
+- global
+```
+// 1.js
+global.number = 3;
+
+// 2.js
+require(./1.js);
+console.log(number);
+```
+
 ## Modules
 - Modules is a wrapper on set of functions. Similar to libraries. In the above example "http" is a module and by writing ```require('http')``` we will have access to HTTP module and its functionalities (like create server).
 ### Custom Module
