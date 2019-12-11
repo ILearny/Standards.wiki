@@ -163,6 +163,7 @@ server.listen(3000, () => {
 d:\> node firstNode.js
 ```
 - nodemon :: install nodemon and use it same as node. This will monitor file changes and restart the server if required. Of course only for development
+- Web Frameworks - Is a wrapper around few of the node modules (ex: HTTP. HTTP/2, HTTPS...) and helps in faster development. Ex: Express JS, Koa JS, Sails JS, Meteor JS etc..
 
 ### Exports, Module, Global
 - Exporting a module
