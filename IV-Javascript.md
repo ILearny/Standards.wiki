@@ -1,4 +1,8 @@
-
+- console.log v/s console.dir
+```
+console.log(request);
+console.dir(request, { depth:0 } );
+```
 
 - Difference b/w Object.freeze() and Object.seal()
 
