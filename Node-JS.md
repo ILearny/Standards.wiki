@@ -162,7 +162,7 @@ server.listen(3000, () => {
 ```
 d:\> node firstNode.js
 ```
-
+- nodemon :: install nodemon and use it same as node. This will monitor file changes and restart the server if required. Of course only for development
 
 ### Exports, Module, Global
 - Exporting a module
@@ -442,6 +442,7 @@ const Customer = require('./customer')
 output => Ex: prepublish, prestest, posttest etc..
 ```
 
+
 ### COMMENTS
 - Node.js can be used to connect to various Databases like MySQL, MongoDB, MSSQL,  etc..
 - Node.js can be used to connect to Raspberry Pi (mini computer)
@@ -450,6 +451,7 @@ output => Ex: prepublish, prestest, posttest etc..
 - "process" object helps node to interact with OS
 - Node Clusters : Ensure that each node process is running for each CPU cores. 
   - Even if it is single Core, run a cluster so that the cluster will monitor the process & start a new process if it crashes. Ex: PM2 tool helps in running cluster nodes
+
 
 ### Not Fit
 - CPU intensive tasks: Designed to build scalable network (i/o) applications (node shouldn't be used where it spends too much time on its own)
