@@ -166,6 +166,11 @@ d:\> node firstNode.js
 - Web Frameworks - Is a wrapper around few of the node modules (ex: HTTP. HTTP/2, HTTPS...) and helps in faster development. Ex: Express JS, Koa JS, Sails JS, Meteor JS etc..
 - Templating Framework : pug js, handlebars js, ejs etc..
 
+### node & Operating System
+- 'os' module : deals with OS of the server
+- 'fs' module : deals with file system in the server
+- 'child_process' module : for running commands (.bat & .cmd ) - runs in sub process (of node process) and gives data to main process (node process)
+
 ### Exports, Module, Global
 - Exporting a module
 ```
