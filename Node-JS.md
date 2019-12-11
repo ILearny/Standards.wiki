@@ -63,6 +63,9 @@ const serveCustomer = (customer, done) => {
 }
 ```
 
+### Event Loop
+- What node uses to process asynchronous actions and interface them for you so that you don't have to deal with threads
+
 ### As a Web Server
 - Save the below code in a "firstNode.js" file
 ```
@@ -313,12 +316,12 @@ npm install upper-case
 -- usage
 var uc = require('upper-case');
 ```
--- Dependency tree & updates
+- Dependency tree & updates
 ```
 > npm outdated 
 // will list the dependency installed versions, requested versions (if any change because of semver) & latest versions of the library
 ```
--- publishing to npm registry
+- publishing to npm registry
 ```
 > npm login
 > npm publish
