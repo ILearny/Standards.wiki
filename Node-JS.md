@@ -449,6 +449,18 @@ const Customer = require('./customer')
 output => Ex: prepublish, prestest, posttest etc..
 ```
 
+### Debugging
+- Consider a node file as below
+```
+// sample.js
+const arr = [1,3,5]
+console.log('Hello');
+console.log(arr);
+```
+- To debug the above file 
+  - run in cmd
+  ``` node --inspect-brk sample.js ```
+  - open chrome://inspect & you can see node process listed in it. Click on inspect.
 
 ### COMMENTS
 - Node.js can be used to connect to various Databases like MySQL, MongoDB, MSSQL,  etc..
