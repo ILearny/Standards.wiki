@@ -25,6 +25,7 @@ function serveCustomer(customer, done) {
         });
     });
 }
+// also called as error first callback pattern - you can see the callback methods has error as the first parameter
 
 // better way using promises
 function serveCustomer() {
