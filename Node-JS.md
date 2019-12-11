@@ -43,6 +43,9 @@ function serveCustomer = async(customer) => {
 ```
 ### Event Emitter : Built on Event Loop & asynchronus concepts
 ```
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+
 // emitter.emit()
 emitter.on('data', (msg) => {
   console.log(msg);
@@ -62,6 +65,32 @@ const serveCustomer = (customer, done) => {
   customer.on('leaving', tip => done(null, tip))
   customer.placeOrder(menu)
 }
+```
+- Set Immediate
+```
+// In the below example the console log will not be printed. Since the subscription happened after emitting
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+
+emitter.emit('data', 'Hello World!');
+
+emitter.on('data', (msg) => {
+  console.log(msg);
+});
+
+// In the below example the console log will be printed. Since the setImmediate gets executed after the complete script 
+// execution by when the subscription has happened
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+
+setImmediate(() => {
+  emitter.emit('data', 'Hello World!');
+});
+
+emitter.on('data', (msg) => {
+  console.log(msg);
+});
+
 ```
 
 ### Event Loop
