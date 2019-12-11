@@ -98,6 +98,7 @@ d:\> node firstNode.js
 ```
 // 1.js
 exports.name = "kota"
+module.exports.age = 25 // same as above ( exports is an alias to module.exports )
 
 //2.js
 var data = require(./1.js);
@@ -121,7 +122,7 @@ exports.getSquare = function(number) {
 var math = require(./1.js);
 console.log(math.getSquare(2));
 ```
-- global
+- global: internally used by Node | DO NOT USE
 ```
 // 1.js
 global.number = 3;
