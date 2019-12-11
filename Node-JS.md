@@ -125,6 +125,7 @@ http.createServer(function (req, res) {
   res.end('Hello World!');
 }).listen(8080);
 ```
+- Same as above
 ```
 var http = require('http');
 const hostname = '127.0.0.1';
@@ -138,6 +139,23 @@ const server = http.createServer(function (req, res) {
 
 server.listen(port, hostname, () => {
   console.log('server running at http://${hostname}:${port}');
+});
+```
+- using Event Emitter: interally same
+```
+var http = require('http');
+
+const requestListener = function (req, res) {
+  res.write('Hello World!');
+  // IMPORTANT :: If not the HTTP session will think that the server is still streaming data
+  res.end();
+};
+
+const server = http.createServer();
+server.on('request',requestListener);
+
+server.listen(3000, () => {
+  console.log('server is listening');
 });
 ```
 - run the below command and open http://localhost:8080 in browser
