@@ -254,6 +254,20 @@ const Customer = require('./customer')
 
 ### Testing
 - OPEN SOURCE TOOLS :: MochaJS (BDD), Chai (Assertion Library), Sinon (Spies, Stubs and Mocks), Istanbul (Code Coverage)
+- nodeunit - Testing Module
+``` 
+// create files with Tests.js
+var book = require('grades').book;
+exports["Can add new Grade"] = function(test) {
+  book.addGrade(80);
+  var count = book.getCountOfGrades();
+  test.equal(count, 1);
+  test.done();
+}
+
+// run command 
+> nodeunit tests 
+```
 
 ### NPM Scripts
 - Scripts (/commands) which helps in automating
