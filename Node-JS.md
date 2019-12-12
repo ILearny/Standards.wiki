@@ -258,12 +258,18 @@ const Customer = require('./customer')
 ``` 
 // create files with Tests.js
 var book = require('grades').book;
+
+exports["setUp"] = function(callback) {
+  book.reset();
+  callback();
+};
+
 exports["Can add new Grade"] = function(test) {
   book.addGrade(80);
   var count = book.getCountOfGrades();
   test.equal(count, 1);
   test.done();
-}
+};
 
 // run command 
 > nodeunit tests 
