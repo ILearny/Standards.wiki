@@ -1,3 +1,11 @@
+- converting string to number
+```
+var d = 4;
+var s = '10';
+
+console.log(d + +s);
+```
+
 - console.log v/s console.dir
 ```
 console.log(request);
