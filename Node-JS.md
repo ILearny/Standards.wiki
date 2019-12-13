@@ -214,6 +214,7 @@ console.log(number);
 ```
 // command prompt
 npm install upper-case
+npm install http://www.myserver.com/package1
 
 -- usage
 var uc = require('upper-case');
