@@ -218,7 +218,6 @@ npm install upper-case
 npm install http://www.myserver.com/package1
 npm install http://www.github.com/helo-fam-package
 
-
 -- usage
 var uc = require('upper-case');
 ```
@@ -231,6 +230,10 @@ npm install gist:e04c75a0d4005111e30a6aef1b4e0d07
 "dependencies": {
   "hello-fam": "gist:e04c75a0d4005111e30a6aef1b4e0d07"
 }
+```
+- installing from folder
+```
+npm i ../hello-fam
 ```
 - Dependency tree & updates
 ```
