@@ -311,6 +311,7 @@ exports["Can add new Grade"] = function(test) {
 // for more events
 > npm help npm-scripts
 output => Ex: prepublish, prestest, posttest etc..
+// custom scripts can also be added
 ```
 
 ### Debugging
