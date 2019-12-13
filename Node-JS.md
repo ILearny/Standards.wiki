@@ -217,11 +217,20 @@ npm install upper-case
 // installing from URL
 npm install http://www.myserver.com/package1
 npm install http://www.github.com/helo-fam-package
-// instaling from github gist (ex: https://gist.github.com/sa-kota/e04c75a0d4005111e30a6aef1b4e0d07)
-npm install gist:e04c75a0d4005111e30a6aef1b4e0d07
+
 
 -- usage
 var uc = require('upper-case');
+```
+- install gist
+```
+// instaling from github gist (ex: https://gist.github.com/sa-kota/e04c75a0d4005111e30a6aef1b4e0d07)
+npm install gist:e04c75a0d4005111e30a6aef1b4e0d07
+
+// package.json
+"dependencies": {
+  "hello-fam": "gist:e04c75a0d4005111e30a6aef1b4e0d07"
+}
 ```
 - Dependency tree & updates
 ```
