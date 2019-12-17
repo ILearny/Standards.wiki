@@ -1,5 +1,5 @@
 ### Javascript Package Managers
-- NPM, HomeBrew, Yarn, JSPM, volo, Bower, Jam, etc..
+- [NPM], HomeBrew, Yarn, JSPM, volo, Bower, Jam, etc..
 
 ### Javascript Development Webservers
 - http-server, live-server, express, budo, webpack dev server, browsersync, localtunnel, ngrok, surge, now, etc..
@@ -14,4 +14,4 @@
 - Mocha, Jasmine, Tape, QUnit, Ava, Jest, Travis, Appveyor, Jenkins, CircleCI, Semaphore, SnapCI, etc..
 
 ### Javascript IDEs
-- Visual Code, Atom, WebStorm, Brackets, etc..
+- [Visual Code], Atom, WebStorm, Brackets, etc..
