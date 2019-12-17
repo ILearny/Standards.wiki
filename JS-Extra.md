@@ -2,7 +2,8 @@
 - [NPM], HomeBrew, Yarn, JSPM, volo, Bower, Jam, etc..
 
 ### Javascript Development Webservers
-- http-server, live-server, express, budo, webpack dev server, browsersync, localtunnel, ngrok, surge, now, etc..
+- [express], budo, webpack, localtunnel, ngrok, surge, now,
+- http-server, live-server, browsersync (free, dedicated IP shared on LAN, All devices remain in sync), etc..
 
 ### Javascript Automation
 - Grunt, Gulp, NPM Scripts, etc..
