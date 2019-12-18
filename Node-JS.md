@@ -300,7 +300,8 @@ exports["Can add new Grade"] = function(test) {
 "scripts:" {
   "start": "node server.js",
   "test": "jest",
-  "check": "eslint server.js"
+  "check": "eslint server.js",
+  "ready": "npm-run-all --parallel test start"
 }
 
 // in CMD
