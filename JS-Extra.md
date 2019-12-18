@@ -4,13 +4,13 @@
 ### Javascript Development Webservers
 - http-server, live-server, budo, webpack, [express],
 - browsersync (free, dedicated IP shared on LAN, All devices remain in sync), etc..
-- Secure tunnel to share work : localtunnel, ngrok, surge, now,
+- Secure tunnel to share work : [localtunnel], ngrok, surge, now,
 
 ### Javascript Automation
-- Grunt, Gulp, NPM Scripts, etc..
+- Grunt, Gulp, [NPM Scripts], etc..
 
 ### Javascript Bundling
-- Browserify, webpack, Rollup, JSPM, etc..
+- Browserify, [webpack], Rollup, JSPM, etc..
 
 ### Javascript Testing & Continous Integration
 - Mocha, Jasmine, Tape, QUnit, Ava, Jest, Travis, Appveyor, Jenkins, CircleCI, Semaphore, SnapCI, etc..
