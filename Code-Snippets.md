@@ -1,3 +1,12 @@
+### sanitizing in Javascript
+```
+var sanitize = function (str) {
+  var div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+};
+```
+
 ### Commmon
 - Thread Sleep v/s SpinWait
 ```
