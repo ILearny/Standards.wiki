@@ -10,7 +10,7 @@
 - Grunt, Gulp, [NPM Scripts], etc..
 
 ### Javascript Bundling
-- Browserify, [webpack], Rollup, JSPM, etc..
+- Browserify, [webpack], Rollup (new, faster), JSPM, etc..
 
 ### Javascript Testing & Continous Integration
 - Mocha, Jasmine, Tape, QUnit, Ava, Jest, Travis, Appveyor, Jenkins, CircleCI, Semaphore, SnapCI, etc..
