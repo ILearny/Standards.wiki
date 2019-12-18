@@ -1,4 +1,4 @@
-### sanitizing in Javascript
+### Sanitizing in Javascript
 ```
 var sanitize = function (str) {
   var div = document.createElement('div');
