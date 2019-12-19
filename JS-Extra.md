@@ -17,3 +17,6 @@
 
 ### Javascript IDEs
 - [Visual Code], Atom, WebStorm, Brackets, etc..
+
+### Javascript Linters
+- JSlint, JShist, [ESLint], TSLint
