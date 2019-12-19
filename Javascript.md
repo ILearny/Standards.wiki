@@ -26,12 +26,12 @@
 - Integration testing
 - Unit Testing
 - Decisions
-  - Framework: [Mocha], [Jasmine] (built in assertion library), Tape, QUnit, Ava, Jest (from facebook)
-  - Assertion Library: [Chai], Should JS, Expect
-  - Helper libraries: JSDOM (DOM realted tests without a browser), Cheerio
-  - Where to run tests
-  - Where to place tests
-  - When to run tests
+  - Framework: [Mocha], [Jasmine] (built in assertion library), Tape, QUnit, Ava, Jest (from facebook), etc..
+  - Assertion Library: [Chai], Should JS, Expect, etc..
+  - Helper libraries: JSDOM (DOM realted tests without a browser), Cheerio, etc..
+  - Where to run tests: Browser (Karma, Testem), Headless Browser (PhantomJS), In-memory DOM (JSDOM), etc..
+  - Where to place tests: centralized, alongside the code
+  - When to run tests: Unit tests (on Save), Integration (On Demand)
 
 
 
