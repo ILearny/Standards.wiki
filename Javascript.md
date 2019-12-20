@@ -33,5 +33,6 @@
   - Where to place tests: centralized, alongside the code
   - When to run tests: Unit tests (on Save), Integration (On Demand)
 
-
+### Continous Integration
+- [Travis] (hosted,linux), Appveyor(windows), [Jenkins] (self hosting0, CircleCI, Semaphore, SnapCI, Teamcity
 
