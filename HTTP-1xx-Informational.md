@@ -28,6 +28,11 @@ When that occurs, the server will receive the initial request and — if everyth
   - The client will then wait for a response from the server (comprised of response headers and a response body).
   - If HTTP keep-alives are supported, the request is optionally repeated from step 2.
 
+### Why use Expect: 100-Continue?
+API POST requests that include the Expect: 100-Continue header save bandwidth between the client and the server, because the server can reject the API request before the request body is even transmitted. For API POST requests with very large request bodies (such as file uploads), the server can, for example, check for invalid authentication and reject the request before the push body was sent, resulting in significant bandwidth savings.
+
+
+
 ### Example
 You're sending  a large object to the server using a PUT request, you may include a Except header like this
 ```
@@ -41,6 +46,8 @@ This tells the server that it should with a 100 Continue Status Code if the serv
 HTTP/1.1 Continue
 ``` 
 When the client receives this, it tells the client the server will accept the request, and it may start sending the request body
+
+
 
 ***
 
