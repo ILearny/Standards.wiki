@@ -27,7 +27,6 @@
   - [Node.js MongoDB](https://github.com/ILearny/Standards/wiki/Node-JS-MongoDB)
   - [Node.js MSSQL](https://github.com/ILearny/Standards/wiki/Node-JS-MSSQL)
 - [Javascript](https://github.com/ILearny/Standards/wiki/Javascript)
-  - [Extra](https://github.com/ILearny/Standards/wiki/JS-Extra)
 
 ## Configuration Management
 **Puppet**
