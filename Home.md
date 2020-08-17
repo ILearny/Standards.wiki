@@ -8,6 +8,10 @@
 - Confirming that all components that constitue a service/application are fully functional and supervised and that all exceptions are detected and escalated appropriately. The goal is to ensure that delivered services have been running, are running, and will run as expected, by stakeholders through supporting IT processes.
 - [Serilog](https://github.com/ILearny/Standards/wiki/SeriLog)
 
+## Authentication & Authorization
+- [OAuth](https://github.com/ILearny/Standards/wiki/oAuth)
+- [JWT](https://github.com/ILearny/Standards/wiki/JWT)
+
 ## Faking Frameworks for Tests
 - [FakeItEasy for .Net](https://github.com/ILearny/Standards/wiki/Fake-It-Easy)
 
