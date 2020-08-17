@@ -52,7 +52,7 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
   - Client knows that Google has implemented OAuth and so asks the Authorization server and requests for the document
   - Authorization server cannot trust the Client and so asks the Users to approve this request (along with what access is requested for)
   - User validates the request and allows the Client to access the document
-  - Authorization server responds back to client indicating the approval & sends a "Authorization Token" (a short lived token)
+  - Authorization server responds back to client indicating the approval & sends a "Authorization Token/Grant" (a short lived token)
   - Client uses the Authorization token and contacts the Authorization server for the access token
   - Auth Server validates the "Auth Token" and responds the Client with an "Access Token"
   - Client requests the Resource Server for the document along with the "Access Token"
