@@ -2,6 +2,13 @@ OAuth is an open standard for access delegation, commonly used as a way for Inte
 
 OAuth was actually intended to handle the Authorization. It was actually meant for a service to authorize another service.
 
+### Types of Clients
+- Confidential (Web Apps) - secured
+- Public (Modile, Javascript) - prone to hijack / reverse engineered
+- Communicate with Auth server in two ways. 
+  - Front Channel - Involves interaction b/w user and authorization end point thru user agent (HTTP redirect - get)
+  - Back Channel - Involves direct communication b/w Client and  Token end point (body of Post)
+
 ### Example: 
 - Document Printing Website [Client]
   - Once the User [Resource Owner] is Authenticated
@@ -76,6 +83,9 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
   - Service_2 validates the token and sends the requested data
   - _Trust worthy Services._
 
+- Username & Password Flow
+  - Client gets the Username & password and acts
+
 
 ### OAuth for Authentication - Ideally OAuth was intended for Authorization. It was managed to have it work for Authentication
 - Sign in with Google, Facebook etc..
@@ -85,4 +95,6 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
 
 
 ### Note
-_Token*_ = A token is created by Google. Ex: JWT Token.
+_Token*_ = A token is created by Google. Ex: JWT Token.  
+Refresh Token
+
