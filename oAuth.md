@@ -2,6 +2,12 @@ OAuth is an open standard for access delegation, commonly used as a way for Inte
 
 OAuth was actually intended to handle the Authorization. It was actually meant for a service to authorize another service.
 
+
+### Standard Versions
+  - OAuth 1
+  - OAuth 2
+
+
 ### Types of Clients
 - Confidential (Web Apps) - secured
 - Public (Modile, Javascript) - prone to hijack / reverse engineered
@@ -22,10 +28,6 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
     - But the User should give access to the Client to only download the documents nothing else (delete, create etc..)
     - So it should have restricted access and not the complete access
     - So this should be implemented by the google
-
-### Standard Versions
-  - OAuth 1
-  - OAuth 2
 
 ### Process
   - Google to implement the OAuth and have the accesses defined
