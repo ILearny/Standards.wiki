@@ -99,4 +99,4 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
 ### Note
 _Token*_ = A token is created by Google. Ex: JWT Token.  
 Refresh Token
-
+Token Revocation.   
