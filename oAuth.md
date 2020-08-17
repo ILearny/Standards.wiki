@@ -49,17 +49,17 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
 ### Flows - There are many flows/ways to have the oAuth implemented, few listed below
 - Authorization Code Flow
   - User is logged in to Document Printing service, asks the service to print photo from Google Drive
-  - Client knows that Google has implemented OAuth and so asks the Authorization server and requests for the document
+  - Client knows that Google has implemented OAuth and so asks the Authorization server and requests for the document (Name, Website, Callback URL)
   - Authorization server cannot trust the Client and so asks the Users to approve this request (along with what access is requested for)
   - User validates the request and allows the Client to access the document
-  - Authorization server responds back to client indicating the approval & sends a "Authorization Token/Grant" (a short lived token)
+  - Authorization server responds back to client indicating the approval & sends a "Authorization Token/Grant" (ClientId, ClientSecret) (a short lived)
   - Client uses the Authorization token and contacts the Authorization server for the access token
   - Auth Server validates the "Auth Token" and responds the Client with an "Access Token"
   - Client requests the Resource Server for the document along with the "Access Token"
   - The Client internally validates the token (either by itself OR with the Auth Server) and returns the document to the Client
   - _Best option with more security_
 
-- Implicit Flow (Simplified)
+- Implicit Flow/Grant (Simplified)
   - User is logged in to Document Printing service, asks the service to print photo from Google Drive
   - Client knows that Google has implemented OAuth and so asks the Authorization server and requests for the document
   - Authorization server cannot trust the Client and so asks the Users to approve this request (along with what access is requested for)
@@ -69,7 +69,7 @@ OAuth was actually intended to handle the Authorization. It was actually meant f
   - The Client internally validates the token (either by itself OR with the Auth Server) and returns the document to the Client
   - _Primarily for short lived access token. Used with javascript apps. Less secured flow_
 
-- Client Credentials (b/w Services - Microservices)
+- Client Credentials Flow/Grant (b/w Services - Microservices)
   - Service_1 requests the Service_2_Auth_Server for the required access
   - Service_2_Auth_Server knows the Client and hence responds with an "Access Token"
   - Service_1 requests Service_2 for the data along with the access token
