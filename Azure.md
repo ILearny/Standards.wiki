@@ -10,8 +10,16 @@ Cloud Types:
 - Hybrid cloud:
   - Organization have flexibility over choosing where to host their application components
 
-
-- On Premises: Your project is owning the infra
-- Private Cloud: Your organization is owning the infra
-
+Key Points:
+- On Premises Private Cloud: Your project is owning the infra
+  - You manitains: Data & Access, Applicaions, Runtime, OS, Virtual Machine, Compute, Networking, Storage
+- IAAS:
+  - You manitains: Data & Access, Applicaions, Runtime, OS, Virtual Machine, Compute, Networking, Storage
+  - Vendor manitains: Compute, Networking, Storage
+- PAAS:
+  - You manitains: Data & Access, Applicaions
+  - Vendor manitains: Runtime, OS, Virtual Machine, Compute, Networking, Storage, Compute, Networking, Storage
+- SAAS:
+  - You manitains: Data & Access
+  - Vendor manitains: Applicaions, Runtime, OS, Virtual Machine, Compute, Networking, Storage, Compute, Networking, Storage
 
