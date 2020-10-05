@@ -15,6 +15,9 @@
 ## Faking Frameworks for Tests
 - [FakeItEasy for .Net](https://github.com/ILearny/Standards/wiki/Fake-It-Easy)
 
+## Cloud
+- [Azure](https://github.com/ILearny/Standards/wiki/Azure)
+
 ## Batch Processing
 - [Hangfire for .NET](https://github.com/ILearny/Standards/wiki/Hangfire-::-Background-Jobs)
 
