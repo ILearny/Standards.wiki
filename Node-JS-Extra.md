@@ -4,7 +4,7 @@
         // index.js
         console.log('Hello');
     ```
-    - node wraps it as below
+  - node wraps it as below
     ```
         // index.js
         function(exports, module, require, __filename, __dirname) {
