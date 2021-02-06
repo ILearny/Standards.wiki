@@ -21,8 +21,9 @@
   - Example: the process, buffer, setTimeInterval, clearInterval, etc... are all part of this global object and that's why you can use it directly. In actual it is ```process``` is same as ```global.process```. You can know this by printing the global ``` console.dir(global, { depth:0 })  ```
 
 - Debugging node: using chrome developer tools
-  - ```> node --inspect-brk index.js ``` then open ``` chrome://inspect ``` in chrome
   - In VS Code: ```> node --inspect index.js ``` and press ctrl+shift+p and select "Debug: Attach to node process" and then select your project
+  - ```> node --inspect-brk index.js ``` then open ``` chrome://inspect ``` in chrome or there are other tools also
+
 
 - Node Basics
   - Event Emitters ( ```.emit(), .on()``` )
