@@ -12,3 +12,4 @@
             return module.exports;
         }
     ```
+  - And hence you can use these params in your function and the module.exports gets returned. also the same reason why any variable that is created in this file is not global. since it in inside a function.
