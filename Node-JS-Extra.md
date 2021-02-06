@@ -22,6 +22,7 @@
 
 - Debugging node: using chrome developer tools
   - ```> node --inspect-brk index.js ``` then open ``` chrome://inspect ``` in chrome
+  - In VS Code: ```> node --inspect index.js ``` and press ctrl+shift+p and select "Debug: Attach to node process" and then select your project
 
 - Node Basics
   - Event Emitters ( ```.emit(), .on()``` )
