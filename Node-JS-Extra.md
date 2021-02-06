@@ -19,3 +19,24 @@
     global.name = 'Kota';
   ```
   - Example: the process, buffer, setTimeInterval, clearInterval, etc... are all part of this global object and that's why you can use it directly. In actual it is ```process``` is same as ```global.process```. You can know this by printing the global ``` console.dir(global, { depth:0 })  ```
+
+- Node Basics
+  - Event Emitters ( ```.emit(), .on()``` )
+  - Timers (setTimeOut, setTimeInterval, clearTimeImmediate, etc....)
+  - Buffer
+  - Stream ( readable, writable, Transform & Duplex)
+  - fs (File Service)
+  - promises & async/await
+  - process
+  - os
+
+
+
+
+
+
+
+
+
+
+
