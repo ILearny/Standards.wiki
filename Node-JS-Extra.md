@@ -20,6 +20,9 @@
   ```
   - Example: the process, buffer, setTimeInterval, clearInterval, etc... are all part of this global object and that's why you can use it directly. In actual it is ```process``` is same as ```global.process```. You can know this by printing the global ``` console.dir(global, { depth:0 })  ```
 
+- Debugging node: using chrome developer tools
+  - ```> node --inspect-brk index.js ``` then open ``` chrome://inspect ``` in chrome
+
 - Node Basics
   - Event Emitters ( ```.emit(), .on()``` )
   - Timers (setTimeOut, setTimeInterval, clearTimeImmediate, etc....)
